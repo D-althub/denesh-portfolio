@@ -1,20 +1,45 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import { usePortfolio } from "@/context/PortfolioContext";
-import { Project } from "@/data/portfolioData";
-import { Film, Plus, Edit2, Trash2, Eye, EyeOff, Lock, Check, X, Sparkles, Upload, AlertCircle } from "lucide-react";
+import { Project, DevelopingConcept } from "@/data/portfolioData";
+import { Film, Plus, Edit2, Trash2, Eye, EyeOff, Lock, Check, X, Sparkles, Upload, AlertCircle, Layers } from "lucide-react";
+
+export interface UnifiedWorkItem {
+  id: string;
+  title: string;
+  genre: string;
+  status: string;
+  progress: number;
+  description: string;
+  developmentStage: string;
+  expectedCompletion: string;
+  posterUrl: string;
+  directorNotes: string;
+  visibility: "public" | "draft" | "private";
+  isConcept: boolean;
+}
 
 export function ProjectsManager() {
-  const { data, addProject, updateProject, deleteProject } = usePortfolio();
-  const { projects } = data;
+  const {
+    data,
+    addProject,
+    updateProject,
+    deleteProject,
+    addConcept,
+    updateConcept,
+    deleteConcept,
+  } = usePortfolio();
 
+  const { projects = [], concepts = [] } = data;
+
+  const [activeFilter, setActiveFilter] = useState<"ALL" | "PRODUCTIONS" | "CONCEPTS">("ALL");
   const [editingId, setEditingId] = useState<string | null>(null);
   const [isCreating, setIsCreating] = useState(false);
   const [uploadingPoster, setUploadingPoster] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
 
-  const [formState, setFormState] = useState<Partial<Project>>({
+  const [formState, setFormState] = useState<Partial<UnifiedWorkItem>>({
     title: "",
     genre: "Feature Film // Drama",
     status: "Active Production",
@@ -25,11 +50,58 @@ export function ProjectsManager() {
     posterUrl: "/images/project-placeholder.svg",
     directorNotes: "",
     visibility: "public",
+    isConcept: false,
   });
 
-  const handleEdit = (p: Project) => {
-    setEditingId(p.id);
-    setFormState({ ...p });
+  // Combine projects and concepts into a unified list
+  const allWorks = useMemo<UnifiedWorkItem[]>(() => {
+    const normProjects: UnifiedWorkItem[] = projects.map((p) => ({
+      id: p.id,
+      title: p.title,
+      genre: p.genre || "Feature Film",
+      status: p.status || "Active Production",
+      progress: p.progress ?? 50,
+      description: p.logline || p.description || "",
+      developmentStage: p.developmentStage || "Pre-Production",
+      expectedCompletion: p.expectedCompletion || "Q4 2026",
+      posterUrl: p.posterUrl || "/images/project-placeholder.svg",
+      directorNotes: p.directorNotes || "",
+      visibility: (p.visibility as any) || "public",
+      isConcept: false,
+    }));
+
+    const normConcepts: UnifiedWorkItem[] = concepts.map((c) => ({
+      id: c.id,
+      title: c.title,
+      genre: c.genre || "Genesis Concept",
+      status: c.status || "In Research",
+      progress: 30,
+      description: c.premise || c.mood || "",
+      developmentStage: c.mood || "Conceptual Research",
+      expectedCompletion: "Future Slate",
+      posterUrl: c.posterUrl || "/images/the-saviour.jpg",
+      directorNotes: "",
+      visibility: "public",
+      isConcept: true,
+    }));
+
+    return [...normProjects, ...normConcepts];
+  }, [projects, concepts]);
+
+  // Filtered list based on active tab filter
+  const displayedWorks = useMemo(() => {
+    if (activeFilter === "PRODUCTIONS") {
+      return allWorks.filter((w) => !w.isConcept);
+    }
+    if (activeFilter === "CONCEPTS") {
+      return allWorks.filter((w) => w.isConcept);
+    }
+    return allWorks;
+  }, [allWorks, activeFilter]);
+
+  const handleEdit = (w: UnifiedWorkItem) => {
+    setEditingId(w.id);
+    setFormState({ ...w });
     setIsCreating(false);
     setUploadError(null);
   };
@@ -39,7 +111,7 @@ export function ProjectsManager() {
     setEditingId(null);
     setUploadError(null);
     setFormState({
-      id: `project-${Date.now()}`,
+      id: `work-${Date.now()}`,
       title: "",
       genre: "Feature Film // Drama",
       status: "Active Production",
@@ -50,6 +122,7 @@ export function ProjectsManager() {
       posterUrl: "/images/project-placeholder.svg",
       directorNotes: "",
       visibility: "public",
+      isConcept: false,
     });
   };
 
@@ -89,24 +162,64 @@ export function ProjectsManager() {
   };
 
   const saveWithVisibility = (targetVisibility: "public" | "draft" | "private") => {
+    if (!formState.title) return;
+
+    const isConcept = formState.isConcept || false;
+
     if (isCreating) {
-      if (!formState.title) return;
-      addProject({
-        id: formState.id || `project-${Date.now()}`,
-        title: formState.title || "Untitled Production",
-        status: formState.status || "In Development",
-        genre: formState.genre || "Feature Film",
-        progress: Number(formState.progress) || 0,
-        description: formState.description || "",
-        developmentStage: formState.developmentStage || "Development",
-        expectedCompletion: formState.expectedCompletion || "TBA",
-        posterUrl: formState.posterUrl || "/images/project-placeholder.svg",
-        directorNotes: formState.directorNotes || "",
-        visibility: targetVisibility,
-      });
+      const newId = formState.id || `${isConcept ? "concept" : "project"}-${Date.now()}`;
+      if (isConcept) {
+        addConcept({
+          id: newId,
+          title: formState.title || "Untitled Concept",
+          genre: formState.genre || "Genesis Concept",
+          status: formState.status || "In Research",
+          premise: formState.description || "",
+          mood: formState.developmentStage || "Conceptual Research",
+          posterUrl: formState.posterUrl || "/images/the-saviour.jpg",
+          isBlurred: false,
+        });
+      } else {
+        addProject({
+          id: newId,
+          title: formState.title || "Untitled Production",
+          status: formState.status || "In Development",
+          genre: formState.genre || "Feature Film",
+          progress: Number(formState.progress) || 0,
+          description: formState.description || "",
+          developmentStage: formState.developmentStage || "Development",
+          expectedCompletion: formState.expectedCompletion || "TBA",
+          posterUrl: formState.posterUrl || "/images/project-placeholder.svg",
+          directorNotes: formState.directorNotes || "",
+          visibility: targetVisibility,
+        });
+      }
     } else if (editingId) {
-      updateProject(editingId, { ...formState, visibility: targetVisibility });
+      if (isConcept) {
+        updateConcept(editingId, {
+          title: formState.title,
+          genre: formState.genre,
+          status: formState.status,
+          premise: formState.description,
+          mood: formState.developmentStage,
+          posterUrl: formState.posterUrl,
+        });
+      } else {
+        updateProject(editingId, {
+          title: formState.title,
+          genre: formState.genre,
+          status: formState.status,
+          progress: Number(formState.progress) || 0,
+          description: formState.description,
+          developmentStage: formState.developmentStage,
+          expectedCompletion: formState.expectedCompletion,
+          posterUrl: formState.posterUrl,
+          directorNotes: formState.directorNotes,
+          visibility: targetVisibility,
+        });
+      }
     }
+
     setEditingId(null);
     setIsCreating(false);
   };
@@ -114,6 +227,16 @@ export function ProjectsManager() {
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
     saveWithVisibility(formState.visibility || "public");
+  };
+
+  const handleDelete = (w: UnifiedWorkItem) => {
+    if (confirm(`Delete "${w.title}" from studio slate?`)) {
+      if (w.isConcept) {
+        deleteConcept(w.id);
+      } else {
+        deleteProject(w.id);
+      }
+    }
   };
 
   const handleCancel = () => {
@@ -132,7 +255,7 @@ export function ProjectsManager() {
             <span>THEATRICAL PRODUCTIONS CANON</span>
           </h2>
           <p className="font-mono text-xs text-zinc-400 mt-1 uppercase tracking-wider">
-            Manage active films, dossier progress (`0-100%`), posters, and public/draft/private visibility.
+            Manage all feature films, web series, and genesis concepts (`{allWorks.length}` total works).
           </p>
         </div>
 
@@ -142,12 +265,53 @@ export function ProjectsManager() {
             className="flex items-center gap-2 rounded-lg border border-[#D4AF37] bg-[#D4AF37] px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-widest text-black shadow-[0_0_20px_rgba(212,175,55,0.4)] transition hover:bg-transparent hover:text-[#D4AF37]"
           >
             <Plus className="h-4 w-4" />
-            <span>Add New Production</span>
+            <span>Add New Work</span>
           </button>
         )}
       </div>
 
-      {/* Editor / Form Modal / Inline Box */}
+      {/* Filter Tabs */}
+      {!isCreating && !editingId && (
+        <div className="flex flex-wrap items-center gap-3">
+          <button
+            onClick={() => setActiveFilter("ALL")}
+            className={`flex items-center gap-2 rounded-lg border px-4 py-2 font-mono text-xs uppercase tracking-wider transition ${
+              activeFilter === "ALL"
+                ? "border-[#D4AF37] bg-[#D4AF37]/20 text-[#D4AF37] font-bold shadow-[0_0_15px_rgba(212,175,55,0.3)]"
+                : "border-zinc-800 bg-black/60 text-zinc-400 hover:border-zinc-700 hover:text-white"
+            }`}
+          >
+            <Layers className="h-3.5 w-3.5" />
+            <span>All Works ({allWorks.length})</span>
+          </button>
+
+          <button
+            onClick={() => setActiveFilter("PRODUCTIONS")}
+            className={`flex items-center gap-2 rounded-lg border px-4 py-2 font-mono text-xs uppercase tracking-wider transition ${
+              activeFilter === "PRODUCTIONS"
+                ? "border-[#D4AF37] bg-[#D4AF37]/20 text-[#D4AF37] font-bold shadow-[0_0_15px_rgba(212,175,55,0.3)]"
+                : "border-zinc-800 bg-black/60 text-zinc-400 hover:border-zinc-700 hover:text-white"
+            }`}
+          >
+            <Film className="h-3.5 w-3.5" />
+            <span>Feature Films & Series ({projects.length})</span>
+          </button>
+
+          <button
+            onClick={() => setActiveFilter("CONCEPTS")}
+            className={`flex items-center gap-2 rounded-lg border px-4 py-2 font-mono text-xs uppercase tracking-wider transition ${
+              activeFilter === "CONCEPTS"
+                ? "border-[#D4AF37] bg-[#D4AF37]/20 text-[#D4AF37] font-bold shadow-[0_0_15px_rgba(212,175,55,0.3)]"
+                : "border-zinc-800 bg-black/60 text-zinc-400 hover:border-zinc-700 hover:text-white"
+            }`}
+          >
+            <Sparkles className="h-3.5 w-3.5 text-amber-400" />
+            <span>Genesis Concepts ({concepts.length})</span>
+          </button>
+        </div>
+      )}
+
+      {/* Editor / Form Modal */}
       {(isCreating || editingId) && (
         <form onSubmit={handleSave} className="rounded-xl border border-[#D4AF37]/50 bg-[#121212] p-6 sm:p-8 space-y-6 shadow-2xl">
           <div className="flex items-center justify-between border-b border-zinc-800 pb-4">
@@ -162,7 +326,37 @@ export function ProjectsManager() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             <div className="space-y-2">
               <label className="block font-mono text-[11px] uppercase tracking-wider text-zinc-300">
-                Production Title
+                Classification Type
+              </label>
+              <div className="grid grid-cols-2 gap-3 pt-1">
+                <button
+                  type="button"
+                  onClick={() => setFormState({ ...formState, isConcept: false })}
+                  className={`py-2 px-3 rounded border font-mono text-xs uppercase tracking-wider transition ${
+                    !formState.isConcept
+                      ? "border-[#D4AF37] bg-[#D4AF37]/20 text-[#D4AF37] font-bold"
+                      : "border-zinc-800 bg-black text-zinc-400"
+                  }`}
+                >
+                  Feature Film / Series
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setFormState({ ...formState, isConcept: true })}
+                  className={`py-2 px-3 rounded border font-mono text-xs uppercase tracking-wider transition ${
+                    formState.isConcept
+                      ? "border-amber-400 bg-amber-400/20 text-amber-300 font-bold"
+                      : "border-zinc-800 bg-black text-zinc-400"
+                  }`}
+                >
+                  Genesis Concept
+                </button>
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <label className="block font-mono text-[11px] uppercase tracking-wider text-zinc-300">
+                Production Title *
               </label>
               <input
                 type="text"
@@ -200,23 +394,25 @@ export function ProjectsManager() {
               />
             </div>
 
-            <div className="space-y-2">
-              <label className="block font-mono text-[11px] uppercase tracking-wider text-zinc-300">
-                Development Progress ({formState.progress || 0}%)
-              </label>
-              <input
-                type="range"
-                min={0}
-                max={100}
-                value={formState.progress || 0}
-                onChange={(e) => setFormState({ ...formState, progress: Number(e.target.value) })}
-                className="w-full accent-[#D4AF37] cursor-pointer mt-2"
-              />
-            </div>
+            {!formState.isConcept && (
+              <div className="space-y-2">
+                <label className="block font-mono text-[11px] uppercase tracking-wider text-zinc-300">
+                  Development Progress ({formState.progress || 0}%)
+                </label>
+                <input
+                  type="range"
+                  min={0}
+                  max={100}
+                  value={formState.progress || 0}
+                  onChange={(e) => setFormState({ ...formState, progress: Number(e.target.value) })}
+                  className="w-full accent-[#D4AF37] cursor-pointer mt-2"
+                />
+              </div>
+            )}
 
             <div className="space-y-2">
               <label className="block font-mono text-[11px] uppercase tracking-wider text-zinc-300">
-                Current Milestone Stage
+                Current Milestone / Mood
               </label>
               <input
                 type="text"
@@ -229,7 +425,7 @@ export function ProjectsManager() {
 
             <div className="space-y-2">
               <label className="block font-mono text-[11px] uppercase tracking-wider text-zinc-300">
-                Target Release / Completion
+                Target Release / Timeline
               </label>
               <input
                 type="text"
@@ -237,6 +433,19 @@ export function ProjectsManager() {
                 onChange={(e) => setFormState({ ...formState, expectedCompletion: e.target.value })}
                 className="w-full rounded border border-zinc-800 bg-black px-4 py-2.5 font-mono text-sm text-white focus:border-[#D4AF37] focus:outline-none"
                 placeholder="Q4 2026 / Festival Slate"
+              />
+            </div>
+
+            <div className="space-y-2 sm:col-span-2">
+              <label className="block font-mono text-[11px] uppercase tracking-wider text-zinc-300">
+                Logline / Premise Synopsis
+              </label>
+              <textarea
+                rows={3}
+                value={formState.description || ""}
+                onChange={(e) => setFormState({ ...formState, description: e.target.value })}
+                className="w-full rounded border border-zinc-800 bg-black px-4 py-2.5 font-mono text-sm text-white focus:border-[#D4AF37] focus:outline-none"
+                placeholder="Brief narrative premise..."
               />
             </div>
 
@@ -260,43 +469,31 @@ export function ProjectsManager() {
                     type="file"
                     accept="image/*"
                     onChange={handlePosterUpload}
-                    disabled={uploadingPoster}
                     className="hidden"
                   />
                 </label>
               </div>
+
+              {/* Poster Preview */}
+              {formState.posterUrl && (
+                <div className="mt-2 relative aspect-[16/10] w-36 overflow-hidden rounded border border-zinc-700 bg-black">
+                  <img
+                    src={formState.posterUrl}
+                    alt="Poster Preview"
+                    className="h-full w-full object-cover"
+                    onError={(e) => {
+                      e.currentTarget.src = "/images/project-placeholder.svg";
+                    }}
+                  />
+                </div>
+              )}
+
               {uploadError && (
-                <p className="font-mono text-xs text-red-400 flex items-center gap-1.5 pt-1">
+                <p className="text-xs font-mono text-red-400 flex items-center gap-1.5 pt-1">
                   <AlertCircle className="h-3.5 w-3.5" />
                   <span>{uploadError}</span>
                 </p>
               )}
-            </div>
-
-            <div className="space-y-2 sm:col-span-2">
-              <label className="block font-mono text-[11px] uppercase tracking-wider text-zinc-300">
-                Dossier Logline & Description
-              </label>
-              <textarea
-                rows={3}
-                value={formState.description || ""}
-                onChange={(e) => setFormState({ ...formState, description: e.target.value })}
-                className="w-full rounded border border-zinc-800 bg-black p-4 font-mono text-sm text-white focus:border-[#D4AF37] focus:outline-none"
-                placeholder="Enter cinematic synopsis or premise..."
-              />
-            </div>
-
-            <div className="space-y-2 sm:col-span-2">
-              <label className="block font-mono text-[11px] uppercase tracking-wider text-zinc-300">
-                Director Notes / Subtext (Optional)
-              </label>
-              <textarea
-                rows={2}
-                value={formState.directorNotes || ""}
-                onChange={(e) => setFormState({ ...formState, directorNotes: e.target.value })}
-                className="w-full rounded border border-zinc-800 bg-black p-4 font-mono text-sm text-white focus:border-[#D4AF37] focus:outline-none"
-                placeholder="Director subtext and visual language notes..."
-              />
             </div>
 
             <div className="space-y-2 sm:col-span-2">
@@ -358,26 +555,33 @@ export function ProjectsManager() {
         </form>
       )}
 
-      {/* Projects Grid */}
+      {/* Projects & Concepts Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {projects.map((p) => {
-          const visibility = p.visibility || "public";
+        {displayedWorks.map((w) => {
+          const visibility = w.visibility || "public";
           return (
             <div
-              key={p.id}
+              key={w.id}
               className="group relative flex flex-col justify-between rounded-xl border border-zinc-800 bg-[#121212] p-6 transition hover:border-zinc-700 space-y-6 shadow-xl"
             >
               <div className="flex items-start justify-between gap-4">
                 <div className="flex items-center gap-3">
                   <div className="h-16 w-12 overflow-hidden rounded border border-zinc-800 bg-black shrink-0">
-                    <img src={p.posterUrl} alt={p.title} className="h-full w-full object-cover" />
+                    <img src={w.posterUrl} alt={w.title} className="h-full w-full object-cover" />
                   </div>
                   <div>
-                    <h3 className="font-serif text-xl font-bold text-white group-hover:text-[#D4AF37] transition">
-                      {p.title}
-                    </h3>
-                    <p className="font-mono text-xs text-zinc-400 mt-1">{p.genre}</p>
-                    <p className="font-mono text-[10px] text-[#D4AF37] mt-0.5">{p.status}</p>
+                    <div className="flex items-center gap-2">
+                      <h3 className="font-serif text-xl font-bold text-white group-hover:text-[#D4AF37] transition">
+                        {w.title}
+                      </h3>
+                      {w.isConcept && (
+                        <span className="rounded bg-amber-500/20 border border-amber-500/40 px-2 py-0.5 font-mono text-[9px] uppercase text-amber-300 font-bold">
+                          Concept
+                        </span>
+                      )}
+                    </div>
+                    <p className="font-mono text-xs text-zinc-400 mt-1">{w.genre}</p>
+                    <p className="font-mono text-[10px] text-[#D4AF37] mt-0.5">{w.status}</p>
                   </div>
                 </div>
 
@@ -400,16 +604,19 @@ export function ProjectsManager() {
                 </div>
               </div>
 
-              <p className="text-xs text-zinc-400 leading-relaxed line-clamp-2">{p.description}</p>
+              <p className="text-xs text-zinc-400 leading-relaxed line-clamp-2">{w.description}</p>
 
-              {/* Progress Bar */}
+              {/* Progress Bar (or Concept Stage) */}
               <div className="space-y-1.5 pt-2 border-t border-zinc-800/80">
                 <div className="flex justify-between items-center text-[10px] font-mono uppercase text-zinc-400">
-                  <span>Development Stage: {p.developmentStage}</span>
-                  <span className="text-[#D4AF37] font-bold">{p.progress}%</span>
+                  <span>Stage: {w.developmentStage}</span>
+                  <span className="text-[#D4AF37] font-bold">{w.isConcept ? "Genesis" : `${w.progress}%`}</span>
                 </div>
                 <div className="h-1 w-full rounded-full bg-zinc-900 overflow-hidden">
-                  <div className="h-full rounded-full bg-[#D4AF37]" style={{ width: `${p.progress}%` }} />
+                  <div
+                    className="h-full rounded-full bg-[#D4AF37]"
+                    style={{ width: `${w.isConcept ? 35 : w.progress}%` }}
+                  />
                 </div>
               </div>
 
@@ -418,7 +625,13 @@ export function ProjectsManager() {
                 <div className="flex items-center gap-2">
                   {visibility !== "public" ? (
                     <button
-                      onClick={() => updateProject(p.id, { visibility: "public" })}
+                      onClick={() => {
+                        if (w.isConcept) {
+                          updateConcept(w.id, { isBlurred: false });
+                        } else {
+                          updateProject(w.id, { visibility: "public" });
+                        }
+                      }}
                       className="flex items-center gap-1.5 rounded border border-[#D4AF37]/60 bg-[#D4AF37]/15 px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black font-bold transition"
                     >
                       <Check className="h-3.5 w-3.5" />
@@ -426,30 +639,30 @@ export function ProjectsManager() {
                     </button>
                   ) : (
                     <button
-                      onClick={() => updateProject(p.id, { visibility: "draft" })}
+                      onClick={() => {
+                        if (!w.isConcept) {
+                          updateProject(w.id, { visibility: "draft" });
+                        }
+                      }}
                       className="flex items-center gap-1.5 rounded border border-amber-500/40 bg-amber-950/30 px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-amber-300 hover:border-amber-400 transition"
                     >
                       <EyeOff className="h-3.5 w-3.5" />
-                      <span>Unpublish (Draft)</span>
+                      <span>Unpublish</span>
                     </button>
                   )}
                 </div>
 
                 <div className="flex items-center gap-2">
                   <button
-                    onClick={() => handleEdit(p)}
+                    onClick={() => handleEdit(w)}
                     className="flex items-center gap-1 rounded border border-zinc-700 bg-zinc-900 px-3 py-1.5 font-mono text-xs uppercase text-zinc-300 hover:border-[#D4AF37] hover:text-white transition"
                   >
                     <Edit2 className="h-3.5 w-3.5" />
                     <span>Edit</span>
                   </button>
                   <button
-                    onClick={() => {
-                      if (confirm(`Delete project "${p.title}" and unlink its gallery frames from studio slate?`)) {
-                        deleteProject(p.id);
-                      }
-                    }}
-                    className="flex items-center gap-1 rounded border border-red-900/60 bg-red-950/40 px-3 py-1.5 font-mono text-xs uppercase text-red-300 hover:border-red-500 hover:text-white transition"
+                    onClick={() => handleDelete(w)}
+                    className="flex items-center gap-1 rounded border border-red-900/50 bg-red-950/30 px-3 py-1.5 font-mono text-xs uppercase text-red-400 hover:bg-red-600 hover:text-white transition"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                     <span>Delete</span>

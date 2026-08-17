@@ -173,18 +173,62 @@ export function GalleryManager() {
               </select>
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-2 sm:col-span-2">
               <label className="block font-mono text-[11px] uppercase tracking-wider text-zinc-300">
-                Image URL (Local or Remote) *
+                Image File Upload or URL *
               </label>
-              <input
-                type="text"
-                required
-                value={formState.imageUrl || ""}
-                onChange={(e) => setFormState({ ...formState, imageUrl: e.target.value })}
-                className="w-full rounded border border-zinc-800 bg-black px-4 py-2.5 font-mono text-sm text-white focus:border-[#D4AF37] focus:outline-none"
-                placeholder="/images/3-days-journey.jpg or /uploads/..."
-              />
+              <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
+                <input
+                  type="text"
+                  required
+                  value={formState.imageUrl || ""}
+                  onChange={(e) => setFormState({ ...formState, imageUrl: e.target.value })}
+                  className="flex-1 rounded border border-zinc-800 bg-black px-4 py-2.5 font-mono text-sm text-white focus:border-[#D4AF37] focus:outline-none"
+                  placeholder="/images/3-days-journey.jpg or /uploads/..."
+                />
+                <label className="flex items-center justify-center gap-2 rounded border border-[#D4AF37] bg-[#D4AF37]/10 px-4 py-2.5 font-mono text-xs uppercase font-bold text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black transition cursor-pointer shrink-0">
+                  <span>Upload Image</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={async (e) => {
+                      const file = e.target.files?.[0];
+                      if (!file) return;
+                      try {
+                        const fd = new FormData();
+                        fd.append("file", file);
+                        const res = await fetch("/api/upload", { method: "POST", body: fd });
+                        if (res.ok) {
+                          const json = await res.json();
+                          if (json.success && json.url) {
+                            setFormState((prev) => ({ ...prev, imageUrl: json.url }));
+                          }
+                        }
+                      } catch (err) {
+                        console.error("Upload error:", err);
+                      }
+                    }}
+                    className="hidden"
+                  />
+                </label>
+              </div>
+
+              {/* Instant Image Preview */}
+              {formState.imageUrl && (
+                <div className="mt-3 relative aspect-[16/9] w-44 rounded-lg overflow-hidden border border-zinc-700 bg-black">
+                  <img
+                    src={formState.imageUrl}
+                    alt="Preview"
+                    className="h-full w-full object-cover"
+                    onError={(e) => {
+                      e.currentTarget.style.display = "none";
+                    }}
+                  />
+                  <div className="absolute bottom-1 right-1 bg-black/80 px-1.5 py-0.5 text-[9px] font-mono text-[#D4AF37] rounded">
+                    Preview
+                  </div>
+                </div>
+              )}
             </div>
 
             <div className="space-y-2">

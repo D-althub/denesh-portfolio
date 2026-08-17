@@ -6,7 +6,7 @@ import { usePortfolio } from "@/context/PortfolioContext";
 import { Settings, Download, Upload, RotateCcw, LogOut, ShieldAlert, Check, AlertTriangle } from "lucide-react";
 
 export function SettingsManager() {
-  const { data, resetToDefault } = usePortfolio();
+  const { data, resetToDefault, importData } = usePortfolio();
   const router = useRouter();
 
   const [importError, setImportError] = useState<string | null>(null);
@@ -42,11 +42,11 @@ export function SettingsManager() {
         if (!parsed || typeof parsed !== "object" || !Array.isArray(parsed.projects)) {
           throw new Error("Invalid schema. JSON must contain valid studio portfolio data.");
         }
-        localStorage.setItem("dss_portfolio_data_v1", JSON.stringify(parsed));
+        importData(parsed);
         setImportSuccess(true);
         setTimeout(() => {
           window.location.reload();
-        }, 1500);
+        }, 1200);
       } catch (err: any) {
         setImportError(err.message || "Failed to parse JSON backup file.");
       }
