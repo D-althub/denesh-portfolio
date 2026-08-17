@@ -49,15 +49,16 @@
       "id": "project-1786958118639",
       "title": "The Search",
       "status": "Active Production",
-      "genre": "Feature Film // Drama",
+      "genre": "Action / Thriller",
       "progress": 3,
       "description": "This is the story of a single boy who is about to explore the world",
-      "developmentStage": "Pre-Production / Casting",
+      "developmentStage": "Pre-Production",
       "expectedCompletion": "Q4 2026",
       "posterUrl": "/uploads/the-search-1786986770607.webp",
       "directorNotes": "",
       "visibility": "public",
-      "projectType": "Feature Film"
+      "projectType": "Feature Film",
+      "slug": "the-search"
     },
     {
       "id": "untold-stories",

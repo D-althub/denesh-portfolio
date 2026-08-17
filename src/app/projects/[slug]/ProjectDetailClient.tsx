@@ -44,6 +44,68 @@ import {
 } from "@/utils/projectRoutes";
 
 
+function getAtmosphere(canonicalSlug: string) {
+  switch (canonicalSlug) {
+    case "cursed-wings":
+      return {
+        glowColor: "from-purple-950/40 via-zinc-950 to-[#090909]",
+        accentTag: "DARK FANTASY & MYTHOLOGY",
+        moodBorder: "border-purple-900/40",
+        highlightText: "text-purple-400",
+      };
+    case "untold-stories":
+      return {
+        glowColor: "from-amber-950/40 via-zinc-950 to-[#090909]",
+        accentTag: "INTIMATE RELATIONSHIP DRAMA",
+        moodBorder: "border-[#D4AF37]/40",
+        highlightText: "text-[#D4AF37]",
+      };
+    case "the-love":
+      return {
+        glowColor: "from-rose-950/40 via-zinc-950 to-[#090909]",
+        accentTag: "DEVOTION & ENDURANCE",
+        moodBorder: "border-rose-900/40",
+        highlightText: "text-rose-400",
+      };
+    case "future-film":
+    case "3-days-journey":
+      return {
+        glowColor: "from-amber-900/30 via-zinc-950 to-[#090909]",
+        accentTag: "PSYCHOLOGICAL ROAD CHRONICLE",
+        moodBorder: "border-amber-800/40",
+        highlightText: "text-amber-400",
+      };
+    case "the-saviour":
+      return {
+        glowColor: "from-emerald-950/40 via-zinc-950 to-[#090909]",
+        accentTag: "REDEMPTION & HIGH STAKES",
+        moodBorder: "border-emerald-900/40",
+        highlightText: "text-emerald-400",
+      };
+    case "brocode-dairies":
+      return {
+        glowColor: "from-blue-950/40 via-zinc-950 to-[#090909]",
+        accentTag: "COMING-OF-AGE BROTHERHOOD",
+        moodBorder: "border-blue-900/40",
+        highlightText: "text-blue-400",
+      };
+    case "mayakona":
+      return {
+        glowColor: "from-violet-950/40 via-zinc-950 to-[#090909]",
+        accentTag: "ANCIENT FOLKLORE & CONSCIENCE",
+        moodBorder: "border-violet-900/40",
+        highlightText: "text-violet-400",
+      };
+    default:
+      return {
+        glowColor: "from-[#18150c] via-zinc-950 to-[#090909]",
+        accentTag: "CINEMATIC DOSSIER",
+        moodBorder: "border-[#D4AF37]/30",
+        highlightText: "text-[#D4AF37]",
+      };
+  }
+}
+
 interface ProjectDetailClientProps {
   slug: string;
 }
@@ -296,67 +358,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
   const hasInquiry = Boolean(isConcept);
 
   // Project-Specific Visual Atmosphere Profile
-  const atmosphere = useMemo(() => {
-    switch (canonicalSlug) {
-      case "cursed-wings":
-        return {
-          glowColor: "from-purple-950/40 via-zinc-950 to-[#090909]",
-          accentTag: "DARK FANTASY & MYTHOLOGY",
-          moodBorder: "border-purple-900/40",
-          highlightText: "text-purple-400",
-        };
-      case "untold-stories":
-        return {
-          glowColor: "from-amber-950/40 via-zinc-950 to-[#090909]",
-          accentTag: "INTIMATE RELATIONSHIP DRAMA",
-          moodBorder: "border-[#D4AF37]/40",
-          highlightText: "text-[#D4AF37]",
-        };
-      case "the-love":
-        return {
-          glowColor: "from-rose-950/40 via-zinc-950 to-[#090909]",
-          accentTag: "DEVOTION & ENDURANCE",
-          moodBorder: "border-rose-900/40",
-          highlightText: "text-rose-400",
-        };
-      case "future-film":
-      case "3-days-journey":
-        return {
-          glowColor: "from-amber-900/30 via-zinc-950 to-[#090909]",
-          accentTag: "PSYCHOLOGICAL ROAD CHRONICLE",
-          moodBorder: "border-amber-800/40",
-          highlightText: "text-amber-400",
-        };
-      case "the-saviour":
-        return {
-          glowColor: "from-emerald-950/40 via-zinc-950 to-[#090909]",
-          accentTag: "REDEMPTION & HIGH STAKES",
-          moodBorder: "border-emerald-900/40",
-          highlightText: "text-emerald-400",
-        };
-      case "brocode-dairies":
-        return {
-          glowColor: "from-blue-950/40 via-zinc-950 to-[#090909]",
-          accentTag: "COMING-OF-AGE BROTHERHOOD",
-          moodBorder: "border-blue-900/40",
-          highlightText: "text-blue-400",
-        };
-      case "mayakona":
-        return {
-          glowColor: "from-violet-950/40 via-zinc-950 to-[#090909]",
-          accentTag: "ANCIENT FOLKLORE & CONSCIENCE",
-          moodBorder: "border-violet-900/40",
-          highlightText: "text-violet-400",
-        };
-      default:
-        return {
-          glowColor: "from-[#18150c] via-zinc-950 to-[#090909]",
-          accentTag: "AUTEUR SLATE ITEM",
-          moodBorder: "border-[#D4AF37]/30",
-          highlightText: "text-[#D4AF37]",
-        };
-    }
-  }, [canonicalSlug]);
+  const atmosphere = getAtmosphere(canonicalSlug);
 
   // Type label display
   const typeDisplay =
