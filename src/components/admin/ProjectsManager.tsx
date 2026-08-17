@@ -3,11 +3,12 @@
 import React, { useState, useMemo } from "react";
 import { usePortfolio } from "@/context/PortfolioContext";
 import { Project, DevelopingConcept } from "@/data/portfolioData";
-import { Film, Plus, Edit2, Trash2, Eye, EyeOff, Lock, Check, X, Sparkles, Upload, AlertCircle, Layers } from "lucide-react";
+import { Film, Plus, Edit2, Trash2, Eye, EyeOff, Lock, Check, X, Sparkles, Upload, AlertCircle, Layers, Users, Clapperboard } from "lucide-react";
 
 export interface UnifiedWorkItem {
   id: string;
   title: string;
+  projectType: "Feature Film" | "Short Film" | "Web Series" | "TV Series" | "Documentary";
   genre: string;
   status: string;
   progress: number;
@@ -18,6 +19,7 @@ export interface UnifiedWorkItem {
   directorNotes: string;
   visibility: "public" | "draft" | "private";
   isConcept: boolean;
+  castText?: string;
 }
 
 export function ProjectsManager() {
@@ -41,16 +43,18 @@ export function ProjectsManager() {
 
   const [formState, setFormState] = useState<Partial<UnifiedWorkItem>>({
     title: "",
-    genre: "Feature Film // Drama",
-    status: "Active Production",
+    projectType: "Feature Film",
+    genre: "Psychological Drama",
+    status: "Under Development",
     progress: 50,
     description: "",
-    developmentStage: "Pre-Production / Casting",
+    developmentStage: "Pre-Production / Screenplay",
     expectedCompletion: "Q4 2026",
     posterUrl: "/images/project-placeholder.svg",
     directorNotes: "",
     visibility: "public",
     isConcept: false,
+    castText: "",
   });
 
   // Combine projects and concepts into a unified list
@@ -58,8 +62,9 @@ export function ProjectsManager() {
     const normProjects: UnifiedWorkItem[] = projects.map((p) => ({
       id: p.id,
       title: p.title,
-      genre: p.genre || "Feature Film",
-      status: p.status || "Active Production",
+      projectType: (p.projectType as any) || (p.genre?.toLowerCase().includes("series") ? "Web Series" : "Feature Film"),
+      genre: p.genre || "Drama",
+      status: p.status || "Under Development",
       progress: p.progress ?? 50,
       description: p.logline || p.description || "",
       developmentStage: p.developmentStage || "Pre-Production",
@@ -68,13 +73,15 @@ export function ProjectsManager() {
       directorNotes: p.directorNotes || "",
       visibility: (p.visibility as any) || "public",
       isConcept: false,
+      castText: p.cast ? p.cast.map((c) => c.name + (c.roleName ? ` (${c.roleName})` : "")).join(", ") : "",
     }));
 
     const normConcepts: UnifiedWorkItem[] = concepts.map((c) => ({
       id: c.id,
       title: c.title,
+      projectType: "Feature Film",
       genre: c.genre || "Genesis Concept",
-      status: c.status || "In Research",
+      status: c.status || "Concept",
       progress: 30,
       description: c.premise || c.mood || "",
       developmentStage: c.mood || "Conceptual Research",
@@ -83,6 +90,7 @@ export function ProjectsManager() {
       directorNotes: "",
       visibility: "public",
       isConcept: true,
+      castText: "",
     }));
 
     return [...normProjects, ...normConcepts];
@@ -113,16 +121,18 @@ export function ProjectsManager() {
     setFormState({
       id: `work-${Date.now()}`,
       title: "",
-      genre: "Feature Film // Drama",
-      status: "Active Production",
+      projectType: "Feature Film",
+      genre: "Psychological Drama",
+      status: "Under Development",
       progress: 50,
       description: "",
-      developmentStage: "Pre-Production / Casting",
+      developmentStage: "Pre-Production / Screenplay",
       expectedCompletion: "Q4 2026",
       posterUrl: "/images/project-placeholder.svg",
       directorNotes: "",
       visibility: "public",
       isConcept: false,
+      castText: "",
     });
   };
 
@@ -166,6 +176,20 @@ export function ProjectsManager() {
 
     const isConcept = formState.isConcept || false;
 
+    // Parse castText into structured cast array
+    const parsedCast = formState.castText
+      ? formState.castText
+          .split(",")
+          .map((item) => item.trim())
+          .filter(Boolean)
+          .map((item, idx) => {
+            const parts = item.split("(");
+            const name = parts[0].trim();
+            const roleName = parts[1] ? parts[1].replace(")", "").trim() : "Cast";
+            return { id: `c-${idx}-${Date.now()}`, name, roleName };
+          })
+      : undefined;
+
     if (isCreating) {
       const newId = formState.id || `${isConcept ? "concept" : "project"}-${Date.now()}`;
       if (isConcept) {
@@ -173,7 +197,7 @@ export function ProjectsManager() {
           id: newId,
           title: formState.title || "Untitled Concept",
           genre: formState.genre || "Genesis Concept",
-          status: formState.status || "In Research",
+          status: formState.status || "Concept",
           premise: formState.description || "",
           mood: formState.developmentStage || "Conceptual Research",
           posterUrl: formState.posterUrl || "/images/the-saviour.jpg",
@@ -183,15 +207,17 @@ export function ProjectsManager() {
         addProject({
           id: newId,
           title: formState.title || "Untitled Production",
-          status: formState.status || "In Development",
-          genre: formState.genre || "Feature Film",
+          projectType: formState.projectType || "Feature Film",
+          status: formState.status || "Under Development",
+          genre: formState.genre || "Psychological Drama",
           progress: Number(formState.progress) || 0,
           description: formState.description || "",
-          developmentStage: formState.developmentStage || "Development",
+          developmentStage: formState.developmentStage || "Pre-Production",
           expectedCompletion: formState.expectedCompletion || "TBA",
           posterUrl: formState.posterUrl || "/images/project-placeholder.svg",
           directorNotes: formState.directorNotes || "",
           visibility: targetVisibility,
+          cast: parsedCast,
         });
       }
     } else if (editingId) {
@@ -207,6 +233,7 @@ export function ProjectsManager() {
       } else {
         updateProject(editingId, {
           title: formState.title,
+          projectType: formState.projectType,
           genre: formState.genre,
           status: formState.status,
           progress: Number(formState.progress) || 0,
@@ -216,6 +243,7 @@ export function ProjectsManager() {
           posterUrl: formState.posterUrl,
           directorNotes: formState.directorNotes,
           visibility: targetVisibility,
+          cast: parsedCast,
         });
       }
     }
@@ -255,7 +283,7 @@ export function ProjectsManager() {
             <span>THEATRICAL PRODUCTIONS CANON</span>
           </h2>
           <p className="font-mono text-xs text-zinc-400 mt-1 uppercase tracking-wider">
-            Manage all feature films, web series, and genesis concepts (`{allWorks.length}` total works).
+            Manage feature films, web series, concepts, statuses, genres, and cast members (`{allWorks.length}` works).
           </p>
         </div>
 
@@ -324,38 +352,9 @@ export function ProjectsManager() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <div className="space-y-2">
-              <label className="block font-mono text-[11px] uppercase tracking-wider text-zinc-300">
-                Classification Type
-              </label>
-              <div className="grid grid-cols-2 gap-3 pt-1">
-                <button
-                  type="button"
-                  onClick={() => setFormState({ ...formState, isConcept: false })}
-                  className={`py-2 px-3 rounded border font-mono text-xs uppercase tracking-wider transition ${
-                    !formState.isConcept
-                      ? "border-[#D4AF37] bg-[#D4AF37]/20 text-[#D4AF37] font-bold"
-                      : "border-zinc-800 bg-black text-zinc-400"
-                  }`}
-                >
-                  Feature Film / Series
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setFormState({ ...formState, isConcept: true })}
-                  className={`py-2 px-3 rounded border font-mono text-xs uppercase tracking-wider transition ${
-                    formState.isConcept
-                      ? "border-amber-400 bg-amber-400/20 text-amber-300 font-bold"
-                      : "border-zinc-800 bg-black text-zinc-400"
-                  }`}
-                >
-                  Genesis Concept
-                </button>
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              <label className="block font-mono text-[11px] uppercase tracking-wider text-zinc-300">
+            {/* Title */}
+            <div className="space-y-2 sm:col-span-2">
+              <label className="block font-mono text-[11px] uppercase tracking-wider text-zinc-300 font-bold">
                 Production Title *
               </label>
               <input
@@ -368,32 +367,69 @@ export function ProjectsManager() {
               />
             </div>
 
+            {/* Dropdown 1: Film or Series */}
             <div className="space-y-2">
-              <label className="block font-mono text-[11px] uppercase tracking-wider text-zinc-300">
-                Genre / Classification
+              <label className="block font-mono text-[11px] uppercase tracking-wider text-[#D4AF37] font-bold flex items-center gap-1.5">
+                <Clapperboard className="h-3.5 w-3.5 text-[#D4AF37]" />
+                <span>1 // Format Type (Film or Series) *</span>
               </label>
-              <input
-                type="text"
-                value={formState.genre || ""}
-                onChange={(e) => setFormState({ ...formState, genre: e.target.value })}
+              <select
+                value={formState.projectType || "Feature Film"}
+                onChange={(e) => setFormState({ ...formState, projectType: e.target.value as any })}
                 className="w-full rounded border border-zinc-800 bg-black px-4 py-2.5 font-mono text-sm text-white focus:border-[#D4AF37] focus:outline-none"
-                placeholder="Feature Film // Psychological Drama"
-              />
+              >
+                <option value="Feature Film">Feature Film</option>
+                <option value="Short Film">Short Film</option>
+                <option value="Web Series">Web Series</option>
+                <option value="TV Series">TV Series</option>
+                <option value="Documentary">Documentary</option>
+              </select>
             </div>
 
+            {/* Dropdown 2: Project Status & Stage */}
             <div className="space-y-2">
-              <label className="block font-mono text-[11px] uppercase tracking-wider text-zinc-300">
-                Production Status
+              <label className="block font-mono text-[11px] uppercase tracking-wider text-[#D4AF37] font-bold flex items-center gap-1.5">
+                <Layers className="h-3.5 w-3.5 text-[#D4AF37]" />
+                <span>2 // Project Status & Stage *</span>
               </label>
-              <input
-                type="text"
-                value={formState.status || ""}
+              <select
+                value={formState.status || "Under Development"}
                 onChange={(e) => setFormState({ ...formState, status: e.target.value })}
                 className="w-full rounded border border-zinc-800 bg-black px-4 py-2.5 font-mono text-sm text-white focus:border-[#D4AF37] focus:outline-none"
-                placeholder="Active Production / Post-Production"
-              />
+              >
+                <option value="Concept">Concept</option>
+                <option value="Under Development">Under Development</option>
+                <option value="Pre-Production">Pre-Production</option>
+                <option value="In Production">In Production</option>
+                <option value="Post-Production">Post-Production</option>
+                <option value="Completed / Released">Completed / Released</option>
+              </select>
             </div>
 
+            {/* Dropdown 3: Genre */}
+            <div className="space-y-2">
+              <label className="block font-mono text-[11px] uppercase tracking-wider text-[#D4AF37] font-bold flex items-center gap-1.5">
+                <Sparkles className="h-3.5 w-3.5 text-[#D4AF37]" />
+                <span>3 // Primary Genre *</span>
+              </label>
+              <select
+                value={formState.genre || "Psychological Drama"}
+                onChange={(e) => setFormState({ ...formState, genre: e.target.value })}
+                className="w-full rounded border border-zinc-800 bg-black px-4 py-2.5 font-mono text-sm text-white focus:border-[#D4AF37] focus:outline-none"
+              >
+                <option value="Psychological Drama">Psychological Drama</option>
+                <option value="Sci-Fi / Cyberpunk">Sci-Fi / Cyberpunk</option>
+                <option value="Action / Thriller">Action / Thriller</option>
+                <option value="Romance / Drama">Romance / Drama</option>
+                <option value="Crime / Mystery">Crime / Mystery</option>
+                <option value="Horror / Supernatural">Horror / Supernatural</option>
+                <option value="Comedy / Satire">Comedy / Satire</option>
+                <option value="Documentary">Documentary</option>
+                <option value="Drama">Drama</option>
+              </select>
+            </div>
+
+            {/* Development Progress */}
             {!formState.isConcept && (
               <div className="space-y-2">
                 <label className="block font-mono text-[11px] uppercase tracking-wider text-zinc-300">
@@ -410,9 +446,10 @@ export function ProjectsManager() {
               </div>
             )}
 
+            {/* Milestone Stage */}
             <div className="space-y-2">
               <label className="block font-mono text-[11px] uppercase tracking-wider text-zinc-300">
-                Current Milestone / Mood
+                Current Milestone Stage
               </label>
               <input
                 type="text"
@@ -423,6 +460,7 @@ export function ProjectsManager() {
               />
             </div>
 
+            {/* Target Timeline */}
             <div className="space-y-2">
               <label className="block font-mono text-[11px] uppercase tracking-wider text-zinc-300">
                 Target Release / Timeline
@@ -436,6 +474,25 @@ export function ProjectsManager() {
               />
             </div>
 
+            {/* Field 4: Write Cast & Starring Ensemble */}
+            <div className="space-y-2 sm:col-span-2">
+              <label className="block font-mono text-[11px] uppercase tracking-wider text-[#D4AF37] font-bold flex items-center gap-1.5">
+                <Users className="h-3.5 w-3.5 text-[#D4AF37]" />
+                <span>4 // Cast & Starring Ensemble (Write Cast Members)</span>
+              </label>
+              <textarea
+                rows={2}
+                value={formState.castText || ""}
+                onChange={(e) => setFormState({ ...formState, castText: e.target.value })}
+                className="w-full rounded border border-zinc-800 bg-black px-4 py-2.5 font-mono text-sm text-white focus:border-[#D4AF37] focus:outline-none"
+                placeholder="e.g. Denesh Satya Sai (Director/Lead), Actor A (Protagonist), Actor B (Co-Star)"
+              />
+              <span className="font-mono text-[10px] text-zinc-500 block">
+                Tip: Separate actors with commas. Optional role names can be written inside parentheses e.g. `Actor Name (Role)`.
+              </span>
+            </div>
+
+            {/* Synopsis */}
             <div className="space-y-2 sm:col-span-2">
               <label className="block font-mono text-[11px] uppercase tracking-wider text-zinc-300">
                 Logline / Premise Synopsis
@@ -496,6 +553,7 @@ export function ProjectsManager() {
               )}
             </div>
 
+            {/* Visibility Status */}
             <div className="space-y-2 sm:col-span-2">
               <label className="block font-mono text-[11px] uppercase tracking-wider text-zinc-300">
                 Visibility Status
@@ -574,11 +632,9 @@ export function ProjectsManager() {
                       <h3 className="font-serif text-xl font-bold text-white group-hover:text-[#D4AF37] transition">
                         {w.title}
                       </h3>
-                      {w.isConcept && (
-                        <span className="rounded bg-amber-500/20 border border-amber-500/40 px-2 py-0.5 font-mono text-[9px] uppercase text-amber-300 font-bold">
-                          Concept
-                        </span>
-                      )}
+                      <span className="rounded bg-[#D4AF37]/15 border border-[#D4AF37]/40 px-2 py-0.5 font-mono text-[9px] uppercase text-[#D4AF37] font-bold">
+                        {w.projectType}
+                      </span>
                     </div>
                     <p className="font-mono text-xs text-zinc-400 mt-1">{w.genre}</p>
                     <p className="font-mono text-[10px] text-[#D4AF37] mt-0.5">{w.status}</p>
@@ -605,6 +661,16 @@ export function ProjectsManager() {
               </div>
 
               <p className="text-xs text-zinc-400 leading-relaxed line-clamp-2">{w.description}</p>
+
+              {/* Cast & Starring Display if present */}
+              {w.castText && (
+                <div className="font-mono text-xs text-zinc-300 bg-black/50 p-2.5 rounded border border-zinc-800/80">
+                  <span className="text-[#D4AF37] font-bold text-[10px] uppercase block mb-1">
+                    Starring Ensemble:
+                  </span>
+                  <span>{w.castText}</span>
+                </div>
+              )}
 
               {/* Progress Bar (or Concept Stage) */}
               <div className="space-y-1.5 pt-2 border-t border-zinc-800/80">

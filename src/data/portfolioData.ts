@@ -1,4 +1,4 @@
-export type ProjectType = "Short Film" | "Web Series" | "Feature Film" | "Script Only" | "Concept";
+export type ProjectType = "Feature Film" | "Short Film" | "Web Series" | "TV Series" | "Documentary" | "Script Only" | "Concept";
 export type ProjectStatus = "Idea" | "Writing" | "Development" | "Pre Production" | "Production" | "Post Production" | "Released" | "Archived";
 
 export interface Project {
