@@ -163,6 +163,7 @@ export interface PortfolioData {
   testimonials: Testimonial[];
   showreel: {
     videoUrl: string;
+    embedUrl?: string;
     directorsVision: string;
     creativePhilosophy: string;
     favoriteGenres: string[];
@@ -284,7 +285,7 @@ export const initialPortfolioData: PortfolioData = {
         { seasonNumber: 1, title: "Season 1: Obsidian Rise", synopsis: "The awakening of the cursed bloodline and the flight from the High Citadel." }
       ],
       episodes: [
-        { id: "ep-1", seasonNumber: 1, episodeNumber: 1, title: "Pilot: Blood & Feather", synopsis: "Vaelin discovers the dark mark upon his back as the inquisitors close in.", videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ", duration: "45m" }
+        { id: "ep-1", seasonNumber: 1, episodeNumber: 1, title: "Pilot: Blood & Feather", synopsis: "Vaelin discovers the dark mark upon his back as the inquisitors close in.", videoUrl: "https://www.youtube.com/watch?v=aQ3y_3o8Pms", duration: "45m" }
       ],
       characters: [
         { name: "Vaelin", arc: "From hunted outcast to reluctant leader of the winged rebellion." }

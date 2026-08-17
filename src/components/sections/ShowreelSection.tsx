@@ -132,7 +132,7 @@ export function ShowreelSection() {
       {/* Video Modal Player */}
       <AnimatePresence>
         {isPlaying && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -144,24 +144,24 @@ export function ShowreelSection() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="relative z-10 w-full max-w-5xl overflow-hidden rounded-2xl border border-[#D4AF37]/40 bg-black shadow-2xl"
+              className="relative z-10 w-full max-w-[94vw] sm:max-w-5xl overflow-hidden rounded-xl sm:rounded-2xl border border-[#D4AF37]/40 bg-black shadow-2xl"
             >
-              <div className="flex items-center justify-between border-b border-zinc-800 bg-[#121212] px-6 py-4">
-                <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#D4AF37]">
+              <div className="flex items-center justify-between border-b border-zinc-800 bg-[#121212] px-4 sm:px-6 py-3 sm:py-4">
+                <span className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.25em] text-[#D4AF37] truncate">
                   DSS FILMS // 2026 DIRECTOR SHOWREEL
                 </span>
                 <button
                   onClick={() => setIsPlaying(false)}
-                  className="rounded-full border border-zinc-700 bg-black p-1.5 text-zinc-300 hover:text-white"
+                  className="rounded-full border border-zinc-700 bg-black p-2 text-zinc-300 hover:bg-[#D4AF37] hover:text-black transition shrink-0 ml-2"
                 >
-                  <X className="h-5 w-5" />
+                  <X className="h-4 w-4 sm:h-5 sm:w-5" />
                 </button>
               </div>
 
               <div className="aspect-video w-full bg-black flex items-center justify-center relative">
                 <iframe
                   className="h-full w-full"
-                  src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&mute=0"
+                  src={showreel.embedUrl || "https://www.youtube.com/embed/aQ3y_3o8Pms?autoplay=1&mute=0"}
                   title="Director Showreel"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
