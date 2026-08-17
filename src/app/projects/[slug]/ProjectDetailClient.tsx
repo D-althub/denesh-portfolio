@@ -372,7 +372,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
     >
       <Navbar />
 
-      <main className="pt-28 sm:pt-32 pb-32">
+      <main className="relative z-20 pt-28 sm:pt-32 pb-32">
         {/* Top Breadcrumbs & Previous/Next Quick Nav */}
         <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 mb-8 flex items-center justify-between">
           <Link

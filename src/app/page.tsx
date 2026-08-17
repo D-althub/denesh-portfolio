@@ -8,7 +8,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-[#090909] text-white selection:bg-[#D4AF37]/30 selection:text-white">
       <Navbar />
-      <main className="relative overflow-hidden">
+      <main className="relative z-20 overflow-hidden">
         <HeroSection />
         <FeaturedProjectSection />
         <CurrentProjectsSection />

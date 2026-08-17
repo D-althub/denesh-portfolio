@@ -24,7 +24,7 @@ export default function AboutPage() {
     <div className="min-h-screen bg-[#090909] text-white selection:bg-[#D4AF37]/30 selection:text-white">
       <Navbar />
 
-      <main className="pt-28 pb-28">
+      <main className="relative z-20 pt-28 pb-28">
         {/* Header: Director's Statement / Manifesto */}
         <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 mb-20">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-8 border-b border-zinc-800">
@@ -450,159 +450,35 @@ export default function AboutPage() {
                   "DSS Productions is founded on a singular principle: protecting the delicate vision of the filmmaker from commercial dilution. As we expand into feature films and limited series, our studio acts as a sanctuary where rigorous acoustic design, poetic cinematography, and human empathy remain paramount above all else."}
               </p>
 
-              <div className="pt-6 grid grid-cols-1 sm:grid-cols-3 gap-6 border-t border-zinc-800">
-                <div className="flex items-center space-x-3">
-                  <CheckCircle2 className="h-5 w-5 text-[#D4AF37] shrink-0" />
-                  <span className="font-mono text-xs uppercase tracking-wider text-zinc-300">
-                    Uncompromised Creative Control
-                  </span>
+              <div className="pt-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-t border-zinc-800">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 flex-1">
+                  <div className="flex items-center space-x-3">
+                    <CheckCircle2 className="h-5 w-5 text-[#D4AF37] shrink-0" />
+                    <span className="font-mono text-xs uppercase tracking-wider text-zinc-300">
+                      Uncompromised Creative Control
+                    </span>
+                  </div>
+                  <div className="flex items-center space-x-3">
+                    <CheckCircle2 className="h-5 w-5 text-[#D4AF37] shrink-0" />
+                    <span className="font-mono text-xs uppercase tracking-wider text-zinc-300">
+                      Acoustic & Visual Immersion
+                    </span>
+                  </div>
+                  <div className="flex items-center space-x-3">
+                    <CheckCircle2 className="h-5 w-5 text-[#D4AF37] shrink-0" />
+                    <span className="font-mono text-xs uppercase tracking-wider text-zinc-300">
+                      Stories That Stay With You
+                    </span>
+                  </div>
                 </div>
-                <div className="flex items-center space-x-3">
-                  <CheckCircle2 className="h-5 w-5 text-[#D4AF37] shrink-0" />
-                  <span className="font-mono text-xs uppercase tracking-wider text-zinc-300">
-                    Acoustic & Visual Immersion
-                  </span>
-                </div>
-                <div className="flex items-center space-x-3">
-                  <CheckCircle2 className="h-5 w-5 text-[#D4AF37] shrink-0" />
-                  <span className="font-mono text-xs uppercase tracking-wider text-zinc-300">
-                    Stories That Stay With You
-                  </span>
-                </div>
-              </div>
-            </div>
 
-            {/* Slate Table Representation */}
-            <div className="relative z-10 space-y-6 pt-6 border-t border-zinc-800/80">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#D4AF37] block font-bold">
-                    PRODUCTION SLATE // OFFICIAL DIRECTORY
-                  </span>
-                  <h3 className="font-serif text-2xl sm:text-3xl text-white font-light">
-                    Active & Developing Slate
-                  </h3>
-                </div>
                 <Link
                   href="/projects"
-                  className="font-mono text-xs uppercase tracking-widest text-[#D4AF37] hover:text-white transition inline-flex items-center gap-2"
+                  className="inline-flex items-center justify-center gap-3 px-8 py-3.5 rounded-full border border-[#D4AF37] bg-[#D4AF37] text-black font-mono text-xs uppercase tracking-[0.2em] font-bold hover:bg-transparent hover:text-[#D4AF37] transition shadow-[0_0_25px_rgba(212,175,55,0.3)] shrink-0"
                 >
-                  <span>Explore Interactive Slate</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <span>Explore Story Slate</span>
+                  <ArrowRight className="w-4 h-4" />
                 </Link>
-              </div>
-
-              {/* Responsive Table Container */}
-              <div className="overflow-x-auto rounded-2xl border border-zinc-800/90 bg-black/60 shadow-xl">
-                <table className="w-full text-left border-collapse min-w-[700px]">
-                  <thead>
-                    <tr className="border-b border-zinc-800 bg-[#121212]/80 text-[10px] font-mono uppercase tracking-[0.25em] text-zinc-400">
-                      <th className="py-4 px-6">Project Title</th>
-                      <th className="py-4 px-6">Format</th>
-                      <th className="py-4 px-6">Status</th>
-                      <th className="py-4 px-6">Genre / Focus</th>
-                      <th className="py-4 px-6">Timeline</th>
-                      <th className="py-4 px-6 text-right">Dossier</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-zinc-900 text-xs font-mono">
-                    {[
-                      {
-                        title: "Untold Stories",
-                        slug: "untold-stories",
-                        format: "Web Series",
-                        status: "In Development",
-                        genre: "Romantic Drama",
-                        timeline: "Q4 2026",
-                      },
-                      {
-                        title: "Cursed Wings",
-                        slug: "cursed-wings",
-                        format: "Web Series",
-                        status: "In Development",
-                        genre: "Dark Fantasy Series",
-                        timeline: "Q3 2027",
-                      },
-                      {
-                        title: "The Love",
-                        slug: "the-love",
-                        format: "Feature Film",
-                        status: "In Writing",
-                        genre: "Intimate Drama",
-                        timeline: "Q2 2027",
-                      },
-                      {
-                        title: "Future Film",
-                        slug: "future-film",
-                        format: "Feature Film",
-                        status: "In Development",
-                        genre: "Road Trip Drama • Thriller",
-                        timeline: "Q1 2027",
-                      },
-                      {
-                        title: "3 Days Journey",
-                        slug: "3-days-journey",
-                        format: "Feature Film",
-                        status: "In Development",
-                        genre: "Road Trip Drama • Thriller",
-                        timeline: "Q1 2027",
-                      },
-                      {
-                        title: "The Saviour",
-                        slug: "the-saviour",
-                        format: "Feature Concept",
-                        status: "Concept",
-                        genre: "Psychological Thriller",
-                        timeline: "Future Slate",
-                      },
-
-                      {
-                        title: "brocode dairies",
-                        slug: "brocode-dairies",
-                        format: "Feature Concept",
-                        status: "Concept",
-                        genre: "Coming-of-Age Drama",
-                        timeline: "Future Slate",
-                      },
-                      {
-                        title: "mayakona",
-                        slug: "mayakona",
-                        format: "Feature Concept",
-                        status: "Concept",
-                        genre: "Mystic Drama / Thriller",
-                        timeline: "Future Slate",
-                      },
-                    ].map((row) => (
-                      <tr
-                        key={row.slug}
-                        className="group hover:bg-[#18150c]/80 transition-colors"
-                      >
-                        <td className="py-4 px-6 font-serif text-base text-white group-hover:text-[#D4AF37] transition font-medium">
-                          {row.title}
-                        </td>
-                        <td className="py-4 px-6 text-zinc-400 uppercase tracking-wider">
-                          {row.format}
-                        </td>
-                        <td className="py-4 px-6">
-                          <span className="inline-block px-2.5 py-0.5 rounded border border-zinc-800 bg-zinc-900/90 text-[10px] text-[#D4AF37] font-semibold">
-                            {row.status}
-                          </span>
-                        </td>
-                        <td className="py-4 px-6 text-zinc-400">{row.genre}</td>
-                        <td className="py-4 px-6 text-zinc-500">{row.timeline}</td>
-                        <td className="py-4 px-6 text-right">
-                          <Link
-                            href={getProjectDossierRoute(row)}
-                            className="inline-flex items-center gap-1.5 text-xs text-[#D4AF37] hover:text-white uppercase tracking-wider font-semibold group-hover:underline"
-                          >
-                            <span>Open Dossier</span>
-                            <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" />
-                          </Link>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
               </div>
             </div>
           </div>

@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Navbar } from "@/components/navigation/Navbar";
 import { Footer } from "@/components/sections/Footer";
@@ -43,6 +44,7 @@ const FILTER_TABS: { id: ProjectFilterType; label: string }[] = [
 ];
 
 export default function ProjectsPage() {
+  const router = useRouter();
   const { data } = usePortfolio();
   const [activeFilter, setActiveFilter] = useState<ProjectFilterType>("ALL");
 
@@ -153,7 +155,7 @@ export default function ProjectsPage() {
     <div className="min-h-screen bg-[#090909] text-white selection:bg-[#D4AF37]/30 selection:text-white">
       <Navbar />
 
-      <main className="pt-28 pb-32">
+      <main className="relative z-20 pt-28 pb-32">
         {/* Cinematic Netflix-style Billboard Banner */}
         {featuredBillboard && (
           <section className="relative max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 mb-20">
@@ -297,102 +299,108 @@ export default function ProjectsPage() {
 
                 {/* Grid of Cards for this Story Group */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                  {group.items.map((card, idx) => (
-                    <motion.div
-                      key={card.id || `card-${idx}`}
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.5, delay: idx * 0.06 }}
-                      className="group relative flex flex-col rounded-2xl overflow-hidden border border-zinc-800/80 bg-[#121212] transition-all duration-500 hover:border-[#D4AF37]/60 hover:shadow-[0_15px_50px_rgba(0,0,0,0.9)] justify-between"
-                    >
-                      {/* Top Poster Frame */}
-                      <div>
-                        <div className="relative aspect-[16/10] w-full overflow-hidden bg-black">
-                          <img
-                            src={card.posterUrl}
-                            alt={card.title}
-                            loading="lazy"
-                            onError={(e) => {
-                              e.currentTarget.src = "/images/project-placeholder.svg";
-                            }}
-                            className={`h-full w-full object-cover filter contrast-[1.1] transition-transform duration-700 group-hover:scale-105 ${
+                  {group.items.map((card, idx) => {
+                    const targetRoute = getProjectDossierRoute(card);
+                    return (
+                      <motion.div
+                        key={card.id || `card-${idx}`}
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.5, delay: idx * 0.06 }}
+                      >
+                        <Link
+                          href={targetRoute}
+                          onClick={() => {
+                            router.push(targetRoute);
+                          }}
+                          className="group relative flex flex-col rounded-2xl overflow-hidden border border-zinc-800/80 bg-[#121212] transition-all duration-500 hover:border-[#D4AF37]/60 hover:shadow-[0_15px_50px_rgba(0,0,0,0.9)] justify-between cursor-pointer text-left block h-full"
+                        >
+                          {/* Top Poster Frame */}
+                          <div>
+                            <div className="relative aspect-[16/10] w-full overflow-hidden bg-black">
+                              <img
+                                src={card.posterUrl}
+                                alt={card.title}
+                                loading="lazy"
+                                onError={(e) => {
+                                  e.currentTarget.src = "/images/project-placeholder.svg";
+                                }}
+                                className={`h-full w-full object-cover filter contrast-[1.1] transition-transform duration-700 group-hover:scale-105 ${
+                                  card.isBlurred ? "blur-md brightness-50" : ""
+                                }`}
+                              />
+                              <div className="absolute inset-0 bg-gradient-to-t from-[#121212] via-transparent to-black/40 pointer-events-none" />
 
-                              card.isBlurred ? "blur-md brightness-50" : ""
-                            }`}
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-[#121212] via-transparent to-black/40" />
+                              {/* Clear Status Badge */}
+                              <div className="absolute top-4 right-4 z-10 flex items-center space-x-2 rounded-full border border-zinc-700/80 bg-black/80 backdrop-blur-md px-3.5 py-1 pointer-events-none">
+                                <span
+                                  className={`h-2 w-2 rounded-full ${
+                                    card.status === "IN PRODUCTION" || card.status === "RELEASED"
+                                      ? "bg-[#D4AF37] animate-pulse"
+                                      : card.status === "PRE-PRODUCTION"
+                                      ? "bg-amber-400"
+                                      : "bg-zinc-400"
+                                  }`}
+                                />
+                                <span className="font-mono text-[9px] uppercase tracking-widest text-zinc-200 font-bold">
+                                  {card.status}
+                                </span>
+                              </div>
 
-                          {/* Clear Status Badge */}
-                          <div className="absolute top-4 right-4 z-10 flex items-center space-x-2 rounded-full border border-zinc-700/80 bg-black/80 backdrop-blur-md px-3.5 py-1">
-                            <span
-                              className={`h-2 w-2 rounded-full ${
-                                card.status === "IN PRODUCTION" || card.status === "RELEASED"
-                                  ? "bg-[#D4AF37] animate-pulse"
-                                  : card.status === "PRE-PRODUCTION"
-                                  ? "bg-amber-400"
-                                  : "bg-zinc-400"
-                              }`}
-                            />
-                            <span className="font-mono text-[9px] uppercase tracking-widest text-zinc-200 font-bold">
-                              {card.status}
-                            </span>
+                              {/* Genre Tag */}
+                              <div className="absolute bottom-4 left-4 z-10 pointer-events-none">
+                                <span className="rounded-full border border-zinc-700 bg-black/85 backdrop-blur-md px-3 py-1 text-[10px] font-mono uppercase tracking-widest text-[#D4AF37]">
+                                  {card.genre}
+                                </span>
+                              </div>
+                            </div>
+
+                            {/* Title & Description */}
+                            <div className="p-7 space-y-3">
+                              <h4 className="font-serif text-2xl font-bold text-white tracking-wide group-hover:text-[#D4AF37] transition">
+                                {card.title}
+                              </h4>
+                              <p className="text-sm text-zinc-400 font-light leading-relaxed line-clamp-3">
+                                {card.description}
+                              </p>
+                            </div>
                           </div>
 
-                          {/* Genre Tag */}
-                          <div className="absolute bottom-4 left-4 z-10">
-                            <span className="rounded-full border border-zinc-700 bg-black/85 backdrop-blur-md px-3 py-1 text-[10px] font-mono uppercase tracking-widest text-[#D4AF37]">
-                              {card.genre}
-                            </span>
+                          {/* Footer & Open Cinematic Dossier Button */}
+                          <div className="p-7 pt-0 space-y-4">
+                            <div className="space-y-3 pt-4 border-t border-zinc-800/80">
+                              {/* Stage / Milestone info */}
+                              <div className="flex items-center justify-between text-xs font-mono">
+                                <span className="text-zinc-500 uppercase tracking-wider text-[10px]">
+                                  {card.isConcept ? "Genesis Concept" : "Development Stage"}
+                                </span>
+                                <span className="text-zinc-300 font-medium truncate max-w-[170px]">
+                                  {card.developmentStage}
+                                </span>
+                              </div>
+
+                              {/* Target Timeline */}
+                              <div className="flex items-center justify-between text-xs font-mono">
+                                <span className="text-zinc-500 uppercase tracking-wider text-[10px]">
+                                  Premiere Target
+                                </span>
+                                <span className="text-[#D4AF37] font-semibold">
+                                  {card.expectedCompletion}
+                                </span>
+                              </div>
+
+                              {/* Universal Dossier CTA Button Visual */}
+                              <div className="w-full flex items-center justify-center space-x-2 rounded-xl border border-zinc-800 bg-zinc-900/80 py-3 text-xs font-mono uppercase tracking-[0.2em] text-zinc-200 transition-all duration-300 group-hover:border-[#D4AF37] group-hover:bg-[#D4AF37]/10 group-hover:text-[#D4AF37] group-hover:shadow-[0_0_20px_rgba(212,175,55,0.25)]">
+                                <span>Open Cinematic Dossier</span>
+                                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                              </div>
+                            </div>
                           </div>
-                        </div>
-
-                        {/* Title & Description */}
-                        <div className="p-7 space-y-3">
-                          <h4 className="font-serif text-2xl font-bold text-white tracking-wide group-hover:text-[#D4AF37] transition">
-                            {card.title}
-                          </h4>
-                          <p className="text-sm text-zinc-400 font-light leading-relaxed line-clamp-3">
-                            {card.description}
-                          </p>
-                        </div>
-                      </div>
-
-                      {/* Footer & Open Cinematic Dossier Button */}
-                      <div className="p-7 pt-0 space-y-4">
-                        <div className="space-y-3 pt-4 border-t border-zinc-800/80">
-                          {/* Stage / Milestone info */}
-                          <div className="flex items-center justify-between text-xs font-mono">
-                            <span className="text-zinc-500 uppercase tracking-wider text-[10px]">
-                              {card.isConcept ? "Genesis Concept" : "Development Stage"}
-                            </span>
-                            <span className="text-zinc-300 font-medium truncate max-w-[170px]">
-                              {card.developmentStage}
-                            </span>
-                          </div>
-
-                          {/* Target Timeline */}
-                          <div className="flex items-center justify-between text-xs font-mono">
-                            <span className="text-zinc-500 uppercase tracking-wider text-[10px]">
-                              Premiere Target
-                            </span>
-                            <span className="text-[#D4AF37] font-semibold">
-                              {card.expectedCompletion}
-                            </span>
-                          </div>
-
-                          {/* Universal Dossier CTA Button */}
-                          <Link
-                            href={getProjectDossierRoute(card)}
-                            className="w-full flex items-center justify-center space-x-2 rounded-xl border border-zinc-800 bg-zinc-900/80 py-3 text-xs font-mono uppercase tracking-[0.2em] text-zinc-200 transition-all duration-300 group-hover:border-[#D4AF37] group-hover:bg-[#D4AF37]/10 group-hover:text-[#D4AF37] group-hover:shadow-[0_0_20px_rgba(212,175,55,0.25)]"
-                          >
-                            <span>Open Cinematic Dossier</span>
-                            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-                          </Link>
-                        </div>
-                      </div>
-                    </motion.div>
-                  ))}
+                        </Link>
+                      </motion.div>
+                    );
+                  })}
                 </div>
               </div>
             ))
