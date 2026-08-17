@@ -190,11 +190,21 @@ export function ProjectsManager() {
           })
       : undefined;
 
+    const generatedSlug = formState.title
+      ? formState.title
+          .toLowerCase()
+          .trim()
+          .replace(/[^a-z0-9-]/g, "-")
+          .replace(/-+/g, "-")
+          .replace(/^-|-$/g, "")
+      : undefined;
+
     if (isCreating) {
-      const newId = formState.id || `${isConcept ? "concept" : "project"}-${Date.now()}`;
+      const newId = generatedSlug || `work-${Date.now()}`;
       if (isConcept) {
         addConcept({
           id: newId,
+          slug: generatedSlug,
           title: formState.title || "Untitled Concept",
           genre: formState.genre || "Genesis Concept",
           status: formState.status || "Concept",
@@ -206,6 +216,7 @@ export function ProjectsManager() {
       } else {
         addProject({
           id: newId,
+          slug: generatedSlug,
           title: formState.title || "Untitled Production",
           projectType: formState.projectType || "Feature Film",
           status: formState.status || "Under Development",
@@ -223,6 +234,7 @@ export function ProjectsManager() {
     } else if (editingId) {
       if (isConcept) {
         updateConcept(editingId, {
+          slug: generatedSlug,
           title: formState.title,
           genre: formState.genre,
           status: formState.status,
@@ -232,6 +244,7 @@ export function ProjectsManager() {
         });
       } else {
         updateProject(editingId, {
+          slug: generatedSlug,
           title: formState.title,
           projectType: formState.projectType,
           genre: formState.genre,

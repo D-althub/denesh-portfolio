@@ -85,7 +85,7 @@ export function getCanonicalProjectSlug(
     return s;
   }
 
-  // Object case: Priority 1: slug, Priority 2: id, Priority 3: title
+  // Object case: Priority 1: slug, Priority 2: title, Priority 3: id
   if (projectOrIdentifier.slug) {
     const s = slugify(projectOrIdentifier.slug);
     if (s) {
@@ -99,18 +99,6 @@ export function getCanonicalProjectSlug(
     }
   }
 
-  if (projectOrIdentifier.id) {
-    const idSlug = slugify(projectOrIdentifier.id);
-    if (idSlug) {
-      if (LEGACY_PROJECT_ALIASES[idSlug]) {
-        return LEGACY_PROJECT_ALIASES[idSlug];
-      }
-      if (PROJECT_PAGE_ROUTES[idSlug]) {
-        return PROJECT_PAGE_ROUTES[idSlug].replace("/projects/", "");
-      }
-    }
-  }
-
   if (projectOrIdentifier.title) {
     const titleSlug = slugify(projectOrIdentifier.title);
     if (titleSlug) {
@@ -120,15 +108,21 @@ export function getCanonicalProjectSlug(
       if (PROJECT_PAGE_ROUTES[titleSlug]) {
         return PROJECT_PAGE_ROUTES[titleSlug].replace("/projects/", "");
       }
+      return titleSlug;
     }
   }
 
-  // Fallback to normalized id or title if not found in alias maps
   if (projectOrIdentifier.id) {
-    return slugify(projectOrIdentifier.id);
-  }
-  if (projectOrIdentifier.title) {
-    return slugify(projectOrIdentifier.title);
+    const idSlug = slugify(projectOrIdentifier.id);
+    if (idSlug) {
+      if (LEGACY_PROJECT_ALIASES[idSlug]) {
+        return LEGACY_PROJECT_ALIASES[idSlug];
+      }
+      if (PROJECT_PAGE_ROUTES[idSlug]) {
+        return PROJECT_PAGE_ROUTES[idSlug].replace("/projects/", "");
+      }
+      return idSlug;
+    }
   }
 
   return "";
