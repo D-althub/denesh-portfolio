@@ -14,9 +14,10 @@ import {
   Sparkles,
   ArrowRight,
 } from "lucide-react";
-import { getProjectRoute } from "@/utils/projectRoutes";
+import { getProjectDossierRoute } from "@/utils/projectRoutes";
 
 export function CurrentProjectsSection() {
+
   const { data } = usePortfolio();
   const projects = (data.projects || []).filter((p) => !p.visibility || p.visibility === "public");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
@@ -128,12 +129,13 @@ export function CurrentProjectsSection() {
 
                   {/* Details Trigger Link */}
                   <Link
-                    href={getProjectRoute(project.id)}
+                    href={getProjectDossierRoute(project)}
                     className="w-full flex items-center justify-center space-x-2 rounded border border-zinc-800 bg-zinc-900/60 py-2.5 text-xs font-mono uppercase tracking-widest text-zinc-300 transition hover:border-[#D4AF37] hover:text-[#D4AF37]"
                   >
-                    <span>View Production Dossier</span>
+                    <span>Open Cinematic Dossier</span>
                     <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
+
                 </div>
               </div>
             </motion.div>
@@ -226,13 +228,14 @@ export function CurrentProjectsSection() {
 
                 <div className="pt-4 border-t border-zinc-800">
                   <Link
-                    href={getProjectRoute(selectedProject.id || selectedProject.title)}
+                    href={getProjectDossierRoute(selectedProject)}
                     className="w-full group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded border border-[#D4AF37] bg-[#D4AF37]/10 text-[#D4AF37] font-mono text-xs uppercase tracking-[0.25em] font-semibold transition-all hover:bg-[#D4AF37] hover:text-black shadow-[0_0_20px_rgba(212,175,55,0.25)]"
                   >
-                    <span>Enter Full Cinematic Dossier</span>
+                    <span>Open Cinematic Dossier</span>
                     <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                   </Link>
                 </div>
+
               </div>
             </motion.div>
           </div>

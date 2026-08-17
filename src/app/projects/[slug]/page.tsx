@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ProjectDetailClient } from "./ProjectDetailClient";
+import { findProjectBySlug } from "@/utils/projectRoutes";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -7,9 +8,9 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
+  const resolved = findProjectBySlug(slug);
 
-  // Capitalize slug for title
-  const formattedTitle = slug
+  const formattedTitle = resolved?.project.title || slug
     .split("-")
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(" ");

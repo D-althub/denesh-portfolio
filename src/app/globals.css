@@ -87,10 +87,22 @@
   background: #D4AF37;
 }
 
+html {
+  background-color: #090909;
+  color-scheme: dark;
+  scrollbar-color: #242424 #090909;
+  overflow-x: hidden;
+}
+
 body {
   background-color: #090909;
   color: #f4f4f5;
   overflow-x: hidden;
+  max-width: 100vw;
+}
+
+*, ::before, ::after {
+  border-color: rgb(39 39 42 / 0.8);
 }
 
 /* Lenis smooth scrolling styles */
@@ -113,3 +125,4 @@ html.lenis, html.lenis body {
 .lenis.lenis-smooth iframe {
   pointer-events: none;
 }
+

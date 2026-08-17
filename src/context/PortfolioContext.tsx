@@ -59,18 +59,50 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     async function loadData() {
       try {
+        let currentData = initialPortfolioData;
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
-          const parsed = JSON.parse(saved);
-          setData(parsed);
+          try {
+            const parsed = JSON.parse(saved);
+            if (parsed && Array.isArray(parsed.projects) && parsed.projects.length > 0) {
+              currentData = { ...initialPortfolioData, ...parsed };
+              setData(currentData);
+            }
+          } catch (err) {
+            console.error("Failed to parse local studio data:", err);
+          }
         }
         // Sync from server persistence API if available
         const res = await fetch("/api/portfolio");
         if (res.ok) {
           const serverData = await res.json();
-          if (serverData && serverData.projects && serverData.gallery) {
-            setData(serverData);
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(serverData));
+          if (serverData && Array.isArray(serverData.projects)) {
+            const serverProjectIds = new Set(serverData.projects.map((p: any) => p.id));
+            const mergedProjects = [
+              ...serverData.projects.map((sp: any) => {
+                const initP = initialPortfolioData.projects.find((ip) => ip.id === sp.id || ip.slug === sp.slug);
+                return { ...(initP || {}), ...sp };
+              }),
+              ...initialPortfolioData.projects.filter((ip) => !serverProjectIds.has(ip.id)),
+            ];
+
+            const serverConceptIds = new Set((serverData.concepts || []).map((c: any) => c.id));
+            const mergedConcepts = [
+              ...(serverData.concepts || []).map((sc: any) => {
+                const initC = initialPortfolioData.concepts.find((ic) => ic.id === sc.id || ic.slug === sc.slug);
+                return { ...(initC || {}), ...sc };
+              }),
+              ...initialPortfolioData.concepts.filter((ic) => !serverConceptIds.has(ic.id)),
+            ];
+
+            const mergedData: PortfolioData = {
+              ...initialPortfolioData,
+              ...serverData,
+              projects: mergedProjects,
+              concepts: mergedConcepts,
+            };
+            setData(mergedData);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(mergedData));
           }
         }
       } catch (e) {
@@ -81,6 +113,7 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
     }
     loadData();
   }, []);
+
 
   useEffect(() => {
     if (isLoaded) {

@@ -6,7 +6,8 @@ import { motion } from "framer-motion";
 import { Film, Calendar, CheckCircle2, Circle, ArrowRight, Sparkles } from "lucide-react";
 import { usePortfolio } from "@/context/PortfolioContext";
 import { initialPortfolioData } from "@/data/portfolioData";
-import { getProjectRoute } from "@/utils/projectRoutes";
+import { getProjectDossierRoute } from "@/utils/projectRoutes";
+
 
 export function FeaturedProjectSection() {
   const { data } = usePortfolio();
@@ -60,8 +61,12 @@ export function FeaturedProjectSection() {
               <img
                 src={project.posterUrl}
                 alt={`${project.title} Official Movie Poster`}
+                onError={(e) => {
+                  e.currentTarget.src = "/images/project-placeholder.svg";
+                }}
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
+
               <div className="absolute inset-0 bg-gradient-to-t from-[#090909] via-transparent to-transparent opacity-80" />
 
               {/* Bottom Poster Tag */}
@@ -121,13 +126,15 @@ export function FeaturedProjectSection() {
             {/* Read More Button to Dedicated Project Page */}
             <div className="pt-6 border-t border-zinc-800">
               <Link
-                href={getProjectRoute(project.slug || project.id || project.title)}
+                href={getProjectDossierRoute(project)}
                 className="group inline-flex items-center gap-3 px-8 py-4 rounded border border-[#C6A55C] bg-[#C6A55C] text-black font-mono text-xs uppercase tracking-[0.25em] font-semibold transition-all hover:bg-[#C6A55C]/90 shadow-[0_0_25px_rgba(198,165,92,0.3)]"
               >
-                <span>Read Full Production Dossier</span>
+                <span>Open Cinematic Dossier</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Link>
             </div>
+
+
           </motion.div>
         </div>
 

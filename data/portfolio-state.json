@@ -47,137 +47,188 @@
   "projects": [
     {
       "id": "untold-stories",
-      "title": "Untold stories",
-      "status": "Working in Projects",
+      "slug": "untold-stories",
+      "projectType": "Web Series",
+      "title": "Untold Stories",
+      "status": "In Development",
       "genre": "Romantic Drama",
       "progress": 80,
-      "description": "A heartfelt romantic drama exploring how time, destiny, and love reunite two souls separated by life's choices.",
-      "developmentStage": "Active Production & Final Polish",
+      "tagline": "Some stories don't end when people separate.",
+      "description": "A deeply emotional relationship story exploring love, separation, time and destiny—and the possibility of finding your way back to someone you once lost.",
+      "logline": "A deeply emotional relationship story exploring love, separation, time and destiny—and the possibility of finding your way back to someone you once lost.",
+      "synopsis": "Untold Stories is an intimate narrative exploring the fragile intersection of memory, regret, and enduring love across two distinct timelines, capturing the moments left unsaid when life pulls people apart.",
+      "developmentStage": "Series Architecture & Screenplay Polish",
       "expectedCompletion": "Q4 2026",
       "posterUrl": "/images/untold-stories.jpg",
-      "directorNotes": "Exploring warm anamorphic lenses and natural twilight lighting to capture the bittersweet passage of years."
-    },
-    {
-      "id": "3-days-journey",
-      "title": "3 Days journey",
-      "status": "Story Under Development",
-      "genre": "Road Trip Drama • Thriller",
-      "progress": 60,
-      "description": "A transformative seventy-two hour journey across shifting terrains that tests relationships, secrets, and survival.",
-      "developmentStage": "Screenplay Architecture & Location Scouting",
-      "expectedCompletion": "Q1 2027",
-      "posterUrl": "/images/3-days-journey.jpg",
-      "directorNotes": "Kinetic hand-held camerawork mixed with sweeping panoramic drone shots capturing vast horizons."
-    },
-    {
-      "id": "the-love",
-      "title": "The love",
-      "status": "Story Under Development",
-      "genre": "Intimate Drama",
-      "progress": 45,
-      "description": "An exploration of devotion, unspoken vulnerabilities, and what remains when infatuation evolves into endurance.",
-      "developmentStage": "Character Profiles & Act II Polish",
-      "expectedCompletion": "Q2 2027",
-      "posterUrl": "/images/untold-stories.jpg",
-      "directorNotes": "Intimate close-ups and ambient soundscapes emphasizing quiet pauses between lines."
+      "directorNotes": "Untold Stories explores the emotional spaces between people—the moments left unsaid, the choices that change relationships, and the possibility that some connections survive even when life pulls people apart.",
+      "visibility": "public",
+      "createdDate": "2026-01-15",
+      "updatedDate": "2026-07-15",
+      "cast": [
+        {
+          "id": "cast-1",
+          "name": "Elena Rostova",
+          "roleName": "Maya",
+          "bio": "Lead protagonist navigating past echoes."
+        },
+        {
+          "id": "cast-2",
+          "name": "David Vance",
+          "roleName": "Julian",
+          "bio": "The architect haunted by what could have been."
+        }
+      ],
+      "crew": [
+        {
+          "id": "crew-1",
+          "name": "Denesh Satya Sai",
+          "department": "Directing",
+          "role": "Director & Writer"
+        }
+      ]
     },
     {
       "id": "cursed-wings-series",
-      "title": "Cursed wings (series)",
-      "status": "Story Under Development",
+      "slug": "cursed-wings",
+      "projectType": "Web Series",
+      "title": "Cursed Wings",
+      "status": "In Development",
       "genre": "Dark Fantasy Series",
       "progress": 40,
-      "description": "A dark fantasy series exploring destiny, sacrifice, supernatural forces, and the hidden cost of power.",
+      "tagline": "Some stories are born from the darkness we cannot explain.",
+      "description": "A dark fantasy-driven story exploring the human consequences of forces that exist beyond the ordinary world.",
+      "logline": "A dark fantasy-driven story exploring the human consequences of forces that exist beyond the ordinary world.",
+      "synopsis": "Born with forbidden wings of obsidian, a rogue warrior must navigate dark supernatural forces, unexplainable curses, and fractured kingdoms in a world beyond everyday reality.",
       "developmentStage": "Series Bible & Pilot Script Architecture",
       "expectedCompletion": "Q3 2027",
       "posterUrl": "/images/cursed-wings.jpg",
-      "directorNotes": "Heavy emphasis on practical costume design and chiaroscuro shadow play."
+      "directorNotes": "Cursed Wings allows DSS to explore a darker cinematic world, combining human emotion with fantasy, mystery and an atmosphere beyond everyday reality.",
+      "visibility": "public",
+      "createdDate": "2026-03-20",
+      "updatedDate": "2026-07-15",
+      "seasons": [
+        {
+          "seasonNumber": 1,
+          "title": "Season 1: Obsidian Rise",
+          "synopsis": "The awakening of the cursed bloodline and the flight from the High Citadel."
+        }
+      ],
+      "episodes": [
+        {
+          "id": "ep-1",
+          "seasonNumber": 1,
+          "episodeNumber": 1,
+          "title": "Pilot: Blood & Feather",
+          "synopsis": "Vaelin discovers the dark mark upon his back as the inquisitors close in.",
+          "videoUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+          "duration": "45m"
+        }
+      ],
+      "characters": [
+        {
+          "name": "Vaelin",
+          "arc": "From hunted outcast to reluctant leader of the winged rebellion."
+        }
+      ]
+    },
+    {
+      "id": "the-love",
+      "slug": "the-love",
+      "projectType": "Feature Film",
+      "title": "The Love",
+      "status": "In Writing",
+      "genre": "Intimate Drama",
+      "progress": 45,
+      "tagline": "A story about love, choice and the moments that change everything.",
+      "description": "A relationship-driven story exploring love, emotional choices and the journey of two people whose lives are shaped by what they choose to hold on to.",
+      "logline": "A relationship-driven story exploring love, emotional choices and the journey of two people whose lives are shaped by what they choose to hold on to.",
+      "synopsis": "In the silence of changing seasons, an intimate feature exploring devotion, unspoken vulnerabilities, and what remains when infatuation evolves into endurance.",
+      "developmentStage": "Character Profiles & Act II Polish",
+      "expectedCompletion": "Q2 2027",
+      "posterUrl": "/images/the-love.jpg",
+      "heroBannerUrl": "/images/the-love.jpg",
+      "directorNotes": "The Love belongs to the intimate side of DSS storytelling—stories where relationships and emotional choices become the central cinematic experience.",
+      "visibility": "public",
+      "createdDate": "2026-03-01",
+      "updatedDate": "2026-07-15"
+    },
+    {
+      "id": "future-film",
+      "slug": "future-film",
+      "projectType": "Feature Film",
+      "title": "Future Film",
+      "status": "In Development",
+      "genre": "Road Trip Drama • Thriller",
+      "progress": 60,
+      "tagline": "A story waiting to find its world.",
+      "description": "An early-stage film concept currently being developed as part of the future creative slate of DSS.",
+      "logline": "An early-stage film concept currently being developed as part of the future creative slate of DSS.",
+      "synopsis": "An atmospheric road chronicle across shifting landscapes, testing survival and personal secrets as part of DSS's future cinematic slate.",
+      "developmentStage": "Screenplay Architecture & Visual Scouting",
+      "expectedCompletion": "Q1 2027",
+      "posterUrl": "/images/future-film.jpg",
+      "directorNotes": "This project represents the kind of stories currently taking shape inside the DSS creative world.",
+      "visibility": "public",
+      "createdDate": "2026-02-10",
+      "updatedDate": "2026-07-15"
+    },
+    {
+      "id": "3-days-journey",
+      "slug": "3-days-journey",
+      "projectType": "Feature Film",
+      "title": "3 Days Journey",
+      "status": "In Development",
+      "genre": "Road Trip Drama • Thriller",
+      "progress": 60,
+      "tagline": "72 hours across shifting terrains.",
+      "description": "A transformative seventy-two hour journey across shifting terrains that tests relationships, secrets, and survival.",
+      "logline": "Stranded across 800 miles of unforgiving terrain, three companions uncover secrets that turn a cross-country drive into a psychological reckoning.",
+      "developmentStage": "Screenplay Architecture & Location Scouting",
+      "expectedCompletion": "Q1 2027",
+      "posterUrl": "/images/3-days-journey.jpg",
+      "directorNotes": "Kinetic hand-held camerawork mixed with sweeping panoramic drone shots capturing vast horizons.",
+      "visibility": "public",
+      "createdDate": "2026-02-10",
+      "updatedDate": "2026-07-15",
+      "synopsis": "A transformative seventy-two hour journey across shifting terrains that tests relationships, secrets, and survival."
     }
   ],
   "concepts": [
     {
       "id": "the-saviour",
+      "slug": "the-saviour",
       "title": "The saviour",
       "genre": "Psychological Thriller / Drama",
       "mood": "Redemption • High Stakes • Moral Ambiguity",
       "premise": "An unexpected guardian finds himself forced to confront his own shadowed history to protect an innocent stranger.",
-      "status": "Idea to Develop",
+      "status": "Concept",
       "isBlurred": false,
-      "posterUrl": "/images/the-saviour.jpg"
+      "posterUrl": "/images/the-saviour.jpg",
+      "visibility": "public"
     },
     {
       "id": "brocode-dairies",
+      "slug": "brocode-dairies",
       "title": "brocode dairies",
       "genre": "Coming-of-Age Drama",
       "mood": "Brotherhood • Nostalgia • Campus Life",
       "premise": "A spirited coming-of-age chronicle celebrating friendship, loyalties, and unforgettable university memories.",
-      "status": "Idea to Develop",
+      "status": "Concept",
       "isBlurred": true,
-      "posterUrl": "/images/3-days-journey.jpg"
+      "posterUrl": "/images/project-placeholder.svg",
+      "visibility": "public"
     },
     {
       "id": "mayakona",
+      "slug": "mayakona",
       "title": "mayakona",
       "genre": "Mystic Drama / Thriller",
       "mood": "Enigma • Atmospheric Mist • Ancient Folklore",
       "premise": "Set within a secluded mist-shrouded valley where folklore intertwines with psychological mystery.",
-      "status": "Idea to Develop",
+      "status": "Concept",
       "isBlurred": false,
-      "posterUrl": "/images/cursed-wings.jpg"
-    }
-  ],
-  "storyLab": [
-    {
-      "id": "char-1",
-      "category": "Characters",
-      "title": "Maya — Untold stories",
-      "excerpt": "A classical pianist who measures time through unfinished compositions.",
-      "details": "Maya’s character arc revolves around accepting imperfection. Her apartment is filled with metronomes and antique sheet music from the 1970s.",
-      "tags": [
-        "Protagonist",
-        "Music",
-        "Arc: Forgiveness"
-      ],
-      "date": "May 2026"
-    },
-    {
-      "id": "world-1",
-      "category": "World Building",
-      "title": "The Obsidian Citadel — Cursed wings (series)",
-      "excerpt": "Architectural rules of the high-altitude fortress where wings are forged.",
-      "details": "Constructed from volcanic basalt and brass conduits. Gravity behaves differently in the upper cloisters due to ancient atmospheric seals.",
-      "tags": [
-        "Architecture",
-        "Fantasy Canon",
-        "Lighting Notes"
-      ],
-      "date": "June 2026"
-    },
-    {
-      "id": "scr-1",
-      "category": "Screenplays",
-      "title": "Act II Turning Point — 3 Days journey",
-      "excerpt": "Dialogue excerpt at the rainlit highway diner.",
-      "details": "EXT. HIGHWAY DINER - DUSK. Rain drums against the corrugated iron overhang. 'We didn't miss our chance. We just survived long enough to recognize it.'",
-      "tags": [
-        "Scene Study",
-        "3 Days journey",
-        "Dialogue Polish"
-      ],
-      "date": "July 2026"
-    },
-    {
-      "id": "vis-1",
-      "category": "Visual References",
-      "title": "35mm Grain & Tungsten Streetlights",
-      "excerpt": "Study of shadow separation and anamorphic flares.",
-      "details": "Aiming for deep blacks with warm amber falloff. Avoid digital sharpness; soften highlights with 1/8 Black Pro-Mist filters.",
-      "tags": [
-        "Cinematography",
-        "Color Grading",
-        "Optics"
-      ],
-      "date": "April 2026"
+      "posterUrl": "/images/project-placeholder.svg",
+      "visibility": "public"
     }
   ],
   "gallery": [
@@ -309,5 +360,107 @@
       "A24 Independent Slate (Auteur Risk-Taking)",
       "Global Poetic Realism"
     ]
-  }
+  },
+  "contactInfo": {
+    "email": "rachabattunisatya7@gmail.com",
+    "phone": "3332221110",
+    "location": "Hyderabad / Mumbai // Available for Global Production Slate",
+    "quote": "Every story deserves to be remembered."
+  },
+  "socialLinks": {
+    "email": "mailto:rachabattunisatya7@gmail.com",
+    "instagram": "https://www.instagram.com/_d_e_n_e___?igsh=MWRjMXVva3JwdHZxbg==",
+    "imdb": "https://www.imdb.com/name/nm17442387/?ref_=tt_ov_1_1",
+    "linkedin": "https://www.linkedin.com/in/denesh-satya-sai-394175278/"
+  },
+  "seo": {
+    "title": "Denesh Satya Sai • Filmmaker, Screenwriter & Director Studio",
+    "description": "Official cinematic portfolio of independent filmmaker and director Denesh Satya Sai. Featuring theatrical productions, character drama dossiers, and directing methodology.",
+    "keywords": [
+      "Denesh Satya Sai",
+      "Filmmaker",
+      "Screenwriter",
+      "Director",
+      "Indian Cinema",
+      "Untold Stories",
+      "Cursed Wings",
+      "Chamber Drama"
+    ]
+  },
+  "messages": [
+    {
+      "id": "msg-init-1",
+      "name": "Julian Mercer // Mercer Films",
+      "email": "julian@mercerfilms.com",
+      "subject": "Co-Production Inquiry // Cursed Wings Season 1",
+      "message": "Denesh, we reviewed the development dossier and concept frames for 'Cursed wings (series)'. Our executive production house is interested in discussing international distribution and co-financing options for Q1 2027.",
+      "date": "Aug 14, 2026",
+      "read": false,
+      "replied": false
+    },
+    {
+      "id": "msg-init-2",
+      "name": "Aria Thorne // Festival Curator",
+      "email": "aria@indiecinemafest.org",
+      "subject": "Screening Selection Dialogue // Untold Stories",
+      "message": "We would like to invite 'Untold stories' for a special director's spotlight showcase at our upcoming European independent cinema symposium.",
+      "date": "Aug 12, 2026",
+      "read": true,
+      "replied": true
+    }
+  ],
+  "storyLab": [
+    {
+      "id": "char-1",
+      "category": "Characters",
+      "title": "Maya — Untold stories",
+      "excerpt": "A classical pianist who measures time through unfinished compositions.",
+      "details": "Maya’s character arc revolves around accepting imperfection. Her apartment is filled with metronomes and antique sheet music from the 1970s.",
+      "tags": [
+        "Protagonist",
+        "Music",
+        "Arc: Forgiveness"
+      ],
+      "date": "May 2026"
+    },
+    {
+      "id": "world-1",
+      "category": "World Building",
+      "title": "The Obsidian Citadel — Cursed wings (series)",
+      "excerpt": "Architectural rules of the high-altitude fortress where wings are forged.",
+      "details": "Constructed from volcanic basalt and brass conduits. Gravity behaves differently in the upper cloisters due to ancient atmospheric seals.",
+      "tags": [
+        "Architecture",
+        "Fantasy Canon",
+        "Lighting Notes"
+      ],
+      "date": "June 2026"
+    },
+    {
+      "id": "scr-1",
+      "category": "Screenplays",
+      "title": "Act II Turning Point — 3 Days journey",
+      "excerpt": "Dialogue excerpt at the rainlit highway diner.",
+      "details": "EXT. HIGHWAY DINER - DUSK. Rain drums against the corrugated iron overhang. 'We didn't miss our chance. We just survived long enough to recognize it.'",
+      "tags": [
+        "Scene Study",
+        "3 Days journey",
+        "Dialogue Polish"
+      ],
+      "date": "July 2026"
+    },
+    {
+      "id": "vis-1",
+      "category": "Visual References",
+      "title": "35mm Grain & Tungsten Streetlights",
+      "excerpt": "Study of shadow separation and anamorphic flares.",
+      "details": "Aiming for deep blacks with warm amber falloff. Avoid digital sharpness; soften highlights with 1/8 Black Pro-Mist filters.",
+      "tags": [
+        "Cinematography",
+        "Color Grading",
+        "Optics"
+      ],
+      "date": "April 2026"
+    }
+  ]
 }

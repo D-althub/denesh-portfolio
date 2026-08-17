@@ -10,6 +10,7 @@ export interface Project {
   genre: string;
   progress: number;
   description: string;
+  tagline?: string;
   logline?: string;
   synopsis?: string;
   overview?: string;
@@ -38,15 +39,22 @@ export interface Project {
 
 export interface DevelopingConcept {
   id: string;
+  slug?: string;
   title: string;
   genre: string;
   mood: string;
   premise: string;
+  tagline?: string;
   status: string;
   isBlurred?: boolean;
   posterUrl?: string;
+  heroBannerUrl?: string;
   visibility?: "public" | "draft" | "private";
+  category?: string;
+  type?: string;
 }
+
+
 
 export interface GalleryItem {
   id: string;
@@ -221,20 +229,23 @@ export const initialPortfolioData: PortfolioData = {
     {
       id: "untold-stories",
       slug: "untold-stories",
-      projectType: "Feature Film",
-      title: "Untold stories",
-      status: "Production",
+      projectType: "Web Series",
+      title: "Untold Stories",
+      status: "In Development",
       genre: "Romantic Drama",
       progress: 80,
+      tagline: "Some stories don't end when people separate.",
       description:
-        "A heartfelt romantic drama exploring how time, destiny, and love reunite two souls separated by life's choices.",
-      logline: "When years of separation end at a crossroads, two former lovers must decide if destiny can rewrite the choices that pulled them apart.",
-      synopsis: "Untold Stories is an intimate feature film exploring the fragile intersection of memory, regret, and enduring love across two distinct timelines.",
-      developmentStage: "Active Production & Final Polish",
+        "A deeply emotional relationship story exploring love, separation, time and destiny—and the possibility of finding your way back to someone you once lost.",
+      logline:
+        "A deeply emotional relationship story exploring love, separation, time and destiny—and the possibility of finding your way back to someone you once lost.",
+      synopsis:
+        "Untold Stories is an intimate narrative exploring the fragile intersection of memory, regret, and enduring love across two distinct timelines, capturing the moments left unsaid when life pulls people apart.",
+      developmentStage: "Series Architecture & Screenplay Polish",
       expectedCompletion: "Q4 2026",
       posterUrl: "/images/untold-stories.jpg",
       directorNotes:
-        "Exploring warm anamorphic lenses and natural twilight lighting to capture the bittersweet passage of years.",
+        "Untold Stories explores the emotional spaces between people—the moments left unsaid, the choices that change relationships, and the possibility that some connections survive even when life pulls people apart.",
       visibility: "public",
       createdDate: "2026-01-15",
       updatedDate: "2026-07-15",
@@ -247,61 +258,25 @@ export const initialPortfolioData: PortfolioData = {
       ]
     },
     {
-      id: "3-days-journey",
-      slug: "3-days-journey",
-      projectType: "Feature Film",
-      title: "3 Days journey",
-      status: "Development",
-      genre: "Road Trip Drama • Thriller",
-      progress: 60,
-      description:
-        "A transformative seventy-two hour journey across shifting terrains that tests relationships, secrets, and survival.",
-      logline: "Stranded across 800 miles of unforgiving terrain, three companions uncover secrets that turn a cross-country drive into a psychological reckoning.",
-      developmentStage: "Screenplay Architecture & Location Scouting",
-      expectedCompletion: "Q1 2027",
-      posterUrl: "/images/3-days-journey.jpg",
-      directorNotes:
-        "Kinetic hand-held camerawork mixed with sweeping panoramic drone shots capturing vast horizons.",
-      visibility: "public",
-      createdDate: "2026-02-10",
-      updatedDate: "2026-07-15",
-    },
-    {
-      id: "the-love",
-      slug: "the-love",
-      projectType: "Short Film",
-      title: "The love",
-      status: "Writing",
-      genre: "Intimate Drama",
-      progress: 45,
-      description:
-        "An exploration of devotion, unspoken vulnerabilities, and what remains when infatuation evolves into endurance.",
-      logline: "In the silence of a single evening, a couple faces the quiet chasm between passion and devotion.",
-      developmentStage: "Character Profiles & Act II Polish",
-      expectedCompletion: "Q2 2027",
-      posterUrl: "/images/untold-stories.jpg",
-      directorNotes:
-        "Intimate close-ups and ambient soundscapes emphasizing quiet pauses between lines.",
-      visibility: "public",
-      createdDate: "2026-03-01",
-      updatedDate: "2026-07-15",
-    },
-    {
       id: "cursed-wings-series",
       slug: "cursed-wings",
       projectType: "Web Series",
-      title: "Cursed wings (series)",
-      status: "Pre Production",
+      title: "Cursed Wings",
+      status: "In Development",
       genre: "Dark Fantasy Series",
       progress: 40,
+      tagline: "Some stories are born from the darkness we cannot explain.",
       description:
-        "A dark fantasy series exploring destiny, sacrifice, supernatural forces, and the hidden cost of power.",
-      logline: "Born with forbidden wings of obsidian, a rogue warrior must unite fractured kingdoms before an ancient blight consumes the realm.",
+        "A dark fantasy-driven story exploring the human consequences of forces that exist beyond the ordinary world.",
+      logline:
+        "A dark fantasy-driven story exploring the human consequences of forces that exist beyond the ordinary world.",
+      synopsis:
+        "Born with forbidden wings of obsidian, a rogue warrior must navigate dark supernatural forces, unexplainable curses, and fractured kingdoms in a world beyond everyday reality.",
       developmentStage: "Series Bible & Pilot Script Architecture",
       expectedCompletion: "Q3 2027",
       posterUrl: "/images/cursed-wings.jpg",
       directorNotes:
-        "Heavy emphasis on practical costume design and chiaroscuro shadow play.",
+        "Cursed Wings allows DSS to explore a darker cinematic world, combining human emotion with fantasy, mystery and an atmosphere beyond everyday reality.",
       visibility: "public",
       createdDate: "2026-03-20",
       updatedDate: "2026-07-15",
@@ -315,10 +290,83 @@ export const initialPortfolioData: PortfolioData = {
         { name: "Vaelin", arc: "From hunted outcast to reluctant leader of the winged rebellion." }
       ]
     },
+    {
+      id: "the-love",
+      slug: "the-love",
+      projectType: "Feature Film",
+      title: "The Love",
+      status: "In Writing",
+      genre: "Intimate Drama",
+      progress: 45,
+      tagline: "A story about love, choice and the moments that change everything.",
+      description:
+        "A relationship-driven story exploring love, emotional choices and the journey of two people whose lives are shaped by what they choose to hold on to.",
+      logline:
+        "A relationship-driven story exploring love, emotional choices and the journey of two people whose lives are shaped by what they choose to hold on to.",
+      synopsis:
+        "In the silence of changing seasons, an intimate feature exploring devotion, unspoken vulnerabilities, and what remains when infatuation evolves into endurance.",
+      developmentStage: "Character Profiles & Act II Polish",
+      expectedCompletion: "Q2 2027",
+      posterUrl: "/images/the-love.jpg",
+      heroBannerUrl: "/images/the-love.jpg",
+      directorNotes:
+        "The Love belongs to the intimate side of DSS storytelling—stories where relationships and emotional choices become the central cinematic experience.",
+      visibility: "public",
+      createdDate: "2026-03-01",
+      updatedDate: "2026-07-15",
+    },
+    {
+      id: "future-film",
+      slug: "future-film",
+      projectType: "Feature Film",
+      title: "Future Film",
+      status: "In Development",
+      genre: "Road Trip Drama • Thriller",
+      progress: 60,
+      tagline: "A story waiting to find its world.",
+      description:
+        "An early-stage film concept currently being developed as part of the future creative slate of DSS.",
+      logline:
+        "An early-stage film concept currently being developed as part of the future creative slate of DSS.",
+      synopsis:
+        "An atmospheric road chronicle across shifting landscapes, testing survival and personal secrets as part of DSS's future cinematic slate.",
+      developmentStage: "Screenplay Architecture & Visual Scouting",
+      expectedCompletion: "Q1 2027",
+      posterUrl: "/images/future-film.jpg",
+      directorNotes:
+        "This project represents the kind of stories currently taking shape inside the DSS creative world.",
+      visibility: "public",
+      createdDate: "2026-02-10",
+      updatedDate: "2026-07-15",
+    },
+    {
+      id: "3-days-journey",
+      slug: "3-days-journey",
+      projectType: "Feature Film",
+      title: "3 Days Journey",
+      status: "In Development",
+      genre: "Road Trip Drama • Thriller",
+      progress: 60,
+      tagline: "72 hours across shifting terrains.",
+      description:
+        "A transformative seventy-two hour journey across shifting terrains that tests relationships, secrets, and survival.",
+      logline:
+        "Stranded across 800 miles of unforgiving terrain, three companions uncover secrets that turn a cross-country drive into a psychological reckoning.",
+      developmentStage: "Screenplay Architecture & Location Scouting",
+      expectedCompletion: "Q1 2027",
+      posterUrl: "/images/3-days-journey.jpg",
+      directorNotes:
+        "Kinetic hand-held camerawork mixed with sweeping panoramic drone shots capturing vast horizons.",
+      visibility: "public",
+      createdDate: "2026-02-10",
+      updatedDate: "2026-07-15",
+    },
   ],
+
   concepts: [
     {
       id: "the-saviour",
+      slug: "the-saviour",
       title: "The saviour",
       genre: "Psychological Thriller / Drama",
       mood: "Redemption • High Stakes • Moral Ambiguity",
@@ -327,9 +375,11 @@ export const initialPortfolioData: PortfolioData = {
       status: "Idea to Develop",
       isBlurred: false,
       posterUrl: "/images/the-saviour.jpg",
+      visibility: "public",
     },
     {
       id: "brocode-dairies",
+      slug: "brocode-dairies",
       title: "brocode dairies",
       genre: "Coming-of-Age Drama",
       mood: "Brotherhood • Nostalgia • Campus Life",
@@ -337,10 +387,12 @@ export const initialPortfolioData: PortfolioData = {
         "A spirited coming-of-age chronicle celebrating friendship, loyalties, and unforgettable university memories.",
       status: "Idea to Develop",
       isBlurred: true,
-      posterUrl: "/images/3-days-journey.jpg",
+      posterUrl: "/images/project-placeholder.svg",
+      visibility: "public",
     },
     {
       id: "mayakona",
+      slug: "mayakona",
       title: "mayakona",
       genre: "Mystic Drama / Thriller",
       mood: "Enigma • Atmospheric Mist • Ancient Folklore",
@@ -348,9 +400,11 @@ export const initialPortfolioData: PortfolioData = {
         "Set within a secluded mist-shrouded valley where folklore intertwines with psychological mystery.",
       status: "Idea to Develop",
       isBlurred: false,
-      posterUrl: "/images/cursed-wings.jpg",
+      posterUrl: "/images/project-placeholder.svg",
+      visibility: "public",
     },
   ],
+
   gallery: [
     {
       id: "gal-1",

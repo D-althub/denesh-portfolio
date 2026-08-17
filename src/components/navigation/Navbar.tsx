@@ -8,11 +8,10 @@ import { Menu, X } from "lucide-react";
 const navLinks = [
   { label: "Home", href: "/" },
   { label: "Projects", href: "/projects" },
-  { label: "Gallery", href: "/gallery" },
-  { label: "Showreel", href: "/showreel" },
-  { label: "About", href: "/about" },
+  { label: "Filmmaker", href: "/filmmaker" },
   { label: "Contact", href: "/contact" },
 ];
+
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);

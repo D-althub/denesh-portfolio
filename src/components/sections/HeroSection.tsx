@@ -78,11 +78,12 @@ export function HeroSection() {
             className="flex flex-wrap items-center gap-5"
           >
             <Link
-              href="/about"
+              href="/filmmaker"
               className="border border-[#D4AF37] text-[#D4AF37] px-7 py-3.5 text-xs font-mono uppercase tracking-[0.25em] transition duration-300 hover:bg-[#D4AF37] hover:text-black"
             >
               EXPLORE MY WORLD
             </Link>
+
 
             <a
               href="#projects"

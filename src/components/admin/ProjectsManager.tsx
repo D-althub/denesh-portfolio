@@ -22,7 +22,7 @@ export function ProjectsManager() {
     description: "",
     developmentStage: "Pre-Production / Casting",
     expectedCompletion: "Q4 2026",
-    posterUrl: "/images/untold-stories.jpg",
+    posterUrl: "/images/project-placeholder.svg",
     directorNotes: "",
     visibility: "public",
   });
@@ -47,7 +47,7 @@ export function ProjectsManager() {
       description: "",
       developmentStage: "Pre-Production / Casting",
       expectedCompletion: "Q4 2026",
-      posterUrl: "/images/untold-stories.jpg",
+      posterUrl: "/images/project-placeholder.svg",
       directorNotes: "",
       visibility: "public",
     });
@@ -100,7 +100,7 @@ export function ProjectsManager() {
         description: formState.description || "",
         developmentStage: formState.developmentStage || "Development",
         expectedCompletion: formState.expectedCompletion || "TBA",
-        posterUrl: formState.posterUrl || "/images/untold-stories.jpg",
+        posterUrl: formState.posterUrl || "/images/project-placeholder.svg",
         directorNotes: formState.directorNotes || "",
         visibility: targetVisibility,
       });
@@ -251,7 +251,7 @@ export function ProjectsManager() {
                   value={formState.posterUrl || ""}
                   onChange={(e) => setFormState({ ...formState, posterUrl: e.target.value })}
                   className="flex-1 w-full rounded border border-zinc-800 bg-black px-4 py-2 font-mono text-xs text-white focus:border-[#D4AF37] focus:outline-none"
-                  placeholder="/images/untold-stories.jpg"
+                  placeholder="/images/project-placeholder.svg"
                 />
                 <label className="flex items-center gap-2 rounded border border-[#D4AF37]/60 bg-[#D4AF37]/10 px-4 py-2 font-mono text-xs uppercase tracking-wider text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black cursor-pointer transition shrink-0">
                   <Upload className="h-3.5 w-3.5" />

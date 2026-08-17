@@ -3,7 +3,10 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { usePortfolio } from "@/context/PortfolioContext";
-import { Lock, Sparkles, Eye, ShieldAlert } from "lucide-react";
+import Link from "next/link";
+import { getProjectDossierRoute } from "@/utils/projectRoutes";
+import { Lock, Sparkles, Eye, ShieldAlert, ArrowRight } from "lucide-react";
+
 
 export function DevelopingConceptsSection() {
   const { data } = usePortfolio();
@@ -41,22 +44,22 @@ export function DevelopingConceptsSection() {
             return (
               <motion.div
                 key={concept.id}
-                initial={{ opacity: 0, y: 25 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, scale: 0.95 }}
+                whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: idx * 0.1 }}
-                className="break-inside-avoid relative overflow-hidden rounded-xl border border-[#D4AF37]/20 bg-[#121212] p-8 shadow-2xl transition-all hover:border-[#D4AF37]/50"
+                transition={{ duration: 0.5, delay: idx * 0.1 }}
+                className="glass-panel glass-panel-hover break-inside-avoid relative rounded-2xl p-8 border border-zinc-800/80 bg-[#121212] overflow-hidden group shadow-2xl flex flex-col justify-between"
               >
                 {/* Header Tag / Genre & Status */}
-                <div className="flex items-center justify-between mb-6">
-                  <span className="rounded border border-zinc-800 bg-black/60 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-[#D4AF37]">
+                <div className="flex items-center justify-between mb-6 border-b border-zinc-800 pb-4">
+                  <span className="rounded bg-black/60 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-[#D4AF37] border border-zinc-800">
                     {concept.genre}
                   </span>
                   <div className="flex items-center space-x-2">
                     {concept.isBlurred && (
-                      <span className="flex items-center space-x-1 text-[10px] font-mono uppercase tracking-widest text-amber-500">
+                      <span className="flex items-center space-x-1 font-mono text-[10px] text-amber-500 uppercase tracking-widest">
                         <Lock className="h-3 w-3" />
-                        <span>Classified NDA</span>
+                        <span>Confidential</span>
                       </span>
                     )}
                     <span className="font-mono text-xs uppercase tracking-widest text-zinc-400">
@@ -115,17 +118,26 @@ export function DevelopingConceptsSection() {
                   )}
                 </div>
 
-                {/* Re-lock Button if temporarily previewed */}
-                {concept.isBlurred && isTemporarilyUnlocked && (
-                  <div className="mt-6 flex justify-end">
+                {/* Footer Link: Open Cinematic Dossier */}
+                <div className="mt-8 pt-4 border-t border-zinc-800/80 flex items-center justify-between">
+                  <Link
+                    href={getProjectDossierRoute(concept)}
+                    className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#D4AF37] hover:text-white transition"
+                  >
+                    <span>Open Cinematic Dossier</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+
+                  {/* Re-lock Button if temporarily previewed */}
+                  {concept.isBlurred && isTemporarilyUnlocked && (
                     <button
                       onClick={() => toggleUnlockPreview(concept.id)}
-                      className="text-[10px] font-mono uppercase tracking-widest text-[#D4AF37] hover:underline"
+                      className="text-[10px] font-mono uppercase tracking-widest text-zinc-400 hover:text-[#D4AF37]"
                     >
-                      Lock Classified Dossier
+                      Lock Record
                     </button>
-                  </div>
-                )}
+                  )}
+                </div>
               </motion.div>
             );
           })}

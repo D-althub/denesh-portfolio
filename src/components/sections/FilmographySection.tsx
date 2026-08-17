@@ -1,10 +1,14 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { usePortfolio } from "@/context/PortfolioContext";
 import { FilmographyItem } from "@/data/portfolioData";
-import { Film, ChevronDown, ChevronUp, Award, Clock } from "lucide-react";
+import { Film, ChevronDown, ChevronUp, Award, Clock, ArrowRight } from "lucide-react";
+import { getProjectDossierRoute } from "@/utils/projectRoutes";
+
+
 
 export function FilmographySection() {
   const { data } = usePortfolio();
@@ -146,7 +150,18 @@ export function FilmographySection() {
                                 </ul>
                               </div>
                             )}
+
+                            <div className="pt-2">
+                              <Link
+                                href={getProjectDossierRoute(item.title)}
+                                className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[#D4AF37] hover:text-white transition"
+                              >
+                                <span>Open Cinematic Dossier</span>
+                                <ArrowRight className="h-3.5 w-3.5" />
+                              </Link>
+                            </div>
                           </div>
+
                         </motion.div>
                       )}
                     </AnimatePresence>

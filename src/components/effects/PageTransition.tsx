@@ -13,11 +13,11 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
     if (path === "/") return "REEL 01 // THEATRICAL SLATE";
     if (path.startsWith("/projects")) return "REEL 02 // PRODUCTION DOSSIERS";
     if (path.startsWith("/gallery")) return "REEL 03 // VISUAL ARCHIVE";
-    if (path.startsWith("/showreel")) return "REEL 04 // MOTION EXHIBITION";
-    if (path.startsWith("/about")) return "REEL 05 // CREATIVE MANIFESTO";
-    if (path.startsWith("/contact")) return "REEL 06 // DIRECT DISPATCH";
+    if (path.startsWith("/filmmaker") || path.startsWith("/about")) return "REEL 04 // CREATIVE MANIFESTO";
+    if (path.startsWith("/contact")) return "REEL 05 // DIRECT DISPATCH";
     return "DSS CINEMATIC UNIVERSE";
   };
+
 
   useEffect(() => {
     // Scroll top on pathname change

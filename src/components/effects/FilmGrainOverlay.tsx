@@ -6,9 +6,9 @@ export function FilmGrainOverlay() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-50 overflow-hidden opacity-[0.055] mix-blend-overlay"
+      className="pointer-events-none fixed -inset-2 z-50 overflow-hidden opacity-[0.045] mix-blend-overlay"
     >
-      <svg className="h-full w-full">
+      <svg className="h-[calc(100%+16px)] w-[calc(100%+16px)]">
         <filter id="cinematic-film-noise">
           <feTurbulence
             type="fractalNoise"
@@ -28,3 +28,4 @@ export function FilmGrainOverlay() {
     </div>
   );
 }
+
