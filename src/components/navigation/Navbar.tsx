@@ -1,138 +1,169 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Menu, X } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 
-const navLinks = [
-  { label: "Home", href: "/" },
-  { label: "Projects", href: "/projects" },
-  { label: "Filmmaker", href: "/filmmaker" },
-  { label: "Contact", href: "/contact" },
+const anchorLinks = [
+  { label: "Title",   hash: "#hero",       n: "01" },
+  { label: "Crafts",  hash: "#crafts",     n: "03" },
+  { label: "Slate",   hash: "#slate",      n: "05" },
+  { label: "Gallery", hash: "#gallery",    n: "06" },
+  { label: "Vision",  hash: "#philosophy", n: "07" },
+  { label: "About",   hash: "#about",      n: "08" },
+  { label: "Contact", hash: "#contact",    n: "09" },
 ];
 
+function smoothScrollTo(hash: string) {
+  const reel = document.querySelector(".reel") as HTMLElement | null;
+  const id = hash.replace("#", "");
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (reel) {
+    const parentTop = reel.getBoundingClientRect().top;
+    const top = el.getBoundingClientRect().top - parentTop + reel.scrollTop;
+    reel.scrollTo({ top, behavior: "smooth" });
+  } else {
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
 
 export function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const pathname = usePathname();
   const router = useRouter();
+  const pathname = usePathname();
+  const isHome = pathname === "/";
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 40);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  const onAnchor = (e: React.MouseEvent, hash: string) => {
+    if (isHome) {
+      e.preventDefault();
+      smoothScrollTo(hash);
+    }
+    // else: let Next.js Link route to /#hash normally
+  };
 
+  // Hidden admin shortcut
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.altKey || e.metaKey) && e.shiftKey && (e.key === "L" || e.key === "l" || e.key === "V" || e.key === "v")) {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (
+        (e.ctrlKey || e.altKey || e.metaKey) &&
+        e.shiftKey &&
+        (e.key === "L" || e.key === "l" || e.key === "V" || e.key === "v")
+      ) {
         e.preventDefault();
         router.push("/dss-admin");
       }
     };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [router]);
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
-        scrolled
-          ? "py-3 bg-[#090909]/85 backdrop-blur-xl border-b border-[#D4AF37]/15 shadow-2xl"
-          : "py-6 bg-transparent"
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 flex items-center justify-between">
-        {/* Left: Brand / Title with Studio Logo */}
+    <header className="fixed top-0 left-0 right-0 z-50 pt-5">
+      <div className="max-w-[90rem] mx-auto px-4 sm:px-8 flex items-center justify-between gap-4">
+        {/* Brand */}
         <Link
-          href="/"
-          className="group flex items-center space-x-3.5 sm:space-x-5 text-white transition hover:text-[#D4AF37] shrink-0"
+          href={isHome ? "#hero" : "/#hero"}
+          onClick={(e) => onAnchor(e, "#hero")}
+          className="group relative flex items-center gap-3 sm:gap-4 glass-pill px-4 py-2 pr-6"
         >
-          <img
-            src="/images/logo-cropped.png"
-            alt="DSS Studio Logo"
-            className="h-11 sm:h-14 md:h-16 w-auto object-contain transition-transform duration-500 group-hover:scale-105"
-          />
-          <div className="flex items-center space-x-3">
-            <span className="font-serif text-lg sm:text-xl font-bold tracking-widest text-white group-hover:text-[#D4AF37] transition">
+          <span className="flex items-center gap-2.5">
+            <span className="inline-block h-2 w-2 bg-bone rounded-full animate-pulse-dot" />
+            <span className="font-display text-base sm:text-lg tracking-wide text-bone group-hover:italic transition-all">
               DSS
             </span>
-            <span className="hidden sm:inline-block h-5 w-[1px] bg-zinc-700" />
-            <span className="font-mono text-xs uppercase tracking-[0.25em] text-zinc-300 group-hover:text-white transition">
-              DENESH SATYA SAI
-            </span>
-          </div>
+          </span>
+          <span className="hidden sm:inline h-4 w-[1px] bg-white/15" />
+          <span className="hidden sm:inline font-mono text-[10px] uppercase tracking-[0.3em] text-silver group-hover:text-bone transition">
+            Denesh Satya Sai
+          </span>
         </Link>
 
-        {/* Right: Desktop Navigation */}
-        <nav className="hidden lg:flex items-center space-x-6 text-[11px] font-mono uppercase tracking-[0.25em] text-zinc-400">
-          {navLinks.map((link) => {
-            const isActive =
-              link.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(link.href);
-
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`relative py-1 transition ${
-                  isActive
-                    ? "text-[#D4AF37] font-semibold drop-shadow-[0_0_8px_rgba(212,175,55,0.6)]"
-                    : "hover:text-[#D4AF37]"
-                }`}
-              >
-                {link.label}
-                {isActive && (
-                  <span className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#D4AF37] rounded-full shadow-[0_0_8px_#D4AF37]" />
-                )}
-              </Link>
-            );
-          })}
+        {/* Desktop nav */}
+        <nav className="hidden lg:flex items-center glass-pill px-2 py-1.5">
+          {anchorLinks.map((link) => (
+            <Link
+              key={link.hash}
+              href={isHome ? link.hash : `/${link.hash}`}
+              onClick={(e) => onAnchor(e, link.hash)}
+              className="group relative px-5 py-2 flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.3em] text-silver hover:text-bone transition"
+            >
+              <span className="text-[9px] text-silver/60 group-hover:text-silver">{link.n}</span>
+              <span>{link.label}</span>
+            </Link>
+          ))}
         </nav>
 
-        {/* Mobile Menu Button */}
-        <button
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="lg:hidden flex items-center justify-center h-10 w-10 rounded border border-zinc-800 bg-zinc-900 text-zinc-300 hover:text-[#D4AF37]"
-        >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        {/* CTA + mobile */}
+        <div className="flex items-center gap-3">
+          <Link
+            href={isHome ? "#contact" : "/#contact"}
+            onClick={(e) => onAnchor(e, "#contact")}
+            className="hidden md:inline-flex glass-pill px-5 py-2.5 font-mono text-[10px] uppercase tracking-[0.3em] text-bone hover:bg-bone hover:text-ink transition"
+          >
+            Commission
+          </Link>
+
+          <button
+            onClick={() => setMobileOpen(!mobileOpen)}
+            aria-label="Toggle menu"
+            className="lg:hidden flex items-center justify-center h-10 w-10 glass-pill text-bone"
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
 
-      {/* Mobile Menu Drawer */}
-      {mobileOpen && (
-        <div className="lg:hidden border-b border-zinc-800 bg-[#090909]/95 backdrop-blur-2xl px-6 py-6">
-          <div className="grid grid-cols-2 gap-4 text-xs font-mono uppercase tracking-[0.2em] text-zinc-300">
-            {navLinks.map((link) => {
-              const isActive =
-                link.href === "/"
-                  ? pathname === "/"
-                  : pathname.startsWith(link.href);
-
-              return (
+      {/* Mobile drawer */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.3 }}
+            className="lg:hidden mx-4 sm:mx-8 mt-4 glass-strong rounded-2xl p-6"
+          >
+            <div className="grid gap-3">
+              {anchorLinks.map((link) => (
                 <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMobileOpen(false)}
-                  className={`py-2 border-b border-zinc-900 transition ${
-                    isActive
-                      ? "text-[#D4AF37] font-bold border-b-[#D4AF37]"
-                      : "hover:text-[#D4AF37]"
-                  }`}
+                  key={link.hash}
+                  href={isHome ? link.hash : `/${link.hash}`}
+                  onClick={(e) => {
+                    setMobileOpen(false);
+                    if (isHome) {
+                      e.preventDefault();
+                      setTimeout(() => smoothScrollTo(link.hash), 60);
+                    }
+                  }}
+                  className="flex items-center justify-between py-3 px-2 border-b border-white/5 font-mono text-[11px] uppercase tracking-[0.3em] text-silver hover:text-bone transition"
                 >
-                  {link.label}
+                  <span className="flex items-center gap-3">
+                    <span className="text-[9px] text-silver/60">{link.n}</span>
+                    <span>{link.label}</span>
+                  </span>
+                  <span aria-hidden>→</span>
                 </Link>
-              );
-            })}
-          </div>
-        </div>
-      )}
+              ))}
+              <Link
+                href={isHome ? "#contact" : "/#contact"}
+                onClick={(e) => {
+                  setMobileOpen(false);
+                  if (isHome) {
+                    e.preventDefault();
+                    setTimeout(() => smoothScrollTo("#contact"), 60);
+                  }
+                }}
+                className="mt-3 btn-ink justify-center"
+              >
+                Commission a Story
+              </Link>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }
-

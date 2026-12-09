@@ -43,7 +43,7 @@ export default function ShowreelPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#090909] text-white selection:bg-[#D4AF37]/30 selection:text-white">
+    <div className="min-h-screen text-white selection:bg-[#D4AF37]/40 selection:text-white">
       <Navbar />
 
       <main className="pt-28 pb-28">
@@ -118,7 +118,7 @@ export default function ShowreelPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div className="glass-panel rounded-xl p-8 space-y-4 border border-zinc-800/80 bg-[#121212]/90">
+            <div className="glass-panel rounded-xl p-8 space-y-4 glass-gold/90">
               <div className="flex items-center space-x-2.5 text-[#D4AF37]">
                 <Film className="h-5 w-5" />
                 <h3 className="font-serif text-lg font-bold tracking-wider">
@@ -130,7 +130,7 @@ export default function ShowreelPage() {
               </p>
             </div>
 
-            <div className="glass-panel rounded-xl p-8 space-y-4 border border-zinc-800/80 bg-[#121212]/90">
+            <div className="glass-panel rounded-xl p-8 space-y-4 glass-gold/90">
               <div className="flex items-center space-x-2.5 text-[#D4AF37]">
                 <Compass className="h-5 w-5" />
                 <h3 className="font-serif text-lg font-bold tracking-wider">
@@ -142,7 +142,7 @@ export default function ShowreelPage() {
               </p>
             </div>
 
-            <div className="glass-panel rounded-xl p-8 space-y-4 border border-zinc-800/80 bg-[#121212]/90">
+            <div className="glass-panel rounded-xl p-8 space-y-4 glass-gold/90">
               <div className="flex items-center space-x-2.5 text-[#D4AF37]">
                 <Sparkles className="h-5 w-5" />
                 <h3 className="font-serif text-lg font-bold tracking-wider">
@@ -159,7 +159,7 @@ export default function ShowreelPage() {
               </ul>
             </div>
 
-            <div className="glass-panel rounded-xl p-8 space-y-4 border border-zinc-800/80 bg-[#121212]/90">
+            <div className="glass-panel rounded-xl p-8 space-y-4 glass-gold/90">
               <div className="flex items-center space-x-2.5 text-[#D4AF37]">
                 <Award className="h-5 w-5" />
                 <h3 className="font-serif text-lg font-bold tracking-wider">
@@ -199,7 +199,7 @@ export default function ShowreelPage() {
               <div
                 key={bts.id}
                 onClick={() => setSelectedBts(bts.title)}
-                className="group relative cursor-pointer rounded-xl overflow-hidden border border-zinc-800 bg-[#121212] transition-all hover:border-[#D4AF37]/60 hover:shadow-[0_10px_30px_rgba(0,0,0,0.8)]"
+                className="group relative cursor-pointer rounded-xl overflow-hidden glass-pill transition-all hover:border-[#D4AF37]/60 hover:shadow-[0_10px_30px_rgba(0,0,0,0.8)]"
               >
                 <div className="aspect-[16/10] w-full overflow-hidden bg-black relative">
                   <img

@@ -37,7 +37,7 @@ function DustParticles() {
       </bufferGeometry>
       <pointsMaterial
         size={0.035}
-        color="#D4AF37"
+        color="#FFFFFF"
         transparent
         opacity={0.35}
         blending={THREE.AdditiveBlending}

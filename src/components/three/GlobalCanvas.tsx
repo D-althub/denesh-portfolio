@@ -43,9 +43,9 @@ function DustParticles() {
       </bufferGeometry>
       <pointsMaterial
         size={0.035}
-        color="#D4AF37"
+        color="#FFFFFF"
         transparent
-        opacity={0.4}
+        opacity={0.28}
         blending={THREE.AdditiveBlending}
         depthWrite={false}
       />
@@ -151,14 +151,14 @@ export function GlobalCanvas() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#090909]"
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#0A0A0A]"
     >
       <Canvas
         camera={{ position: [0, 0, 5], fov: 55 }}
         gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
       >
-        <fog attach="fog" args={["#090909", 4, 18]} />
-        <ambientLight intensity={0.4} />
+        <fog attach="fog" args={["#0A0A0A", 4, 18]} />
+        <ambientLight intensity={0.45} />
         <SceneController pathname={pathname} pointer={pointer} />
       </Canvas>
     </div>

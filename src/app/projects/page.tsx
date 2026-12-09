@@ -152,14 +152,14 @@ export default function ProjectsPage() {
     allCards.find((c) => c.slug === "untold-stories") || allCards[0];
 
   return (
-    <div className="min-h-screen bg-[#090909] text-white selection:bg-[#D4AF37]/30 selection:text-white">
+    <div className="min-h-screen text-white selection:bg-[#D4AF37]/40 selection:text-white">
       <Navbar />
 
-      <main className="relative z-20 pt-28 pb-32">
+      <main className="relative z-20 pt-36 pb-32 aurora-bg">
         {/* Cinematic Netflix-style Billboard Banner */}
         {featuredBillboard && (
           <section className="relative max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 mb-20">
-            <div className="relative rounded-2xl overflow-hidden border border-[#D4AF37]/30 bg-[#121212] aspect-[21/9] sm:aspect-[24/9] shadow-[0_25px_80px_rgba(0,0,0,0.9)] group">
+            <div className="relative rounded-3xl overflow-hidden glass-gold aspect-[21/9] sm:aspect-[24/9] group">
               <img
                 src={featuredBillboard.posterUrl}
                 alt={featuredBillboard.title}
@@ -172,42 +172,36 @@ export default function ProjectsPage() {
               <div className="absolute inset-0 bg-gradient-to-t from-[#090909] via-[#090909]/40 to-transparent" />
               <div className="absolute inset-0 bg-gradient-to-r from-[#090909] via-transparent to-transparent" />
 
-              <div className="absolute bottom-8 left-8 sm:bottom-12 sm:left-12 max-w-2xl z-10 space-y-4">
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/40 bg-black/80 px-3.5 py-1 text-[10px] font-mono uppercase tracking-widest text-[#D4AF37]">
-                  <Sparkles className="w-3.5 h-3.5 animate-pulse" />
-                  <span>FEATURED PRODUCTION</span>
+              <div className="absolute bottom-8 left-8 sm:bottom-12 sm:left-12 right-8 sm:right-auto max-w-2xl z-10 space-y-5">
+                <div className="inline-flex items-center gap-2 glass-pill px-4 py-1.5 text-[10px] font-mono uppercase tracking-[0.3em] text-[#D4AF37]">
+                  <Sparkles className="w-3.5 h-3.5 animate-pulse-gold" />
+                  <span>Featured Production</span>
                 </div>
 
-                <h1 className="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-none">
+                <h1 className="font-display text-5xl sm:text-7xl lg:text-8xl tracking-[-0.02em] text-white leading-[0.95]">
                   {featuredBillboard.title}
                 </h1>
 
-                <p className="text-sm sm:text-base text-zinc-300 font-light leading-relaxed line-clamp-3">
+                <p className="font-sans text-base sm:text-lg text-zinc-300 leading-relaxed line-clamp-3">
                   {featuredBillboard.description}
                 </p>
 
-                <div className="pt-2 flex flex-wrap items-center gap-4">
-                  <Link
-                    href={getProjectDossierRoute(featuredBillboard)}
-                    className="inline-flex items-center gap-3 px-8 py-3.5 rounded-full border border-[#D4AF37] bg-[#D4AF37] text-black font-mono text-xs uppercase tracking-[0.25em] font-bold transition-all hover:bg-transparent hover:text-[#D4AF37] shadow-[0_0_25px_rgba(212,175,55,0.4)]"
-                  >
+                <div className="pt-3 flex flex-wrap items-center gap-4">
+                  <Link href={getProjectDossierRoute(featuredBillboard)} className="btn-gold group">
                     <Play className="w-4 h-4 fill-current" />
                     <span>Open Cinematic Dossier</span>
                   </Link>
 
-                  <a
-                    href="#story-slate"
-                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-zinc-700 bg-black/60 text-zinc-300 font-mono text-xs uppercase tracking-[0.25em] hover:border-white hover:text-white transition"
-                  >
+                  <a href="#story-slate" className="btn-ghost">
                     <span>Explore Story Slate</span>
                   </a>
                 </div>
               </div>
 
               {/* Top Right Tag */}
-              <div className="absolute top-6 right-6 hidden sm:flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-zinc-400">
+              <div className="absolute top-6 right-6 hidden sm:flex items-center gap-2 glass-pill px-3 py-1 font-mono text-[10px] uppercase tracking-[0.3em] text-zinc-300">
                 <Film className="w-3.5 h-3.5 text-[#D4AF37]" />
-                <span>THEATRICAL SLATE // MMXXVI</span>
+                <span>Theatrical Slate · MMXXVI</span>
               </div>
             </div>
           </section>
@@ -215,18 +209,16 @@ export default function ProjectsPage() {
 
         {/* Filter Navigation Bar */}
         <section id="story-slate" className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 mb-16">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-zinc-800 pb-6 gap-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-6 gap-6">
             <div>
-              <span className="font-mono text-xs uppercase tracking-[0.35em] text-[#D4AF37] block mb-2 font-bold">
-                THEATRICAL & EPISODIC SLATE
-              </span>
-              <h2 className="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-white">
-                STORIES IN MOTION
+              <span className="section-num block mb-4">— Theatrical & Episodic Slate</span>
+              <h2 className="font-display text-5xl sm:text-6xl tracking-[-0.02em] text-white leading-[1]">
+                Stories in <span className="italic text-gold-gradient">motion</span>
               </h2>
             </div>
 
             {/* Filter Tabs */}
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2 glass-pill p-1.5">
               {FILTER_TABS.map((tab) => {
                 const count =
                   tab.id === "ALL"
@@ -241,10 +233,10 @@ export default function ProjectsPage() {
                   <button
                     key={tab.id}
                     onClick={() => setActiveFilter(tab.id)}
-                    className={`px-5 py-2.5 rounded-full font-mono text-xs uppercase tracking-wider transition-all duration-300 ${
+                    className={`px-4 py-2 rounded-full font-mono text-[10px] uppercase tracking-[0.3em] transition-all duration-300 ${
                       activeFilter === tab.id
-                        ? "bg-[#D4AF37] text-black font-bold shadow-[0_0_20px_rgba(212,175,55,0.4)] scale-105"
-                        : "border border-zinc-800 bg-[#121212] text-zinc-400 hover:border-[#D4AF37] hover:text-white"
+                        ? "bg-[#D4AF37] text-black font-semibold shadow-[0_0_20px_rgba(212,175,55,0.35)]"
+                        : "text-zinc-400 hover:text-white"
                     }`}
                   >
                     {tab.label} {count > 0 ? `(${count})` : ""}
@@ -258,23 +250,20 @@ export default function ProjectsPage() {
         {/* Story Groups & Project Cards Presentation */}
         <section className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 space-y-20">
           {filteredCards.length === 0 ? (
-            <div className="rounded-2xl border border-zinc-800 bg-[#121212] p-16 text-center font-mono text-zinc-400 space-y-4 max-w-xl mx-auto">
+            <div className="glass-gold rounded-3xl p-16 text-center font-mono text-zinc-400 space-y-6 max-w-xl mx-auto">
               <div className="flex justify-center">
-                <div className="h-14 w-14 rounded-full border border-zinc-800 bg-black/60 flex items-center justify-center text-[#D4AF37]">
+                <div className="h-14 w-14 rounded-full glass-pill flex items-center justify-center text-[#D4AF37]">
                   <Compass className="h-6 w-6 animate-spin" />
                 </div>
               </div>
-              <h3 className="font-serif text-2xl text-white font-medium">
+              <h3 className="font-display text-3xl text-white">
                 More stories are being developed.
               </h3>
-              <p className="text-xs uppercase tracking-widest text-zinc-400 leading-relaxed">
+              <p className="font-sans text-sm text-zinc-400 leading-relaxed">
                 No active projects cataloged under &ldquo;{activeFilter}&rdquo; currently. New features and episodic concepts are added as treatments finalize.
               </p>
               <div className="pt-2">
-                <button
-                  onClick={() => setActiveFilter("ALL")}
-                  className="rounded-full border border-[#D4AF37] bg-[#D4AF37]/10 px-6 py-2.5 text-xs font-mono uppercase tracking-widest text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black transition"
-                >
+                <button onClick={() => setActiveFilter("ALL")} className="btn-gold">
                   View All Stories
                 </button>
               </div>
@@ -283,16 +272,16 @@ export default function ProjectsPage() {
             populatedStoryGroups.map((group) => (
               <div key={group.id} className="space-y-8">
                 {/* Story Group Header */}
-                <div className="flex items-center justify-between border-b border-zinc-800/80 pb-4">
-                  <div className="flex items-baseline gap-3">
-                    <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#D4AF37] font-bold">
-                      {group.number} //
+                <div className="flex items-end justify-between pb-4">
+                  <div className="flex items-baseline gap-4">
+                    <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#D4AF37]">
+                      {group.number} /
                     </span>
-                    <h3 className="font-serif text-2xl sm:text-3xl font-bold text-white tracking-wide">
+                    <h3 className="font-display text-3xl sm:text-4xl text-white tracking-[-0.01em]">
                       {group.title}
                     </h3>
                   </div>
-                  <span className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 hidden sm:inline-block">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-zinc-500 hidden sm:inline-block">
                     {group.tagline}
                   </span>
                 </div>
@@ -314,7 +303,7 @@ export default function ProjectsPage() {
                           onClick={() => {
                             router.push(targetRoute);
                           }}
-                          className="group relative flex flex-col rounded-2xl overflow-hidden border border-zinc-800/80 bg-[#121212] transition-all duration-500 hover:border-[#D4AF37]/60 hover:shadow-[0_15px_50px_rgba(0,0,0,0.9)] justify-between cursor-pointer text-left block h-full"
+                          className="glass-gold group relative flex flex-col rounded-2xl overflow-hidden justify-between cursor-pointer text-left block h-full"
                         >
                           {/* Top Poster Frame */}
                           <div>
@@ -332,25 +321,25 @@ export default function ProjectsPage() {
                               />
                               <div className="absolute inset-0 bg-gradient-to-t from-[#121212] via-transparent to-black/40 pointer-events-none" />
 
-                              {/* Clear Status Badge */}
-                              <div className="absolute top-4 right-4 z-10 flex items-center space-x-2 rounded-full border border-zinc-700/80 bg-black/80 backdrop-blur-md px-3.5 py-1 pointer-events-none">
+                              {/* Status */}
+                              <div className="absolute top-4 right-4 z-10 glass-pill flex items-center gap-2 px-3 py-1.5 pointer-events-none">
                                 <span
-                                  className={`h-2 w-2 rounded-full ${
+                                  className={`h-1.5 w-1.5 rounded-full ${
                                     card.status === "IN PRODUCTION" || card.status === "RELEASED"
-                                      ? "bg-[#D4AF37] animate-pulse"
+                                      ? "bg-[#D4AF37] animate-pulse-gold"
                                       : card.status === "PRE-PRODUCTION"
                                       ? "bg-amber-400"
                                       : "bg-zinc-400"
                                   }`}
                                 />
-                                <span className="font-mono text-[9px] uppercase tracking-widest text-zinc-200 font-bold">
+                                <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-zinc-200">
                                   {card.status}
                                 </span>
                               </div>
 
-                              {/* Genre Tag */}
+                              {/* Genre */}
                               <div className="absolute bottom-4 left-4 z-10 pointer-events-none">
-                                <span className="rounded-full border border-zinc-700 bg-black/85 backdrop-blur-md px-3 py-1 text-[10px] font-mono uppercase tracking-widest text-[#D4AF37]">
+                                <span className="glass-pill px-3 py-1 text-[10px] font-mono uppercase tracking-[0.3em] text-[#D4AF37]">
                                   {card.genre}
                                 </span>
                               </div>
@@ -358,41 +347,38 @@ export default function ProjectsPage() {
 
                             {/* Title & Description */}
                             <div className="p-7 space-y-3">
-                              <h4 className="font-serif text-2xl font-bold text-white tracking-wide group-hover:text-[#D4AF37] transition">
+                              <h4 className="font-display text-3xl text-white group-hover:text-[#D4AF37] transition leading-tight">
                                 {card.title}
                               </h4>
-                              <p className="text-sm text-zinc-400 font-light leading-relaxed line-clamp-3">
+                              <p className="font-sans text-sm text-zinc-400 leading-relaxed line-clamp-3">
                                 {card.description}
                               </p>
                             </div>
                           </div>
 
-                          {/* Footer & Open Cinematic Dossier Button */}
+                          {/* Footer */}
                           <div className="p-7 pt-0 space-y-4">
-                            <div className="space-y-3 pt-4 border-t border-zinc-800/80">
-                              {/* Stage / Milestone info */}
+                            <div className="space-y-3 pt-4 border-t border-white/5">
                               <div className="flex items-center justify-between text-xs font-mono">
-                                <span className="text-zinc-500 uppercase tracking-wider text-[10px]">
-                                  {card.isConcept ? "Genesis Concept" : "Development Stage"}
+                                <span className="text-zinc-500 uppercase tracking-[0.25em] text-[10px]">
+                                  {card.isConcept ? "Concept" : "Stage"}
                                 </span>
                                 <span className="text-zinc-300 font-medium truncate max-w-[170px]">
                                   {card.developmentStage}
                                 </span>
                               </div>
 
-                              {/* Target Timeline */}
                               <div className="flex items-center justify-between text-xs font-mono">
-                                <span className="text-zinc-500 uppercase tracking-wider text-[10px]">
-                                  Premiere Target
+                                <span className="text-zinc-500 uppercase tracking-[0.25em] text-[10px]">
+                                  Premiere
                                 </span>
-                                <span className="text-[#D4AF37] font-semibold">
+                                <span className="text-[#D4AF37] font-medium">
                                   {card.expectedCompletion}
                                 </span>
                               </div>
 
-                              {/* Universal Dossier CTA Button Visual */}
-                              <div className="w-full flex items-center justify-center space-x-2 rounded-xl border border-zinc-800 bg-zinc-900/80 py-3 text-xs font-mono uppercase tracking-[0.2em] text-zinc-200 transition-all duration-300 group-hover:border-[#D4AF37] group-hover:bg-[#D4AF37]/10 group-hover:text-[#D4AF37] group-hover:shadow-[0_0_20px_rgba(212,175,55,0.25)]">
-                                <span>Open Cinematic Dossier</span>
+                              <div className="w-full flex items-center justify-center gap-2 rounded-full glass-pill py-3 text-[10px] font-mono uppercase tracking-[0.3em] text-zinc-200 transition-all duration-300 group-hover:text-[#D4AF37]">
+                                <span>Open Dossier</span>
                                 <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                               </div>
                             </div>

@@ -1,127 +1,103 @@
 "use client";
 
-import Link from "next/link";
 import { motion } from "framer-motion";
-import { usePortfolio } from "@/context/PortfolioContext";
 
 export function HeroSection() {
-  const { data } = usePortfolio();
-  const { hero } = data;
-
   return (
     <section
       id="hero"
-      className="relative min-h-screen w-full flex items-center justify-start overflow-hidden bg-[#090909]"
+      className="frame frame-ink relative overflow-hidden flex items-center justify-center"
     >
-      {/* Background Cinematic Visual with Slow Parallax */}
-      <div className="absolute inset-0 z-0">
-        <motion.div
-          initial={{ scale: 1.08 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 18, ease: "easeOut" }}
-          className="h-full w-full"
-        >
-          <div
-            className="h-full w-full bg-cover bg-center transition-all duration-1000 filter brightness-[0.38] contrast-[1.1]"
-            style={{
-              backgroundImage: `url('${hero.videoBg}')`,
-            }}
-          />
-        </motion.div>
+      {/* Soft dotted grid behind the 3D */}
+      <div className="absolute inset-0 grid-dots opacity-[0.25] pointer-events-none" />
 
-        {/* Noir Vignette Gradients */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#090909] via-[#090909]/40 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#090909] via-[#090909]/60 to-transparent" />
-      </div>
+      {/* Letterbox bars — the cinematic frame */}
+      <div className="pointer-events-none absolute top-0 inset-x-0 h-8 bg-ink z-[1]" />
+      <div className="pointer-events-none absolute bottom-0 inset-x-0 h-8 bg-ink z-[1]" />
 
-      {/* Main Content matching Reference Screenshot exactly */}
-      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-12 lg:px-16 pt-28 pb-20 w-full text-left">
-        <div className="max-w-4xl">
-          {/* Subtitle Above Headline */}
-          <motion.span
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="font-mono text-xs uppercase tracking-[0.35em] text-[#D4AF37] mb-6 block"
-          >
-            A FILM BY DENESH SATYA SAI
-          </motion.span>
-
-          {/* Main Headline matching Reference Screenshot */}
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="font-serif text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-light tracking-tight text-white leading-[1.05] mb-6 drop-shadow-2xl"
-          >
-            Stories That{" "}
-            <span className="text-[#D4AF37] italic font-serif">Stay</span>
-            <br />
-            With You.
-          </motion.h1>
-
-          {/* Subheading */}
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.5 }}
-            className="font-mono text-xs uppercase tracking-[0.35em] text-zinc-400 mb-10 block"
-          >
-            WRITER • DIRECTOR • STORYTELLER
-          </motion.p>
-
-          {/* Action Buttons matching Reference Screenshot exactly */}
+      {/* Content */}
+      <div className="relative z-10 max-w-[90rem] mx-auto px-6 sm:px-12 lg:px-20 w-full">
+        {/* Top meta row */}
+        <div className="flex items-start justify-between mb-10 sm:mb-16">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.65 }}
-            className="flex flex-wrap items-center gap-5"
+            transition={{ duration: 0.8, delay: 0.3 }}
+            className="section-num flex items-center gap-3"
           >
-            <Link
-              href="/filmmaker"
-              className="border border-[#D4AF37] text-[#D4AF37] px-7 py-3.5 text-xs font-mono uppercase tracking-[0.25em] transition duration-300 hover:bg-[#D4AF37] hover:text-black"
-            >
-              EXPLORE MY WORLD
-            </Link>
+            <span className="h-1.5 w-1.5 rounded-full bg-bone animate-pulse-dot" />
+            <span>A film by Denesh Satya Sai</span>
+          </motion.div>
 
-
-            <a
-              href="#projects"
-              className="border border-zinc-800 text-zinc-300 px-7 py-3.5 text-xs font-mono uppercase tracking-[0.25em] transition duration-300 hover:border-[#D4AF37] hover:text-[#D4AF37]"
-            >
-              ▷ CURRENT PROJECTS
-            </a>
+          <motion.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.35 }}
+            className="section-num hidden sm:block"
+          >
+            Est. MMXVII · DSS Studio
           </motion.div>
         </div>
-      </div>
 
-      {/* Right Vertical Edge Text matching Reference Screenshot */}
-      <div className="absolute right-8 top-1/2 -translate-y-1/2 hidden xl:block z-10 select-none">
-        <span
-          className="font-mono text-[10px] uppercase tracking-[0.4em] text-zinc-500 block"
-          style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
+        {/* Headline — center-weighted editorial */}
+        <motion.h1
+          initial={{ opacity: 0, y: 40, filter: "blur(10px)" }}
+          animate={{ opacity: 1, y: 0, filter: "blur(0)" }}
+          transition={{ duration: 1.3, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+          className="font-display text-[clamp(3.5rem,13vw,13rem)] leading-[0.88] tracking-[-0.035em] text-bone text-center"
         >
-          REEL N° 01 / MMXXV
-        </span>
+          Stories that
+          <br />
+          <span className="italic">stay</span> with <span className="text-outline">you</span>.
+        </motion.h1>
+
+        {/* Byline strip */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.75 }}
+          className="mt-14 sm:mt-20 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 font-mono text-[11px] uppercase tracking-[0.35em] text-silver"
+        >
+          <span>Writer</span>
+          <span className="h-[3px] w-[3px] rounded-full bg-silver/60" />
+          <span>Director</span>
+          <span className="h-[3px] w-[3px] rounded-full bg-silver/60" />
+          <span>Storyteller</span>
+        </motion.div>
+
+        {/* Actions */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.95 }}
+          className="mt-10 flex flex-wrap items-center justify-center gap-4"
+        >
+          <a href="#crafts" className="btn-ink">
+            Enter the Reel
+            <span aria-hidden>→</span>
+          </a>
+          <a href="#slate" className="btn-outline">
+            <span aria-hidden>▶</span>
+            View the Slate
+          </a>
+        </motion.div>
       </div>
 
-      {/* Bottom Center Scroll Indicator matching Reference Screenshot */}
+      {/* Scroll cue — tiny film-strip mark */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.2, duration: 1 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center space-y-2 select-none"
+        transition={{ delay: 1.6, duration: 1 }}
+        className="absolute bottom-14 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-3 select-none"
       >
-        <span className="font-mono text-[9px] uppercase tracking-[0.35em] text-zinc-500">
-          SCROLL
+        <span className="font-mono text-[9px] uppercase tracking-[0.5em] text-silver">
+          Scroll · 01 of 10
         </span>
-        <motion.span
-          animate={{ y: [0, 4, 0] }}
+        <motion.div
+          animate={{ y: [0, 8, 0] }}
           transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
-          className="text-zinc-500 text-xs font-mono"
-        >
-          ↓
-        </motion.span>
+          className="h-10 w-[1px] bg-gradient-to-b from-bone to-transparent"
+        />
       </motion.div>
     </section>
   );

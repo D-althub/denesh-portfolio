@@ -155,7 +155,7 @@ export default function GalleryPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#090909] text-white selection:bg-[#D4AF37]/30 selection:text-white relative">
+    <div className="min-h-screen text-white selection:bg-[#D4AF37]/40 selection:text-white relative">
       <Navbar />
 
       <main className="pt-28 pb-28 relative z-10">
@@ -196,7 +196,7 @@ export default function GalleryPage() {
                     className={`rounded-full px-5 py-2.5 text-xs font-mono uppercase tracking-wider transition ${
                       activeCategory === cat
                         ? "bg-[#D4AF37] text-black font-bold shadow-[0_0_20px_rgba(212,175,55,0.4)] scale-105"
-                        : "border border-zinc-800 bg-[#121212] text-zinc-400 hover:border-[#D4AF37] hover:text-white"
+                        : "glass-pill text-zinc-400 hover:border-[#D4AF37] hover:text-white"
                     }`}
                   >
                     {cat} {count > 0 ? `(${count})` : ""}
@@ -214,7 +214,7 @@ export default function GalleryPage() {
               <select
                 value={sortOrder}
                 onChange={(e) => setSortOrder(e.target.value as any)}
-                className="rounded-full border border-zinc-800 bg-[#121212] px-4 py-2 font-mono text-xs uppercase tracking-wider text-zinc-300 focus:border-[#D4AF37] focus:outline-none cursor-pointer"
+                className="rounded-full glass-pill px-4 py-2 font-mono text-xs uppercase tracking-wider text-zinc-300 focus:border-[#D4AF37] focus:outline-none cursor-pointer"
               >
                 <option value="default">Default Canon Order</option>
                 <option value="newest">Newest First</option>
@@ -227,7 +227,7 @@ export default function GalleryPage() {
         {/* Immersive Responsive Grid */}
         <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12">
           {filteredGallery.length === 0 ? (
-            <div className="rounded-2xl border border-zinc-800 bg-[#121212] p-16 text-center font-mono text-zinc-400 space-y-4 max-w-xl mx-auto">
+            <div className="rounded-2xl glass-pill p-16 text-center font-mono text-zinc-400 space-y-4 max-w-xl mx-auto">
               <div className="flex justify-center">
                 <div className="h-14 w-14 rounded-full border border-zinc-800 bg-black/60 flex items-center justify-center text-[#D4AF37]">
                   <Film className="h-6 w-6" />
@@ -258,7 +258,7 @@ export default function GalleryPage() {
                     exit={{ opacity: 0, scale: 0.96 }}
                     transition={{ duration: 0.4, delay: idx * 0.04 }}
                     onClick={() => setLightboxIndex(idx)}
-                    className="group relative cursor-pointer overflow-hidden rounded-xl border border-zinc-800/80 bg-[#121212] shadow-xl flex flex-col justify-between"
+                    className="group relative cursor-pointer overflow-hidden rounded-xl glass-gold shadow-xl flex flex-col justify-between"
                   >
                     <div className="relative aspect-[16/11] sm:aspect-[4/3] w-full overflow-hidden bg-black">
                       <img

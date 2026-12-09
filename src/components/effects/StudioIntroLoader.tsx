@@ -64,7 +64,7 @@ export function StudioIntroLoader({ onFinish }: { onFinish?: () => void } = {}) 
         {/* Skip Intro Button */}
         <button
           onClick={handleFinishIntro}
-          className="absolute bottom-8 right-8 z-20 flex items-center space-x-2 rounded-full border border-zinc-800 bg-zinc-900/80 px-4 py-2 text-xs font-mono uppercase tracking-widest text-zinc-300 backdrop-blur-md transition hover:border-[#D4AF37] hover:text-[#D4AF37]"
+          className="absolute bottom-8 right-8 z-20 flex items-center space-x-2 rounded-full border border-zinc-800 bg-zinc-900/80 px-4 py-2 text-xs font-mono uppercase tracking-widest text-zinc-300 backdrop-blur-md transition hover:border-white hover:text-white"
         >
           <span>Skip Intro</span>
           <Sparkles className="h-3 w-3" />

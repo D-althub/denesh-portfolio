@@ -48,60 +48,60 @@ function getAtmosphere(canonicalSlug: string) {
   switch (canonicalSlug) {
     case "cursed-wings":
       return {
-        glowColor: "from-purple-950/40 via-zinc-950 to-[#090909]",
+        glowColor: "from-white/5 via-zinc-950 to-ink",
         accentTag: "DARK FANTASY & MYTHOLOGY",
-        moodBorder: "border-purple-900/40",
-        highlightText: "text-purple-400",
+        moodBorder: "border-white/15",
+        highlightText: "text-bone",
       };
     case "untold-stories":
       return {
-        glowColor: "from-amber-950/40 via-zinc-950 to-[#090909]",
+        glowColor: "from-white/5 via-zinc-950 to-ink",
         accentTag: "INTIMATE RELATIONSHIP DRAMA",
-        moodBorder: "border-[#D4AF37]/40",
-        highlightText: "text-[#D4AF37]",
+        moodBorder: "border-[#FAFAF7]/40",
+        highlightText: "text-[#FAFAF7]",
       };
     case "the-love":
       return {
-        glowColor: "from-rose-950/40 via-zinc-950 to-[#090909]",
+        glowColor: "from-white/5 via-zinc-950 to-ink",
         accentTag: "DEVOTION & ENDURANCE",
-        moodBorder: "border-rose-900/40",
-        highlightText: "text-rose-400",
+        moodBorder: "border-white/15",
+        highlightText: "text-bone",
       };
     case "future-film":
     case "3-days-journey":
       return {
-        glowColor: "from-amber-900/30 via-zinc-950 to-[#090909]",
+        glowColor: "from-white/5 via-zinc-950 to-ink",
         accentTag: "PSYCHOLOGICAL ROAD CHRONICLE",
-        moodBorder: "border-amber-800/40",
-        highlightText: "text-amber-400",
+        moodBorder: "border-white/15",
+        highlightText: "text-bone",
       };
     case "the-saviour":
       return {
-        glowColor: "from-emerald-950/40 via-zinc-950 to-[#090909]",
+        glowColor: "from-white/5 via-zinc-950 to-ink",
         accentTag: "REDEMPTION & HIGH STAKES",
-        moodBorder: "border-emerald-900/40",
-        highlightText: "text-emerald-400",
+        moodBorder: "border-white/15",
+        highlightText: "text-bone",
       };
     case "brocode-dairies":
       return {
-        glowColor: "from-blue-950/40 via-zinc-950 to-[#090909]",
+        glowColor: "from-white/5 via-zinc-950 to-ink",
         accentTag: "COMING-OF-AGE BROTHERHOOD",
-        moodBorder: "border-blue-900/40",
-        highlightText: "text-blue-400",
+        moodBorder: "border-white/15",
+        highlightText: "text-bone",
       };
     case "mayakona":
       return {
-        glowColor: "from-violet-950/40 via-zinc-950 to-[#090909]",
+        glowColor: "from-white/5 via-zinc-950 to-ink",
         accentTag: "ANCIENT FOLKLORE & CONSCIENCE",
-        moodBorder: "border-violet-900/40",
-        highlightText: "text-violet-400",
+        moodBorder: "border-white/15",
+        highlightText: "text-bone",
       };
     default:
       return {
-        glowColor: "from-[#18150c] via-zinc-950 to-[#090909]",
+        glowColor: "from-[#121212] via-zinc-950 to-ink",
         accentTag: "CINEMATIC DOSSIER",
-        moodBorder: "border-[#D4AF37]/30",
-        highlightText: "text-[#D4AF37]",
+        moodBorder: "border-[#FAFAF7]/30",
+        highlightText: "text-[#FAFAF7]",
       };
   }
 }
@@ -282,23 +282,23 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
   // 404 / Dossier Not Found State
   if (!rawItem) {
     return (
-      <div className="min-h-screen bg-[#090909] text-white selection:bg-[#D4AF37]/30 selection:text-white flex flex-col justify-between">
+      <div className="min-h-screen text-bone flex flex-col justify-between">
         <Navbar />
         <main className="pt-44 pb-32 max-w-3xl mx-auto px-6 text-center space-y-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-black/80 px-4 py-1.5 text-xs font-mono uppercase tracking-widest text-[#D4AF37]">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/80 px-4 py-1.5 text-xs font-mono uppercase tracking-widest text-[#FAFAF7]">
             <Compass className="w-4 h-4 animate-spin" />
             <span>DOSSIER NOT FOUND</span>
           </div>
-          <h1 className="font-serif text-5xl sm:text-6xl text-white font-light tracking-tight">
+          <h1 className="font-display text-5xl sm:text-6xl text-white font-light tracking-tight">
             Vault Record Empty
           </h1>
-          <p className="font-sans text-base sm:text-lg text-zinc-400 font-light max-w-xl mx-auto leading-relaxed">
+          <p className="font-sans text-base sm:text-lg text-silver font-light max-w-xl mx-auto leading-relaxed">
             The requested project or concept record is not cataloged in the studio archives, or has been marked confidential.
           </p>
           <div className="pt-6">
             <Link
               href="/projects"
-              className="inline-flex items-center gap-3 px-8 py-3.5 rounded-full border border-[#D4AF37] bg-[#D4AF37] text-black font-mono text-xs uppercase tracking-[0.25em] font-bold hover:bg-transparent hover:text-[#D4AF37] transition shadow-[0_0_25px_rgba(212,175,55,0.3)]"
+              className="inline-flex items-center gap-3 px-8 py-3.5 rounded-full border border-[#FAFAF7] bg-[#FAFAF7] text-black font-mono text-xs uppercase tracking-[0.25em] font-bold hover:bg-transparent hover:text-[#FAFAF7] transition shadow-[0_0_25px_rgba(250,250,247,0.3)]"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>RETURN TO FULL PRODUCTION SLATE</span>
@@ -370,7 +370,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
 
   return (
     <div
-      className={`min-h-screen bg-[#090909] text-white selection:bg-[#D4AF37]/30 selection:text-white relative bg-gradient-to-b ${atmosphere.glowColor}`}
+      className={`min-h-screen text-bone relative bg-gradient-to-b ${atmosphere.glowColor}`}
     >
       <Navbar />
 
@@ -379,17 +379,17 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
         <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 mb-8 flex items-center justify-between">
           <Link
             href="/projects"
-            className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.25em] text-[#A8A8A8] hover:text-[#D4AF37] transition-colors"
+            className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.25em] text-[#A8A8A8] hover:text-[#FAFAF7] transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1" />
             <span>RETURN TO FULL PRODUCTION SLATE</span>
           </Link>
 
-          <div className="hidden md:flex items-center gap-4 text-xs font-mono uppercase tracking-widest text-zinc-500">
+          <div className="hidden md:flex items-center gap-4 text-xs font-mono uppercase tracking-widest text-silver/80">
             {prevProject && (
               <Link
                 href={getProjectDossierRoute(prevProject)}
-                className="hover:text-[#D4AF37] transition"
+                className="hover:text-[#FAFAF7] transition"
               >
                 ← Prev
               </Link>
@@ -398,7 +398,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
             {nextProject && (
               <Link
                 href={getProjectDossierRoute(nextProject)}
-                className="hover:text-[#D4AF37] transition"
+                className="hover:text-[#FAFAF7] transition"
               >
                 Next →
               </Link>
@@ -409,57 +409,57 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
 
         {/* 1. DOSSIER HEADER */}
         <section className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 mb-12">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-8 border-b border-zinc-800">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-8 border-b border-white/10">
             <div className="space-y-3">
-              <span className="font-mono text-xs uppercase tracking-[0.4em] text-[#D4AF37] flex items-center gap-2 font-bold">
+              <span className="font-mono text-xs uppercase tracking-[0.4em] text-[#FAFAF7] flex items-center gap-2 font-bold">
                 <Sparkles className="w-4 h-4" />
                 <span>PROJECT DOSSIER // {typeDisplay}</span>
               </span>
 
-              <h1 className="font-serif text-5xl sm:text-7xl lg:text-8xl font-bold tracking-tight text-white leading-none">
+              <h1 className="font-display text-5xl sm:text-7xl lg:text-8xl font-bold tracking-tight text-white leading-none">
                 {title}
               </h1>
 
               {/* Tagline */}
               {tagline && (
-                <p className="font-serif italic text-2xl sm:text-3xl text-[#D4AF37] font-light max-w-3xl leading-relaxed mt-2">
+                <p className="font-display italic text-2xl sm:text-3xl text-[#FAFAF7] font-light max-w-3xl leading-relaxed mt-2">
                   &ldquo;{tagline}&rdquo;
                 </p>
               )}
 
               {/* Gold Metadata Line */}
-              <div className="flex flex-wrap items-center gap-3 pt-2 font-mono text-xs uppercase tracking-widest text-zinc-300">
-                <span className="text-[#D4AF37] font-bold">{typeDisplay}</span>
+              <div className="flex flex-wrap items-center gap-3 pt-2 font-mono text-xs uppercase tracking-widest text-bone/85">
+                <span className="text-[#FAFAF7] font-bold">{typeDisplay}</span>
                 <span className="text-zinc-600">•</span>
-                <span className="text-zinc-200">{normStatus}</span>
+                <span className="text-bone">{normStatus}</span>
                 {genre && (
                   <>
                     <span className="text-zinc-600">•</span>
-                    <span className="text-zinc-400">{genre}</span>
+                    <span className="text-silver">{genre}</span>
                   </>
                 )}
                 <span className="text-zinc-600">•</span>
-                <span className="text-zinc-500">{atmosphere.accentTag}</span>
+                <span className="text-silver/80">{atmosphere.accentTag}</span>
               </div>
             </div>
 
             {/* Quick Dossier Index Card */}
-            <div className="p-6 rounded-2xl border border-zinc-800/80 bg-[#121212] lg:max-w-xs w-full space-y-3 shadow-xl shrink-0">
-              <div className="flex justify-between items-center text-xs font-mono border-b border-zinc-800/60 pb-2.5">
-                <span className="text-zinc-500 uppercase tracking-wider text-[10px]">Status</span>
+            <div className="p-6 rounded-2xl border border-white/10/80 bg-ink-soft lg:max-w-xs w-full space-y-3 shadow-xl shrink-0">
+              <div className="flex justify-between items-center text-xs font-mono border-b border-white/10/60 pb-2.5">
+                <span className="text-silver/80 uppercase tracking-wider text-[10px]">Status</span>
                 <span className="text-white font-bold">{normStatus}</span>
               </div>
-              <div className="flex justify-between items-center text-xs font-mono border-b border-zinc-800/60 pb-2.5">
-                <span className="text-zinc-500 uppercase tracking-wider text-[10px]">
+              <div className="flex justify-between items-center text-xs font-mono border-b border-white/10/60 pb-2.5">
+                <span className="text-silver/80 uppercase tracking-wider text-[10px]">
                   Current Stage
                 </span>
-                <span className="text-zinc-300 font-medium truncate max-w-[150px]">
+                <span className="text-bone/85 font-medium truncate max-w-[150px]">
                   {developmentStage}
                 </span>
               </div>
               <div className="flex justify-between items-center text-xs font-mono">
-                <span className="text-zinc-500 uppercase tracking-wider text-[10px]">Target</span>
-                <span className="text-[#D4AF37] font-semibold">{expectedCompletion}</span>
+                <span className="text-silver/80 uppercase tracking-wider text-[10px]">Target</span>
+                <span className="text-[#FAFAF7] font-semibold">{expectedCompletion}</span>
               </div>
             </div>
           </div>
@@ -467,7 +467,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
 
         {/* 2. CINEMATIC HERO BANNER */}
         <section className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 mb-10">
-          <div className="relative rounded-2xl overflow-hidden border border-[#D4AF37]/30 bg-[#121212] aspect-[21/9] sm:aspect-[24/9] shadow-[0_25px_80px_rgba(0,0,0,0.9)] group">
+          <div className="relative rounded-2xl overflow-hidden border border-[#FAFAF7]/30 bg-ink-soft aspect-[21/9] sm:aspect-[24/9] shadow-[0_25px_80px_rgba(0,0,0,0.9)] group">
             <img
               src={heroBannerUrl}
               alt={title}
@@ -478,19 +478,19 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
                 isBlurred ? "blur-xl brightness-50" : "brightness-[0.6]"
               }`}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#090909] via-transparent to-black/50" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#090909]/80 via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-black/50" />
+            <div className="absolute inset-0 bg-gradient-to-r from-ink/80 via-transparent to-transparent" />
 
             {/* Blurred restricted notice if confidential concept */}
             {isBlurred && (
               <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center space-y-4">
-                <div className="p-3.5 rounded-full bg-black/80 border border-zinc-800 backdrop-blur-md">
-                  <Film className="w-8 h-8 text-[#D4AF37]" />
+                <div className="p-3.5 rounded-full bg-black/80 border border-white/10 backdrop-blur-md">
+                  <Film className="w-8 h-8 text-[#FAFAF7]" />
                 </div>
-                <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#D4AF37] font-bold">
+                <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#FAFAF7] font-bold">
                   PRE-PRODUCTION ARCHIVE LOCKED
                 </span>
-                <p className="font-serif italic text-sm text-zinc-300 max-w-sm">
+                <p className="font-display italic text-sm text-bone/85 max-w-sm">
                   Visual assets and treatments are restricted during active co-development negotiations.
                 </p>
               </div>
@@ -499,15 +499,15 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
             {/* Bottom Caption Bar */}
             <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between z-10">
               <div>
-                <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#D4AF37] font-bold">
+                <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#FAFAF7] font-bold">
                   STUDIO ARCHIVE FRAME // {typeDisplay}
                 </span>
-                <p className="font-serif text-xl sm:text-2xl text-white font-medium mt-1">
+                <p className="font-display text-xl sm:text-2xl text-white font-medium mt-1">
                   {title}
                 </p>
               </div>
-              <div className="hidden sm:flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-zinc-400">
-                <Film className="w-4 h-4 text-[#D4AF37]" />
+              <div className="hidden sm:flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-silver">
+                <Film className="w-4 h-4 text-[#FAFAF7]" />
                 <span>CONFIDENTIAL PRODUCTION DOSSIER</span>
               </div>
             </div>
@@ -517,14 +517,14 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
           <div className="flex items-center justify-center pt-6 text-center">
             <a
               href="#story"
-              className="inline-flex flex-col items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.3em] text-zinc-500 hover:text-[#D4AF37] transition-colors"
+              className="inline-flex flex-col items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.3em] text-silver/80 hover:text-[#FAFAF7] transition-colors"
             >
               <span>EXPLORE DOSSIER</span>
               <motion.div
                 animate={{ y: [0, 5, 0] }}
                 transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
               >
-                <ArrowDown className="w-3 h-3 text-[#D4AF37]" />
+                <ArrowDown className="w-3 h-3 text-[#FAFAF7]" />
               </motion.div>
             </a>
           </div>
@@ -533,11 +533,11 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
         {/* 3. IN-PAGE DOSSIER NAVIGATION PILL BAR */}
         <section className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 mb-16 sticky top-20 z-30 pointer-events-none">
           <div className="flex items-center justify-center pointer-events-auto">
-            <div className="flex flex-wrap items-center gap-1.5 rounded-full border border-zinc-800 bg-[#090909]/90 backdrop-blur-xl p-1.5 shadow-2xl">
+            <div className="flex flex-wrap items-center gap-1.5 rounded-full border border-white/10 bg-ink/90 backdrop-blur-xl p-1.5 shadow-2xl">
               {hasStory && (
                 <a
                   href="#story"
-                  className="px-4 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider text-zinc-400 hover:text-white hover:bg-zinc-800 transition"
+                  className="px-4 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider text-silver hover:text-white hover:bg-zinc-800 transition"
                 >
                   Story
                 </a>
@@ -545,7 +545,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
               {hasVision && (
                 <a
                   href="#vision"
-                  className="px-4 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider text-zinc-400 hover:text-white hover:bg-zinc-800 transition"
+                  className="px-4 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider text-silver hover:text-white hover:bg-zinc-800 transition"
                 >
                   Vision
                 </a>
@@ -553,7 +553,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
               {hasWorld && (
                 <a
                   href="#world"
-                  className="px-4 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider text-zinc-400 hover:text-white hover:bg-zinc-800 transition"
+                  className="px-4 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider text-silver hover:text-white hover:bg-zinc-800 transition"
                 >
                   World
                 </a>
@@ -561,7 +561,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
               {hasEpisodes && (
                 <a
                   href="#episodes"
-                  className="px-4 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider text-zinc-400 hover:text-white hover:bg-zinc-800 transition"
+                  className="px-4 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider text-silver hover:text-white hover:bg-zinc-800 transition"
                 >
                   Episodes
                 </a>
@@ -569,7 +569,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
               {hasArchive && (
                 <a
                   href="#archive"
-                  className="px-4 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider text-zinc-400 hover:text-white hover:bg-zinc-800 transition"
+                  className="px-4 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider text-silver hover:text-white hover:bg-zinc-800 transition"
                 >
                   Archive
                 </a>
@@ -577,7 +577,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
               {hasVideos && (
                 <a
                   href="#watch"
-                  className="px-4 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider text-zinc-400 hover:text-white hover:bg-zinc-800 transition"
+                  className="px-4 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider text-silver hover:text-white hover:bg-zinc-800 transition"
                 >
                   Watch
                 </a>
@@ -585,7 +585,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
               {hasTimeline && (
                 <a
                   href="#status"
-                  className="px-4 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider text-zinc-400 hover:text-white hover:bg-zinc-800 transition"
+                  className="px-4 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider text-silver hover:text-white hover:bg-zinc-800 transition"
                 >
                   Production
                 </a>
@@ -593,7 +593,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
               {hasCredits && (
                 <a
                   href="#credits"
-                  className="px-4 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider text-zinc-400 hover:text-white hover:bg-zinc-800 transition"
+                  className="px-4 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider text-silver hover:text-white hover:bg-zinc-800 transition"
                 >
                   Credits
                 </a>
@@ -601,7 +601,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
               {hasInquiry && (
                 <a
                   href="#inquiry"
-                  className="px-4 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider text-[#D4AF37] bg-[#D4AF37]/10 hover:bg-[#D4AF37] hover:text-black transition font-semibold"
+                  className="px-4 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider text-[#FAFAF7] bg-[#FAFAF7]/10 hover:bg-[#FAFAF7] hover:text-black transition font-semibold"
                 >
                   Inquire
                 </a>
@@ -613,25 +613,25 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
         {/* 4. THE STORY SECTION */}
         {hasStory && (
           <section id="story" className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 mb-24 scroll-mt-28">
-            <div className="border-t border-zinc-800 pt-16">
+            <div className="border-t border-white/10 pt-16">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
                 <div className="lg:col-span-4">
-                  <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#D4AF37] block font-bold mb-2">
+                  <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#FAFAF7] block font-bold mb-2">
                     01 // NARRATIVE FOUNDATION
                   </span>
-                  <h2 className="font-serif text-3xl sm:text-4xl text-white font-light">
+                  <h2 className="font-display text-3xl sm:text-4xl text-white font-light">
                     The Story
                   </h2>
                 </div>
 
                 <div className="lg:col-span-8 space-y-8">
                   {logline && (
-                    <div className="p-8 rounded-2xl border border-zinc-800 bg-[#121212] relative overflow-hidden">
-                      <div className="absolute top-0 left-0 bottom-0 w-1.5 bg-[#D4AF37]" />
-                      <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-500 block mb-2 font-bold">
+                    <div className="p-8 rounded-2xl border border-white/10 bg-ink-soft relative overflow-hidden">
+                      <div className="absolute top-0 left-0 bottom-0 w-1.5 bg-[#FAFAF7]" />
+                      <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-silver/80 block mb-2 font-bold">
                         LOGLINE
                       </span>
-                      <p className="font-serif italic text-2xl sm:text-3xl text-zinc-100 font-light leading-relaxed">
+                      <p className="font-display italic text-2xl sm:text-3xl text-zinc-100 font-light leading-relaxed">
                         &ldquo;{logline}&rdquo;
                       </p>
                     </div>
@@ -639,10 +639,10 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
 
                   {synopsis && (
                     <div className="space-y-4">
-                      <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-500 block font-bold">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-silver/80 block font-bold">
                         SYNOPSIS & TREATMENT
                       </span>
-                      <p className="font-sans text-base sm:text-lg text-zinc-300 font-light leading-relaxed">
+                      <p className="font-sans text-base sm:text-lg text-bone/85 font-light leading-relaxed">
                         {synopsis}
                       </p>
                     </div>
@@ -656,29 +656,29 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
         {/* 5. THE VISION SECTION */}
         {hasVision && (
           <section id="vision" className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 mb-24 scroll-mt-28">
-            <div className="border-t border-zinc-800 pt-16">
+            <div className="border-t border-white/10 pt-16">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
                 <div className="lg:col-span-4">
-                  <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#D4AF37] block font-bold mb-2">
+                  <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#FAFAF7] block font-bold mb-2">
                     02 // CREATIVE INTENT
                   </span>
-                  <h2 className="font-serif text-3xl sm:text-4xl text-white font-light">
+                  <h2 className="font-display text-3xl sm:text-4xl text-white font-light">
                     The Vision
                   </h2>
                 </div>
 
                 <div className="lg:col-span-8 space-y-6">
-                  <div className="p-8 sm:p-10 rounded-2xl border border-zinc-800 bg-[#121212] space-y-4">
+                  <div className="p-8 sm:p-10 rounded-2xl border border-white/10 bg-ink-soft space-y-4">
                     <div className="flex items-center gap-2.5">
-                      <Feather className="w-5 h-5 text-[#D4AF37]" />
-                      <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-[#D4AF37] font-bold">
+                      <Feather className="w-5 h-5 text-[#FAFAF7]" />
+                      <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-[#FAFAF7] font-bold">
                         DIRECTOR&apos;S NOTE
                       </span>
                     </div>
-                    <p className="font-serif italic text-xl sm:text-2xl text-zinc-100 leading-relaxed font-light">
+                    <p className="font-display italic text-xl sm:text-2xl text-zinc-100 leading-relaxed font-light">
                       &ldquo;{directorNotes}&rdquo;
                     </p>
-                    <div className="pt-2 font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-500">
+                    <div className="pt-2 font-mono text-[10px] uppercase tracking-[0.25em] text-silver/80">
                       DENESH SATYA SAI • AUTEUR STATEMENT
                     </div>
                   </div>
@@ -691,13 +691,13 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
         {/* 6. THE WORLD / CHARACTERS SECTION */}
         {hasWorld && (
           <section id="world" className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 mb-24 scroll-mt-28">
-            <div className="border-t border-zinc-800 pt-16">
+            <div className="border-t border-white/10 pt-16">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
                 <div>
-                  <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#D4AF37] block font-bold mb-2">
+                  <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#FAFAF7] block font-bold mb-2">
                     03 // UNIVERSE ARCHITECTURE
                   </span>
-                  <h2 className="font-serif text-3xl sm:text-4xl text-white font-light">
+                  <h2 className="font-display text-3xl sm:text-4xl text-white font-light">
                     The World & Characters
                   </h2>
                 </div>
@@ -706,17 +706,17 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
               {/* Characters Grid */}
               {characters.length > 0 && (
                 <div className="space-y-6 mb-12">
-                  <h3 className="font-mono text-xs uppercase tracking-widest text-zinc-400">
+                  <h3 className="font-mono text-xs uppercase tracking-widest text-silver">
                     Key Characters & Arcs
                   </h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {characters.map((char: any, idx: number) => (
                       <div
                         key={idx}
-                        className="p-6 rounded-xl border border-zinc-800 bg-[#121212] space-y-2"
+                        className="p-6 rounded-xl border border-white/10 bg-ink-soft space-y-2"
                       >
-                        <h4 className="font-serif text-xl font-bold text-white">{char.name}</h4>
-                        <p className="font-sans text-xs text-zinc-400 leading-relaxed">{char.arc}</p>
+                        <h4 className="font-display text-xl font-bold text-white">{char.name}</h4>
+                        <p className="font-sans text-xs text-silver leading-relaxed">{char.arc}</p>
                       </div>
                     ))}
                   </div>
@@ -729,10 +729,10 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
                   {worldBuilding.map((item: any, idx: number) => (
                     <div
                       key={idx}
-                      className="p-8 rounded-xl border border-zinc-800 bg-[#121212] space-y-3"
+                      className="p-8 rounded-xl border border-white/10 bg-ink-soft space-y-3"
                     >
-                      <h4 className="font-serif text-2xl text-white font-light">{item.title}</h4>
-                      <p className="font-sans text-sm text-zinc-400 leading-relaxed font-light">
+                      <h4 className="font-display text-2xl text-white font-light">{item.title}</h4>
+                      <p className="font-sans text-sm text-silver leading-relaxed font-light">
                         {item.description}
                       </p>
                     </div>
@@ -746,14 +746,14 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
         {/* 7. EPISODES (for Series) */}
         {hasEpisodes && (
           <section id="episodes" className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 mb-24 scroll-mt-28">
-            <div className="border-t border-zinc-800 pt-16 space-y-8">
+            <div className="border-t border-white/10 pt-16 space-y-8">
               <div className="flex items-center gap-3">
-                <Tv className="w-5 h-5 text-[#D4AF37]" />
+                <Tv className="w-5 h-5 text-[#FAFAF7]" />
                 <div>
-                  <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#D4AF37] block font-bold">
+                  <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#FAFAF7] block font-bold">
                     SERIES EPISODES & STRUCTURE
                   </span>
-                  <h2 className="font-serif text-3xl sm:text-4xl text-white font-light">
+                  <h2 className="font-display text-3xl sm:text-4xl text-white font-light">
                     Seasons & Chapters
                   </h2>
                 </div>
@@ -763,27 +763,27 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
                 {episodes.map((ep: any) => (
                   <div
                     key={ep.id}
-                    className="p-6 rounded-xl border border-zinc-800 bg-[#121212] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                    className="p-6 rounded-xl border border-white/10 bg-ink-soft flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                   >
                     <div className="space-y-1">
                       <div className="flex items-center gap-3">
-                        <span className="font-mono text-xs text-[#D4AF37] font-bold">
+                        <span className="font-mono text-xs text-[#FAFAF7] font-bold">
                           EPISODE {ep.episodeNumber}
                         </span>
                         {ep.duration && (
-                          <span className="font-mono text-[10px] text-zinc-500">
+                          <span className="font-mono text-[10px] text-silver/80">
                             {ep.duration}
                           </span>
                         )}
                       </div>
-                      <h4 className="font-serif text-xl font-medium text-white">{ep.title}</h4>
-                      <p className="font-sans text-xs text-zinc-400 max-w-2xl">{ep.synopsis}</p>
+                      <h4 className="font-display text-xl font-medium text-white">{ep.title}</h4>
+                      <p className="font-sans text-xs text-silver max-w-2xl">{ep.synopsis}</p>
                     </div>
 
                     {ep.videoUrl && (
                       <button
                         onClick={() => setActiveVideoUrl(ep.videoUrl)}
-                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#D4AF37] bg-[#D4AF37]/10 text-[#D4AF37] font-mono text-xs uppercase tracking-wider hover:bg-[#D4AF37] hover:text-black transition shrink-0"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#FAFAF7] bg-[#FAFAF7]/10 text-[#FAFAF7] font-mono text-xs uppercase tracking-wider hover:bg-[#FAFAF7] hover:text-black transition shrink-0"
                       >
                         <Play className="w-3.5 h-3.5 fill-current" />
                         <span>Watch Clip</span>
@@ -799,12 +799,12 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
         {/* 8. WATCH / SCREENING ROOM */}
         {hasVideos && (
           <section id="watch" className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 mb-24 scroll-mt-28">
-            <div className="border-t border-zinc-800 pt-16">
+            <div className="border-t border-white/10 pt-16">
               <div className="mb-10">
-                <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#D4AF37] block font-bold mb-2">
+                <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#FAFAF7] block font-bold mb-2">
                   SCREENING ROOM
                 </span>
-                <h2 className="font-serif text-3xl sm:text-4xl text-white font-light">
+                <h2 className="font-display text-3xl sm:text-4xl text-white font-light">
                   Trailers & Teasers
                 </h2>
               </div>
@@ -814,14 +814,14 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
                   <div
                     key={vid.id}
                     onClick={() => setActiveVideoUrl(vid.url)}
-                    className="group cursor-pointer rounded-xl overflow-hidden border border-zinc-800 bg-[#121212] p-4 space-y-3 hover:border-[#D4AF37]/60 transition"
+                    className="group cursor-pointer rounded-xl overflow-hidden border border-white/10 bg-ink-soft p-4 space-y-3 hover:border-[#FAFAF7]/60 transition"
                   >
                     <div className="aspect-video bg-black rounded-lg relative overflow-hidden flex items-center justify-center">
-                      <Play className="w-10 h-10 text-[#D4AF37] transition-transform group-hover:scale-110" />
+                      <Play className="w-10 h-10 text-[#FAFAF7] transition-transform group-hover:scale-110" />
                     </div>
                     <div className="flex justify-between items-center text-xs font-mono">
                       <span className="text-white font-medium">{vid.title}</span>
-                      <span className="text-[#D4AF37]">{vid.type}</span>
+                      <span className="text-[#FAFAF7]">{vid.type}</span>
                     </div>
                   </div>
                 ))}
@@ -833,20 +833,20 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
         {/* 9. VISUAL ARCHIVE */}
         {hasArchive && (
           <section id="archive" className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 mb-24 scroll-mt-28">
-            <div className="border-t border-zinc-800 pt-16">
+            <div className="border-t border-white/10 pt-16">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
                 <div>
-                  <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#D4AF37] block font-bold mb-2">
+                  <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#FAFAF7] block font-bold mb-2">
                     EXHIBITION ARCHIVE
                   </span>
-                  <h2 className="font-serif text-3xl sm:text-4xl text-white font-light">
+                  <h2 className="font-display text-3xl sm:text-4xl text-white font-light">
                     Visual Archive: {title}
                   </h2>
                 </div>
 
                 <Link
                   href="/gallery"
-                  className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[#D4AF37] hover:text-white transition border border-[#D4AF37]/40 hover:border-white rounded-full px-5 py-2.5 bg-[#D4AF37]/10 shrink-0"
+                  className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[#FAFAF7] hover:text-white transition border border-[#FAFAF7]/40 hover:border-white rounded-full px-5 py-2.5 bg-[#FAFAF7]/10 shrink-0"
                 >
                   <span>Explore Full Gallery</span>
                   <ExternalLink className="h-3.5 w-3.5" />
@@ -858,7 +858,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
                   <div
                     key={item.id || `arch-${idx}`}
                     onClick={() => setLightboxIndex(idx)}
-                    className="group relative cursor-pointer overflow-hidden rounded-2xl border border-zinc-800/80 bg-[#121212] shadow-xl transition hover:border-[#D4AF37]/60"
+                    className="group relative cursor-pointer overflow-hidden rounded-2xl border border-white/10/80 bg-ink-soft shadow-xl transition hover:border-[#FAFAF7]/60"
                   >
                     <div className="aspect-[16/10] overflow-hidden bg-black relative">
                       <img
@@ -867,21 +867,21 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
                         loading="lazy"
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 filter contrast-[1.08]"
                       />
-                      <div className="absolute top-3 left-3 rounded bg-black/80 px-2.5 py-1 font-mono text-[9px] uppercase tracking-wider text-[#D4AF37] border border-zinc-800">
+                      <div className="absolute top-3 left-3 rounded bg-black/80 px-2.5 py-1 font-mono text-[9px] uppercase tracking-wider text-[#FAFAF7] border border-white/10">
                         {item.category}
                       </div>
                     </div>
 
                     <div className="p-6 space-y-2">
-                      <h4 className="font-serif text-xl font-bold text-white group-hover:text-[#D4AF37] transition">
+                      <h4 className="font-display text-xl font-bold text-white group-hover:text-[#FAFAF7] transition">
                         {item.title}
                       </h4>
                       {item.description && (
-                        <p className="text-xs text-zinc-400 line-clamp-2 leading-relaxed">
+                        <p className="text-xs text-silver line-clamp-2 leading-relaxed">
                           {item.description}
                         </p>
                       )}
-                      <div className="pt-3 flex items-center justify-between font-mono text-[10px] text-[#D4AF37] uppercase tracking-wider">
+                      <div className="pt-3 flex items-center justify-between font-mono text-[10px] text-[#FAFAF7] uppercase tracking-wider">
                         <span>{item.date || "Vault Record"}</span>
                         <span className="flex items-center gap-1 font-bold">
                           <Maximize2 className="h-3 w-3" />
@@ -899,11 +899,11 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
         {/* 10. TIMELINE / PRODUCTION ROADMAP */}
         {hasTimeline && (
           <section id="status" className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 mb-24 scroll-mt-28">
-            <div className="border-t border-zinc-800 pt-16">
-              <div className="p-10 rounded-2xl border border-zinc-800 bg-[#121212] space-y-8">
+            <div className="border-t border-white/10 pt-16">
+              <div className="p-10 rounded-2xl border border-white/10 bg-ink-soft space-y-8">
                 <div className="flex items-center gap-3">
-                  <Calendar className="w-5 h-5 text-[#D4AF37]" />
-                  <h2 className="font-serif text-3xl text-white font-light">
+                  <Calendar className="w-5 h-5 text-[#FAFAF7]" />
+                  <h2 className="font-display text-3xl text-white font-light">
                     Production Roadmap
                   </h2>
                 </div>
@@ -914,18 +914,18 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
                       key={idx}
                       className={`p-6 rounded-xl border ${
                         stage.completed
-                          ? "border-[#D4AF37]/40 bg-[#D4AF37]/5"
-                          : "border-zinc-800/80 bg-[#090909]"
+                          ? "border-[#FAFAF7]/40 bg-[#FAFAF7]/5"
+                          : "border-white/10/80 bg-ink"
                       }`}
                     >
                       <div className="flex items-center justify-between mb-3">
-                        <span className="font-mono text-xs text-[#D4AF37]">{stage.date}</span>
-                        {stage.completed && <CheckCircle2 className="w-4 h-4 text-[#D4AF37]" />}
+                        <span className="font-mono text-xs text-[#FAFAF7]">{stage.date}</span>
+                        {stage.completed && <CheckCircle2 className="w-4 h-4 text-[#FAFAF7]" />}
                       </div>
-                      <h4 className="font-serif text-lg text-white font-medium mb-2">
+                      <h4 className="font-display text-lg text-white font-medium mb-2">
                         {stage.stage}
                       </h4>
-                      <p className="font-sans text-xs text-zinc-400 font-light">
+                      <p className="font-sans text-xs text-silver font-light">
                         {stage.description}
                       </p>
                     </div>
@@ -939,45 +939,45 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
         {/* 11. CREDITS */}
         {hasCredits && (
           <section id="credits" className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 mb-24 scroll-mt-28">
-            <div className="border-t border-zinc-800 pt-16">
+            <div className="border-t border-white/10 pt-16">
               <div className="mb-10">
-                <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#D4AF37] block font-bold mb-2">
+                <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#FAFAF7] block font-bold mb-2">
                   PRODUCTION ROSTER
                 </span>
-                <h2 className="font-serif text-3xl sm:text-4xl text-white font-light">
+                <h2 className="font-display text-3xl sm:text-4xl text-white font-light">
                   Key Credits & Talent
                 </h2>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                <div className="p-6 rounded-xl border border-zinc-800 bg-[#121212] space-y-1">
-                  <span className="font-mono text-[9px] uppercase tracking-widest text-zinc-500">
+                <div className="p-6 rounded-xl border border-white/10 bg-ink-soft space-y-1">
+                  <span className="font-mono text-[9px] uppercase tracking-widest text-silver/80">
                     WRITER • DIRECTOR
                   </span>
-                  <h4 className="font-serif text-lg font-bold text-white">Denesh Satya Sai</h4>
+                  <h4 className="font-display text-lg font-bold text-white">Denesh Satya Sai</h4>
                 </div>
 
                 {cast.map((actor: any) => (
                   <div
                     key={actor.id}
-                    className="p-6 rounded-xl border border-zinc-800 bg-[#121212] space-y-1"
+                    className="p-6 rounded-xl border border-white/10 bg-ink-soft space-y-1"
                   >
-                    <span className="font-mono text-[9px] uppercase tracking-widest text-[#D4AF37]">
+                    <span className="font-mono text-[9px] uppercase tracking-widest text-[#FAFAF7]">
                       CAST // as {actor.roleName}
                     </span>
-                    <h4 className="font-serif text-lg font-bold text-white">{actor.name}</h4>
+                    <h4 className="font-display text-lg font-bold text-white">{actor.name}</h4>
                   </div>
                 ))}
 
                 {crew.map((cr: any) => (
                   <div
                     key={cr.id}
-                    className="p-6 rounded-xl border border-zinc-800 bg-[#121212] space-y-1"
+                    className="p-6 rounded-xl border border-white/10 bg-ink-soft space-y-1"
                   >
-                    <span className="font-mono text-[9px] uppercase tracking-widest text-zinc-500">
+                    <span className="font-mono text-[9px] uppercase tracking-widest text-silver/80">
                       {cr.department.toUpperCase()} // {cr.role}
                     </span>
-                    <h4 className="font-serif text-lg font-bold text-white">{cr.name}</h4>
+                    <h4 className="font-display text-lg font-bold text-white">{cr.name}</h4>
                   </div>
                 ))}
               </div>
@@ -988,15 +988,15 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
         {/* 12. CO-DEVELOPMENT INQUIRY (For Concepts) */}
         {hasInquiry && (
           <section id="inquiry" className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 mb-24 scroll-mt-28">
-            <div className="border-t border-zinc-800 pt-16">
-              <div className="rounded-2xl border border-zinc-800 bg-[#121212] p-8 sm:p-12 space-y-6 max-w-4xl mx-auto">
+            <div className="border-t border-white/10 pt-16">
+              <div className="rounded-2xl border border-white/10 bg-ink-soft p-8 sm:p-12 space-y-6 max-w-4xl mx-auto">
                 <div className="flex items-center gap-3">
-                  <Mail className="w-5 h-5 text-[#D4AF37]" />
-                  <h3 className="font-serif text-3xl font-light text-white">
+                  <Mail className="w-5 h-5 text-[#FAFAF7]" />
+                  <h3 className="font-display text-3xl font-light text-white">
                     Inquire About Co-Development: {title}
                   </h3>
                 </div>
-                <p className="font-sans text-sm sm:text-base text-zinc-400 font-light leading-relaxed">
+                <p className="font-sans text-sm sm:text-base text-silver font-light leading-relaxed">
                   Interested in exploring packaging, funding, or co-production options for{" "}
                   <strong className="text-white">{title}</strong>? Submit your details to connect
                   directly with the director.
@@ -1010,7 +1010,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
                       required
                       value={inquiryName}
                       onChange={(e) => setInquiryName(e.target.value)}
-                      className="w-full bg-[#090909] border border-zinc-800 rounded-lg px-4 py-3.5 text-sm focus:border-[#D4AF37] focus:outline-none transition text-white placeholder-zinc-600"
+                      className="w-full bg-ink border border-white/10 rounded-lg px-4 py-3.5 text-sm focus:border-[#FAFAF7] focus:outline-none transition text-white placeholder-zinc-600"
                     />
                     <input
                       type="email"
@@ -1018,7 +1018,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
                       required
                       value={inquiryEmail}
                       onChange={(e) => setInquiryEmail(e.target.value)}
-                      className="w-full bg-[#090909] border border-zinc-800 rounded-lg px-4 py-3.5 text-sm focus:border-[#D4AF37] focus:outline-none transition text-white placeholder-zinc-600"
+                      className="w-full bg-ink border border-white/10 rounded-lg px-4 py-3.5 text-sm focus:border-[#FAFAF7] focus:outline-none transition text-white placeholder-zinc-600"
                     />
                   </div>
                   <textarea
@@ -1027,11 +1027,11 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
                     required
                     value={inquiryMsg}
                     onChange={(e) => setInquiryMsg(e.target.value)}
-                    className="w-full bg-[#090909] border border-zinc-800 rounded-lg px-4 py-3.5 text-sm focus:border-[#D4AF37] focus:outline-none transition text-white placeholder-zinc-600 resize-none"
+                    className="w-full bg-ink border border-white/10 rounded-lg px-4 py-3.5 text-sm focus:border-[#FAFAF7] focus:outline-none transition text-white placeholder-zinc-600 resize-none"
                   />
                   <button
                     type="submit"
-                    className="w-full py-4 rounded-xl border border-[#D4AF37] bg-[#D4AF37] text-black hover:bg-transparent hover:text-[#D4AF37] font-mono text-xs uppercase tracking-widest font-bold transition flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(212,175,55,0.3)]"
+                    className="w-full py-4 rounded-xl border border-[#FAFAF7] bg-[#FAFAF7] text-black hover:bg-transparent hover:text-[#FAFAF7] font-mono text-xs uppercase tracking-widest font-bold transition flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(250,250,247,0.3)]"
                   >
                     <Send className="w-3.5 h-3.5" />
                     <span>Transmit Co-Development Inquiry</span>
@@ -1039,7 +1039,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
                 </form>
 
                 {isSent && (
-                  <div className="flex items-center gap-2 text-xs font-mono text-[#D4AF37] justify-center py-3 animate-fade-in bg-zinc-900/80 rounded-lg border border-zinc-800">
+                  <div className="flex items-center gap-2 text-xs font-mono text-[#FAFAF7] justify-center py-3 animate-fade-in bg-zinc-900/80 rounded-lg border border-white/10">
                     <CheckCircle2 className="w-4 h-4" />
                     <span>Inquiry transmitted successfully to Studio Archives.</span>
                   </div>
@@ -1052,12 +1052,12 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
         {/* 13. RELATED STORIES */}
         {relatedStories.length > 0 && (
           <section className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 mb-20">
-            <div className="border-t border-zinc-800 pt-16">
+            <div className="border-t border-white/10 pt-16">
               <div className="mb-10">
-                <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#D4AF37] block font-bold mb-2">
+                <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#FAFAF7] block font-bold mb-2">
                   EXPLORE THE CANON
                 </span>
-                <h2 className="font-serif text-3xl sm:text-4xl text-white font-light">
+                <h2 className="font-display text-3xl sm:text-4xl text-white font-light">
                   Related Stories
                 </h2>
               </div>
@@ -1066,7 +1066,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
                 {relatedStories.map((relItem: any, idx: number) => (
                   <div
                     key={relItem.id || `rel-${idx}`}
-                    className="group flex flex-col rounded-2xl overflow-hidden border border-zinc-800/80 bg-[#121212] transition-all hover:border-[#D4AF37]/50 justify-between"
+                    className="group flex flex-col rounded-2xl overflow-hidden border border-white/10/80 bg-ink-soft transition-all hover:border-[#FAFAF7]/50 justify-between"
                   >
                     <div>
                       <div className="aspect-[16/10] overflow-hidden bg-black relative">
@@ -1076,16 +1076,16 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
                           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 filter contrast-[1.1]"
                         />
 
-                        <div className="absolute top-3 right-3 rounded-full bg-black/80 px-3 py-1 font-mono text-[9px] uppercase tracking-wider text-zinc-300 border border-zinc-800">
+                        <div className="absolute top-3 right-3 rounded-full bg-black/80 px-3 py-1 font-mono text-[9px] uppercase tracking-wider text-bone/85 border border-white/10">
                           {relItem.status}
                         </div>
                       </div>
 
                       <div className="p-6 space-y-2">
-                        <h4 className="font-serif text-2xl font-bold text-white group-hover:text-[#D4AF37] transition">
+                        <h4 className="font-display text-2xl font-bold text-white group-hover:text-[#FAFAF7] transition">
                           {relItem.title}
                         </h4>
-                        <p className="text-xs text-zinc-400 font-light line-clamp-2 leading-relaxed">
+                        <p className="text-xs text-silver font-light line-clamp-2 leading-relaxed">
                           {relItem.logline || relItem.description || relItem.premise}
                         </p>
                       </div>
@@ -1094,7 +1094,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
                     <div className="p-6 pt-0">
                       <Link
                         href={getProjectDossierRoute(relItem)}
-                        className="w-full flex items-center justify-center space-x-2 rounded-xl border border-zinc-800 bg-zinc-900/80 py-3 text-xs font-mono uppercase tracking-[0.2em] text-zinc-200 transition group-hover:border-[#D4AF37] group-hover:bg-[#D4AF37]/10 group-hover:text-[#D4AF37]"
+                        className="w-full flex items-center justify-center space-x-2 rounded-xl border border-white/10 bg-zinc-900/80 py-3 text-xs font-mono uppercase tracking-[0.2em] text-bone transition group-hover:border-[#FAFAF7] group-hover:bg-[#FAFAF7]/10 group-hover:text-[#FAFAF7]"
                       >
                         <span>Open Cinematic Dossier</span>
                         <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
@@ -1108,17 +1108,17 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
         )}
 
         {/* 14. PROJECT SLATE PAGINATION: PREVIOUS / NEXT PROJECT & RETURN TO SLATE */}
-        <section className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 pt-8 border-t border-zinc-800/80">
+        <section className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 pt-8 border-t border-white/10/80">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
             {prevProject ? (
               <Link
                 href={getProjectDossierRoute(prevProject)}
-                className="group inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-zinc-400 hover:text-[#D4AF37] transition"
+                className="group inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-silver hover:text-[#FAFAF7] transition"
               >
-                <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1 text-[#D4AF37]" />
+                <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1 text-[#FAFAF7]" />
                 <div className="text-left">
-                  <span className="block text-[9px] text-zinc-500">← PREVIOUS PROJECT</span>
-                  <span className="font-serif text-sm text-white group-hover:text-[#D4AF37] font-medium">
+                  <span className="block text-[9px] text-silver/80">← PREVIOUS PROJECT</span>
+                  <span className="font-display text-sm text-white group-hover:text-[#FAFAF7] font-medium">
                     {prevProject.title}
                   </span>
                 </div>
@@ -1129,7 +1129,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
 
             <Link
               href="/projects"
-              className="inline-flex items-center gap-3 px-8 py-4 rounded-full border border-zinc-800 bg-[#121212] text-zinc-300 font-mono text-xs uppercase tracking-[0.25em] hover:border-[#D4AF37] hover:text-[#D4AF37] transition shadow-xl shrink-0"
+              className="inline-flex items-center gap-3 px-8 py-4 rounded-full border border-white/10 bg-ink-soft text-bone/85 font-mono text-xs uppercase tracking-[0.25em] hover:border-[#FAFAF7] hover:text-[#FAFAF7] transition shadow-xl shrink-0"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>RETURN TO FULL PRODUCTION SLATE</span>
@@ -1138,15 +1138,15 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
             {nextProject ? (
               <Link
                 href={getProjectDossierRoute(nextProject)}
-                className="group inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-zinc-400 hover:text-[#D4AF37] transition text-right"
+                className="group inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-silver hover:text-[#FAFAF7] transition text-right"
               >
                 <div className="text-right">
-                  <span className="block text-[9px] text-zinc-500">NEXT PROJECT →</span>
-                  <span className="font-serif text-sm text-white group-hover:text-[#D4AF37] font-medium">
+                  <span className="block text-[9px] text-silver/80">NEXT PROJECT →</span>
+                  <span className="font-display text-sm text-white group-hover:text-[#FAFAF7] font-medium">
                     {nextProject.title}
                   </span>
                 </div>
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1 text-[#D4AF37]" />
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1 text-[#FAFAF7]" />
               </Link>
             ) : (
               <div className="hidden sm:block" />
@@ -1171,18 +1171,18 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="relative z-10 max-w-5xl w-full overflow-hidden rounded-2xl border border-[#D4AF37]/40 bg-[#121212] shadow-2xl flex flex-col max-h-[90vh]"
+              className="relative z-10 max-w-5xl w-full overflow-hidden rounded-2xl border border-[#FAFAF7]/40 bg-ink-soft shadow-2xl flex flex-col max-h-[90vh]"
             >
-              <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-800 bg-[#0b0b0b]">
-                <span className="font-mono text-xs uppercase tracking-widest text-[#D4AF37] font-bold">
+              <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-[#0b0b0b]">
+                <span className="font-mono text-xs uppercase tracking-widest text-[#FAFAF7] font-bold">
                   {title} // EXHIBITION FRAME {lightboxIndex + 1} OF {projectGallery.length}
                 </span>
                 <button
                   onClick={() => setLightboxIndex(null)}
-                  className="flex items-center gap-2 text-xs font-mono text-zinc-400 hover:text-white"
+                  className="flex items-center gap-2 text-xs font-mono text-silver hover:text-white"
                 >
                   <span>CLOSE [ESC]</span>
-                  <X className="h-4 w-4 text-[#D4AF37]" />
+                  <X className="h-4 w-4 text-[#FAFAF7]" />
                 </button>
               </div>
 
@@ -1201,7 +1201,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
                           (lightboxIndex - 1 + projectGallery.length) % projectGallery.length
                         )
                       }
-                      className="absolute left-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/80 border border-zinc-800 text-white hover:text-[#D4AF37]"
+                      className="absolute left-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/80 border border-white/10 text-white hover:text-[#FAFAF7]"
                     >
                       <ChevronLeft className="h-6 w-6" />
                     </button>
@@ -1209,7 +1209,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
                       onClick={() =>
                         setLightboxIndex((lightboxIndex + 1) % projectGallery.length)
                       }
-                      className="absolute right-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/80 border border-zinc-800 text-white hover:text-[#D4AF37]"
+                      className="absolute right-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/80 border border-white/10 text-white hover:text-[#FAFAF7]"
                     >
                       <ChevronRight className="h-6 w-6" />
                     </button>
@@ -1217,18 +1217,18 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
                 )}
               </div>
 
-              <div className="p-6 bg-[#0c0c0c] border-t border-zinc-800 flex items-center justify-between">
+              <div className="p-6 bg-[#0c0c0c] border-t border-white/10 flex items-center justify-between">
                 <div>
-                  <h4 className="font-serif text-xl font-bold text-white">
+                  <h4 className="font-display text-xl font-bold text-white">
                     {projectGallery[lightboxIndex].title}
                   </h4>
                   {projectGallery[lightboxIndex].description && (
-                    <p className="text-xs text-zinc-400 mt-1">
+                    <p className="text-xs text-silver mt-1">
                       {projectGallery[lightboxIndex].description}
                     </p>
                   )}
                 </div>
-                <span className="font-mono text-xs text-[#D4AF37]">
+                <span className="font-mono text-xs text-[#FAFAF7]">
                   {projectGallery[lightboxIndex].category}
                 </span>
               </div>

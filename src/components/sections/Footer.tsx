@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion } from "framer-motion";
 import { Mail, Camera, Grid, Share2 } from "lucide-react";
 
 export function Footer() {
@@ -10,92 +11,79 @@ export function Footer() {
   const isContactPage = pathname === "/contact";
 
   return (
-    <footer className="relative bg-[#090909] border-t border-zinc-900 pt-24 pb-12 px-4 sm:px-6 lg:px-8 overflow-hidden">
-      <div className="max-w-7xl mx-auto relative z-10">
-        {/* Top Closing Note Section */}
-        <div className="mb-24 space-y-6">
-          <span className="font-mono text-xs uppercase tracking-[0.35em] text-[#D4AF37] block">
-            — A CLOSING NOTE
-          </span>
-          <h2 className="font-serif text-4xl sm:text-6xl md:text-7xl font-light tracking-wide text-white italic max-w-4xl leading-tight">
-            &ldquo;Every story deserves to be remembered.&rdquo;
+    <footer className="relative border-t border-white/5 pt-28 pb-10 px-4 sm:px-6 lg:px-8 overflow-hidden">
+      {/* Soft gold aurora in the base */}
+      <div className="pointer-events-none absolute -bottom-40 left-1/2 -translate-x-1/2 w-[80vw] h-[400px] bg-[#D4AF37]/10 blur-[160px] rounded-full" />
+
+      <div className="relative max-w-7xl mx-auto z-10">
+        {/* Closing note */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.9 }}
+          className="mb-24 space-y-6 max-w-4xl"
+        >
+          <span className="section-num block">— A Closing Note</span>
+          <h2 className="font-display text-5xl sm:text-7xl md:text-8xl text-white italic tracking-[-0.02em] leading-[1.05]">
+            Every story deserves to be <span className="text-gold-gradient italic">remembered</span>.
           </h2>
-        </div>
+          <p className="font-sans text-base text-zinc-400 max-w-xl">
+            Thank you for walking the halls of this studio. The reel is still rolling.
+          </p>
+        </motion.div>
 
-        {/* Subtle Horizontal Divider */}
-        <div className="h-[1px] w-full bg-gradient-to-r from-zinc-800 via-zinc-800/40 to-transparent mb-16" />
-
-        {/* 3-Column Footer Details */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 items-start">
-          {/* Left Column: DSS Identity */}
+        {/* Glass meta strip */}
+        <div className="glass-gold rounded-3xl p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-8">
           <div className="space-y-2">
-            <div className="font-serif text-2xl font-bold tracking-wider text-white">
-              DSS
+            <div className="font-display text-3xl text-white tracking-wide">DSS</div>
+            <div className="font-mono text-[11px] uppercase tracking-[0.35em] text-zinc-200">
+              Denesh Satya Sai
             </div>
-            <div className="font-mono text-xs uppercase tracking-[0.25em] text-zinc-300 font-semibold">
-              DENESH SATYA SAI
-            </div>
-            <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-500">
-              WRITER - DIRECTOR - STORYTELLER
+            <div className="font-mono text-[10px] uppercase tracking-[0.35em] text-zinc-500">
+              Writer · Director · Storyteller
             </div>
           </div>
 
-          {/* Center Column: ELSEWHERE (Hidden on /contact, routes to /contact on other pages) */}
-          {!isContactPage ? (
-            <div className="flex flex-col md:items-center space-y-3">
-              <span className="font-mono text-[10px] uppercase tracking-[0.35em] text-zinc-500">
-                ELSEWHERE
+          {!isContactPage && (
+            <div className="flex flex-col md:items-center gap-3">
+              <span className="font-mono text-[10px] uppercase tracking-[0.4em] text-zinc-500">
+                Elsewhere
               </span>
-              <div className="flex items-center space-x-5 text-zinc-400">
-                <Link
-                  href="/contact"
-                  aria-label="Email // Contact"
-                  className="hover:text-[#D4AF37] transition"
-                >
-                  <Mail className="h-4 w-4" />
-                </Link>
-                <Link
-                  href="/contact"
-                  aria-label="Instagram // Contact"
-                  className="hover:text-[#D4AF37] transition"
-                >
-                  <Camera className="h-4 w-4" />
-                </Link>
-                <Link
-                  href="/contact"
-                  aria-label="IMDb // Contact"
-                  className="hover:text-[#D4AF37] transition"
-                >
-                  <Grid className="h-4 w-4" />
-                </Link>
-                <Link
-                  href="/contact"
-                  aria-label="LinkedIn // Contact"
-                  className="hover:text-[#D4AF37] transition"
-                >
-                  <Share2 className="h-4 w-4" />
-                </Link>
+              <div className="flex items-center gap-3">
+                {[
+                  { Icon: Mail, label: "Email" },
+                  { Icon: Camera, label: "Instagram" },
+                  { Icon: Grid, label: "IMDb" },
+                  { Icon: Share2, label: "LinkedIn" },
+                ].map(({ Icon, label }) => (
+                  <Link
+                    key={label}
+                    href="/contact"
+                    aria-label={label}
+                    className="h-10 w-10 rounded-full glass-pill flex items-center justify-center text-zinc-300 hover:text-[#D4AF37] hover:border-[#D4AF37]/40 transition"
+                  >
+                    <Icon className="h-4 w-4" />
+                  </Link>
+                ))}
               </div>
             </div>
-          ) : (
-            <div className="hidden md:block" />
           )}
 
-          {/* Right Column: Copyright */}
-          <div className="flex flex-col md:items-end space-y-1 font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-500">
+          <div className="flex flex-col md:items-end gap-1 font-mono text-[10px] uppercase tracking-[0.35em] text-zinc-500">
             <div>© 2026</div>
-            <div>ALL FRAMES RESERVED</div>
+            <div>All Frames Reserved</div>
+            <div className="text-[#D4AF37]">DSS · Studio</div>
           </div>
         </div>
       </div>
 
-
-      {/* Giant Bottom Watermark Text matching Screenshot 2 */}
-      <div className="pointer-events-none select-none relative mt-16 w-full overflow-hidden flex justify-center">
-        <div className="font-serif text-[18vw] font-bold leading-none tracking-tight text-zinc-900/40 uppercase whitespace-nowrap">
-          DENESH
+      {/* Giant watermark */}
+      <div className="pointer-events-none select-none relative mt-20 w-full overflow-hidden flex justify-center">
+        <div className="font-display text-[22vw] font-light leading-none tracking-[-0.04em] text-white/[0.04] uppercase whitespace-nowrap italic">
+          Denesh
         </div>
-        <div className="absolute inset-0 bg-gradient-to-t from-[#090909] via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#060608] via-transparent to-transparent" />
       </div>
     </footer>
   );
