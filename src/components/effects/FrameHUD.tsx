@@ -3,11 +3,12 @@
 import React, { useEffect, useState } from "react";
 
 const SECTIONS = [
-  { id: "hero",       title: "Title Card" },
+  { id: "hero",       title: "Title Card · 24mm" },
+  { id: "hero-lens",  title: "Focus Pull · 50mm" },
+  { id: "hero-enter", title: "Rack Focus · 85mm" },
   { id: "statement",  title: "Statement" },
   { id: "crafts",     title: "The Index · 24 Crafts" },
   { id: "featured",   title: "Featured" },
-  { id: "slate",      title: "Active Slate" },
   { id: "gallery",    title: "Studio Gallery · Drag" },
   { id: "philosophy", title: "Philosophy" },
   { id: "about",      title: "About the Filmmaker" },

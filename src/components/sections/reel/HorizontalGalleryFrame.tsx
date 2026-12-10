@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useEffect, useRef, useState, useMemo } from "react";
+import React, { useEffect, useRef, useState, useMemo, useCallback } from "react";
 import Link from "next/link";
-import { motion, useAnimation } from "framer-motion";
+import { motion } from "framer-motion";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { usePortfolio } from "@/context/PortfolioContext";
 import { getProjectDossierRoute } from "@/utils/projectRoutes";
 
@@ -18,10 +19,11 @@ interface Card {
 export function HorizontalGalleryFrame() {
   const { data } = usePortfolio();
 
-  // Compose a strip from projects (as posters) + gallery (as stills)
+  // Compose the 3D gallery stage from the first 6 public projects (01–06)
   const cards: Card[] = useMemo(() => {
     const projectCards: Card[] = (data.projects || [])
       .filter((p: any) => !p.visibility || p.visibility === "public")
+      .slice(0, 6)
       .map((p: any) => ({
         id: `proj-${p.id ?? p.slug ?? p.title}`,
         title: p.title,
@@ -30,86 +32,89 @@ export function HorizontalGalleryFrame() {
         kind: "poster" as const,
         href: getProjectDossierRoute(p),
       }));
-    const stillCards: Card[] = (data.gallery || []).map((g: any, i: number) => ({
-      id: `still-${g.id ?? i}`,
-      title: g.title ?? `Still N° ${i + 1}`,
-      caption: g.category ?? "Studio Archive",
-      image: g.imageUrl ?? "/images/project-placeholder.svg",
-      kind: "still" as const,
-    }));
-    return [...projectCards, ...stillCards];
+    return projectCards;
   }, [data]);
 
-  // Measure strip width for drag constraints
-  const stripRef = useRef<HTMLDivElement>(null);
-  const viewportRef = useRef<HTMLDivElement>(null);
-  const controls = useAnimation();
-  const [maxDrag, setMaxDrag] = useState(0);
-  const [cursor, setCursor] = useState<"grab" | "grabbing">("grab");
-  const xRef = useRef(0);
+  const stageRef = useRef<HTMLDivElement>(null);
   const [activeIdx, setActiveIdx] = useState(0);
+  const [dragOffset, setDragOffset] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+  const dragStartX = useRef(0);
+  const [stageWidth, setStageWidth] = useState(1200);
 
   useEffect(() => {
-    const measure = () => {
-      const stripW = stripRef.current?.scrollWidth ?? 0;
-      const viewW = viewportRef.current?.clientWidth ?? 0;
-      setMaxDrag(Math.max(stripW - viewW, 0));
+    const updateWidth = () => {
+      if (stageRef.current) {
+        setStageWidth(stageRef.current.clientWidth);
+      }
     };
-    measure();
-    const ro = new ResizeObserver(measure);
-    if (stripRef.current) ro.observe(stripRef.current);
-    if (viewportRef.current) ro.observe(viewportRef.current);
-    window.addEventListener("resize", measure);
-    return () => {
-      ro.disconnect();
-      window.removeEventListener("resize", measure);
-    };
-  }, [cards.length]);
+    updateWidth();
+    window.addEventListener("resize", updateWidth, { passive: true });
+    return () => window.removeEventListener("resize", updateWidth);
+  }, []);
 
-  // Keyboard arrows — only act when this frame is roughly in view
+  // Keep activeIdx in bounds if cards change
+  useEffect(() => {
+    if (cards.length > 0 && activeIdx >= cards.length) {
+      setActiveIdx(cards.length - 1);
+    }
+  }, [cards.length, activeIdx]);
+
+  const goTo = useCallback(
+    (idx: number) => {
+      if (cards.length === 0) return;
+      const clamped = Math.max(0, Math.min(cards.length - 1, idx));
+      setActiveIdx(clamped);
+    },
+    [cards.length]
+  );
+
+  const goPrev = useCallback(() => goTo(activeIdx - 1), [activeIdx, goTo]);
+  const goNext = useCallback(() => goTo(activeIdx + 1), [activeIdx, goTo]);
+
+  // Keyboard arrows when section is in view
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      const el = viewportRef.current;
+      const el = stageRef.current;
       if (!el) return;
       const rect = el.getBoundingClientRect();
-      const inView = rect.top < window.innerHeight * 0.6 && rect.bottom > window.innerHeight * 0.4;
+      const inView = rect.top < window.innerHeight * 0.65 && rect.bottom > window.innerHeight * 0.35;
       if (!inView) return;
-      if (e.key === "ArrowRight") {
-        const next = Math.max(xRef.current - 320, -maxDrag);
-        xRef.current = next;
-        controls.start({ x: next, transition: { type: "spring", stiffness: 130, damping: 20 } });
-      }
-      if (e.key === "ArrowLeft") {
-        const next = Math.min(xRef.current + 320, 0);
-        xRef.current = next;
-        controls.start({ x: next, transition: { type: "spring", stiffness: 130, damping: 20 } });
-      }
+      if (e.key === "ArrowRight") goNext();
+      if (e.key === "ArrowLeft") goPrev();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [maxDrag, controls]);
+  }, [goNext, goPrev]);
 
-  const onDragStart = () => setCursor("grabbing");
-  const onDragEnd = (_: any, info: { offset: { x: number } }) => {
-    setCursor("grab");
-    // framer updates x itself; we just mirror for key nav
-    xRef.current += info.offset.x;
-    xRef.current = Math.max(Math.min(xRef.current, 0), -maxDrag);
+  // Pointer drag / swipe across the 3D stage
+  const handlePointerDown = (e: React.PointerEvent) => {
+    // Don't hijack clicks on buttons or links
+    if ((e.target as HTMLElement).closest("button")) return;
+    setIsDragging(true);
+    dragStartX.current = e.clientX;
+    setDragOffset(0);
   };
 
-  // Track active item based on scroll position
-  const onUpdate = (latest: { x?: number }) => {
-    if (typeof latest.x !== "number" || !stripRef.current || !viewportRef.current) return;
-    const center = -latest.x + viewportRef.current.clientWidth / 2;
-    const children = Array.from(stripRef.current.children) as HTMLElement[];
-    let best = 0, bestDist = Infinity;
-    children.forEach((el, i) => {
-      const mid = el.offsetLeft + el.offsetWidth / 2;
-      const d = Math.abs(mid - center);
-      if (d < bestDist) { bestDist = d; best = i; }
-    });
-    setActiveIdx(best);
+  const handlePointerMove = (e: React.PointerEvent) => {
+    if (!isDragging) return;
+    setDragOffset(e.clientX - dragStartX.current);
   };
+
+  const handlePointerUp = () => {
+    if (!isDragging) return;
+    setIsDragging(false);
+    if (dragOffset < -55) {
+      goNext();
+    } else if (dragOffset > 55) {
+      goPrev();
+    }
+    setDragOffset(0);
+  };
+
+  // Continuous fractional index while dragging for silky 3D response
+  const virtualIndex = activeIdx - dragOffset / 340;
+  const xSpacing = stageWidth < 640 ? 220 : stageWidth < 1024 ? 290 : 340;
 
   return (
     <section
@@ -120,13 +125,14 @@ export function HorizontalGalleryFrame() {
       <div className="max-w-[90rem] mx-auto w-full px-6 sm:px-12 lg:px-20">
         <div className="flex items-end justify-between flex-wrap gap-6">
           <div>
-            <span className="section-num block mb-5">N° 06 — Archive · Drag to Travel</span>
+            <span className="section-num block mb-5">N° 06 — Archive · 3D Stage</span>
             <h2 className="font-display text-5xl sm:text-6xl lg:text-7xl text-bone tracking-[-0.025em] leading-[1]">
               The studio <span className="italic">gallery</span>.
             </h2>
           </div>
-          <div className="flex items-center gap-6 font-mono text-[10px] uppercase tracking-[0.3em] text-silver">
-            <span>Drag · Swipe · ← →</span>
+
+          <div className="flex items-center gap-4 font-mono text-[10px] uppercase tracking-[0.3em] text-silver">
+            <span className="hidden sm:inline">Drag · Click · ← →</span>
             <span className="text-bone">
               {(activeIdx + 1).toString().padStart(2, "0")} / {cards.length.toString().padStart(2, "0")}
             </span>
@@ -134,52 +140,107 @@ export function HorizontalGalleryFrame() {
         </div>
       </div>
 
-      {/* Draggable strip viewport */}
+      {/* ============================================================
+          3D CURVED FILM-ARC SLIDE STAGE
+          ============================================================ */}
       <div
-        ref={viewportRef}
-        className="relative mt-14 mb-10 overflow-hidden"
-        style={{ cursor }}
+        ref={stageRef}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
+        onPointerLeave={handlePointerUp}
+        className="relative mt-10 mb-8 h-[460px] sm:h-[520px] w-full flex items-center justify-center select-none overflow-hidden"
+        style={{
+          perspective: "1600px",
+          cursor: isDragging ? "grabbing" : "grab",
+          touchAction: "pan-y",
+        }}
       >
-        {/* Fade edges */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-ink to-transparent z-10" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-ink to-transparent z-10" />
+        {/* Overhead volumetric spotlight cone */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[520px] h-full bg-[radial-gradient(ellipse_at_top,rgba(250,250,247,0.09)_0%,transparent_70%)]"
+        />
 
-        <motion.div
-          ref={stripRef}
-          drag="x"
-          dragConstraints={{ left: -maxDrag, right: 0 }}
-          dragElastic={0.08}
-          dragMomentum
-          onDragStart={onDragStart}
-          onDragEnd={onDragEnd}
-          onUpdate={onUpdate}
-          animate={controls}
-          className="flex gap-6 px-6 sm:px-12 lg:px-20 will-change-transform"
-          style={{ touchAction: "pan-y" }}
+        {/* Edge fade */}
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-24 sm:w-36 bg-gradient-to-r from-ink to-transparent z-30" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-24 sm:w-36 bg-gradient-to-l from-ink to-transparent z-30" />
+
+        {/* Left & Right Scroll Icons */}
+        <button
+          type="button"
+          onClick={goPrev}
+          disabled={activeIdx === 0}
+          aria-label="Previous slide"
+          className="absolute left-14 sm:left-20 z-40 h-12 w-12 rounded-full glass-pill border border-white/20 flex items-center justify-center text-bone hover:bg-bone hover:text-ink disabled:opacity-25 disabled:pointer-events-none transition-all duration-300 shadow-[0_8px_30px_rgba(0,0,0,0.6)] cursor-pointer"
+        >
+          <ChevronLeft className="h-5 w-5" />
+        </button>
+
+        <button
+          type="button"
+          onClick={goNext}
+          disabled={activeIdx >= cards.length - 1}
+          aria-label="Next slide"
+          className="absolute right-5 sm:right-10 z-40 h-12 w-12 rounded-full glass-pill border border-white/20 flex items-center justify-center text-bone hover:bg-bone hover:text-ink disabled:opacity-25 disabled:pointer-events-none transition-all duration-300 shadow-[0_8px_30px_rgba(0,0,0,0.6)] cursor-pointer"
+        >
+          <ChevronRight className="h-5 w-5" />
+        </button>
+
+        {/* 3D Cards Stage */}
+        <div
+          className="relative w-full h-full flex items-center justify-center"
+          style={{ transformStyle: "preserve-3d" }}
         >
           {cards.map((c, i) => {
-            const active = i === activeIdx;
-            const Content = (
+            const offset = i - virtualIndex;
+            const absOffset = Math.abs(offset);
+
+            // Cull far-off cards for smooth 60fps performance
+            if (absOffset > 4.2) return null;
+
+            const isCenter = Math.abs(i - activeIdx) === 0;
+            const translateX = offset * xSpacing;
+            const translateZ = -absOffset * 155 + (isCenter ? 60 : 0);
+            const rotateY = Math.max(-52, Math.min(52, offset * -24));
+            const rotateZ = Math.max(-5, Math.min(5, offset * 1.4));
+            const scale = Math.max(0.68, 1 - absOffset * 0.1);
+            const opacity = Math.max(0.15, 1 - absOffset * 0.26);
+            const zIndex = Math.round(30 - absOffset * 5);
+
+            const cardWidth = c.kind === "poster" ? "clamp(220px, 22vw, 300px)" : "clamp(290px, 30vw, 420px)";
+            const cardAspect = c.kind === "poster" ? "2/3" : "16/10";
+
+            const CardBody = (
               <div
-                className={`group relative shrink-0 rounded-lg overflow-hidden transition-transform duration-500 ${
-                  active ? "scale-[1.02]" : "scale-100 opacity-85"
+                className={`group relative rounded-xl overflow-hidden border transition-colors duration-500 shadow-[0_28px_70px_rgba(0,0,0,0.85)] ${
+                  isCenter ? "border-bone/35" : "border-white/10"
                 }`}
                 style={{
-                  width: c.kind === "poster" ? "clamp(240px, 24vw, 340px)" : "clamp(320px, 32vw, 460px)",
-                  aspectRatio: c.kind === "poster" ? "2/3" : "16/10",
+                  width: cardWidth,
+                  aspectRatio: cardAspect,
                 }}
               >
                 <img
                   src={c.image}
                   alt={c.title}
                   draggable={false}
-                  onError={(e) => { e.currentTarget.src = "/images/project-placeholder.svg"; }}
-                  className="w-full h-full object-cover select-none filter grayscale contrast-110 transition-all duration-[1200ms] group-hover:grayscale-0"
+                  onError={(e) => {
+                    e.currentTarget.src = "/images/project-placeholder.svg";
+                  }}
+                  className={`w-full h-full object-cover select-none transition-all duration-700 ${
+                    isCenter
+                      ? "grayscale-0 contrast-105 scale-100 group-hover:scale-105"
+                      : "grayscale contrast-125 brightness-75"
+                  }`}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent opacity-85" />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/25 to-transparent opacity-90" />
+
                 <div className="absolute top-3 left-3 glass-pill px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.3em] text-silver">
                   {c.kind === "poster" ? "Project" : "Still"} · {(i + 1).toString().padStart(2, "0")}
                 </div>
+
                 <div className="absolute bottom-4 left-4 right-4">
                   <div className="font-display text-xl sm:text-2xl text-bone leading-tight group-hover:italic transition-all">
                     {c.title}
@@ -190,32 +251,69 @@ export function HorizontalGalleryFrame() {
                 </div>
               </div>
             );
-            return c.href ? (
-              <Link
+
+            return (
+              <motion.div
                 key={c.id}
-                href={c.href}
-                draggable={false}
-                onDragStart={(e) => e.preventDefault()}
-                className="shrink-0"
+                onClick={() => {
+                  if (!isCenter && Math.abs(dragOffset) < 10) {
+                    goTo(i);
+                  }
+                }}
+                animate={{
+                  x: translateX,
+                  z: translateZ,
+                  rotateY,
+                  rotateZ,
+                  scale,
+                  opacity,
+                }}
+                transition={
+                  isDragging
+                    ? { duration: 0.05 }
+                    : { type: "spring", stiffness: 190, damping: 24, mass: 0.9 }
+                }
+                style={{
+                  position: "absolute",
+                  zIndex,
+                  transformStyle: "preserve-3d",
+                  cursor: isCenter && c.href ? "pointer" : "pointer",
+                }}
               >
-                {Content}
-              </Link>
-            ) : (
-              <div key={c.id} className="shrink-0">
-                {Content}
-              </div>
+                {isCenter && c.href ? (
+                  <Link
+                    href={c.href}
+                    draggable={false}
+                    onDragStart={(e) => e.preventDefault()}
+                  >
+                    {CardBody}
+                  </Link>
+                ) : (
+                  CardBody
+                )}
+              </motion.div>
             );
           })}
-        </motion.div>
+        </div>
       </div>
 
-      {/* Footer meta */}
+      {/* Footer meta + dot progress */}
       <div className="max-w-[90rem] mx-auto w-full px-6 sm:px-12 lg:px-20">
-        <div className="pt-5 border-t border-white/10 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.3em] text-silver">
+        <div className="pt-5 border-t border-white/10 flex items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.3em] text-silver">
           <span>Studio Archive · Reel N° 01</span>
-          <span className="hidden sm:inline">
-            Click a poster to open its dossier
-          </span>
+          <div className="hidden md:flex items-center gap-1.5">
+            {cards.map((c, idx) => (
+              <button
+                key={c.id}
+                type="button"
+                onClick={() => goTo(idx)}
+                aria-label={`Go to slide ${idx + 1}`}
+                className={`h-1 rounded-full transition-all duration-300 cursor-pointer ${
+                  idx === activeIdx ? "w-6 bg-bone" : "w-1.5 bg-white/20 hover:bg-white/45"
+                }`}
+              />
+            ))}
+          </div>
           <span>{cards.length} items</span>
         </div>
       </div>

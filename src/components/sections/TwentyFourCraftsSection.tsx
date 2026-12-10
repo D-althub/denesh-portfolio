@@ -7,30 +7,30 @@ import { CraftScene3D } from "@/components/three/CraftScene3D";
 /* The 24 crafts of cinema — Indian-cinema canonical ordering,
    adapted for a writer-director's studio. */
 export const CRAFTS = [
-  { n: "01", key: "story",          title: "Story",             hint: "the seed, the truth" },
-  { n: "02", key: "screenplay",     title: "Screenplay",        hint: "scenes on the page" },
-  { n: "03", key: "direction",      title: "Direction",         hint: "intent made visible" },
-  { n: "04", key: "cinematography", title: "Cinematography",    hint: "the painted light" },
-  { n: "05", key: "production",     title: "Production Design", hint: "the world we live in" },
-  { n: "06", key: "art",            title: "Art Direction",     hint: "frame-level grammar" },
-  { n: "07", key: "costume",        title: "Costume",           hint: "character you can wear" },
-  { n: "08", key: "makeup",         title: "Makeup & Hair",     hint: "skin, scars, time" },
-  { n: "09", key: "casting",        title: "Casting",           hint: "faces that remember" },
-  { n: "10", key: "lighting",       title: "Lighting",          hint: "the mood in watts" },
-  { n: "11", key: "grip",           title: "Grip & Rigging",    hint: "the invisible hands" },
-  { n: "12", key: "sound",          title: "Sound Design",      hint: "half of every image" },
-  { n: "13", key: "score",          title: "Music / Score",     hint: "the heart's pulse" },
-  { n: "14", key: "editing",        title: "Editing",           hint: "the second direction" },
-  { n: "15", key: "color",          title: "Color",             hint: "the final draft" },
-  { n: "16", key: "vfx",            title: "Visual Effects",    hint: "the impossible, seamless" },
-  { n: "17", key: "titles",         title: "Title Design",      hint: "the first thirty seconds" },
-  { n: "18", key: "choreography",   title: "Choreography",      hint: "bodies in rhythm" },
-  { n: "19", key: "stunts",         title: "Stunts",            hint: "gravity, borrowed" },
-  { n: "20", key: "dubbing",        title: "Dubbing & ADR",     hint: "the voice, found" },
-  { n: "21", key: "props",          title: "Props",             hint: "small objects, large meaning" },
-  { n: "22", key: "setdec",         title: "Set Decoration",    hint: "lived-in worlds" },
-  { n: "23", key: "distribution",   title: "Distribution",      hint: "finding the audience" },
-  { n: "24", key: "projection",     title: "Projection",        hint: "the last frame, the first look" },
+  { n: "01", key: "story",          title: "Story",             hint: "the seed, the truth",            image: "/images/crafts/story.jpg" },
+  { n: "02", key: "screenplay",     title: "Screenplay",        hint: "scenes on the page",             image: "/images/crafts/screenplay.jpg" },
+  { n: "03", key: "direction",      title: "Direction",         hint: "intent made visible",            image: "/images/crafts/direction.jpg" },
+  { n: "04", key: "cinematography", title: "Cinematography",    hint: "the painted light",              image: "/images/crafts/cinematography.jpg" },
+  { n: "05", key: "production",     title: "Production Design", hint: "the world we live in",           image: "/images/crafts/production.jpg" },
+  { n: "06", key: "art",            title: "Art Direction",     hint: "frame-level grammar",            image: "/images/crafts/art.jpg" },
+  { n: "07", key: "costume",        title: "Costume",           hint: "character you can wear",         image: "/images/crafts/costume.jpg" },
+  { n: "08", key: "makeup",         title: "Makeup & Hair",     hint: "skin, scars, time",              image: "/images/crafts/makeup.jpg" },
+  { n: "09", key: "casting",        title: "Casting",           hint: "faces that remember",            image: "/images/crafts/casting.jpg" },
+  { n: "10", key: "lighting",       title: "Lighting",          hint: "the mood in watts",              image: "/images/crafts/lighting.jpg" },
+  { n: "11", key: "grip",           title: "Grip & Rigging",    hint: "the invisible hands",            image: "/images/crafts/grip.jpg" },
+  { n: "12", key: "sound",          title: "Sound Design",      hint: "half of every image",            image: "/images/crafts/sound.jpg" },
+  { n: "13", key: "score",          title: "Music / Score",     hint: "the heart's pulse",              image: "/images/crafts/score.jpg" },
+  { n: "14", key: "editing",        title: "Editing",           hint: "the second direction",           image: "/images/crafts/editing.jpg" },
+  { n: "15", key: "color",          title: "Color",             hint: "the final draft",                image: "/images/crafts/color.jpg" },
+  { n: "16", key: "vfx",            title: "Visual Effects",    hint: "the impossible, seamless",       image: "/images/crafts/vfx.jpg" },
+  { n: "17", key: "titles",         title: "Title Design",      hint: "the first thirty seconds",       image: "/images/crafts/titles.jpg" },
+  { n: "18", key: "choreography",   title: "Choreography",      hint: "bodies in rhythm",               image: "/images/crafts/choreography.jpg" },
+  { n: "19", key: "stunts",         title: "Stunts",            hint: "gravity, borrowed",              image: "/images/crafts/stunts.jpg" },
+  { n: "20", key: "dubbing",        title: "Dubbing & ADR",     hint: "the voice, found",               image: "/images/crafts/dubbing.jpg" },
+  { n: "21", key: "props",          title: "Props",             hint: "small objects, large meaning",   image: "/images/crafts/props.jpg" },
+  { n: "22", key: "setdec",         title: "Set Decoration",    hint: "lived-in worlds",                image: "/images/crafts/setdec.jpg" },
+  { n: "23", key: "distribution",   title: "Distribution",      hint: "finding the audience",           image: "/images/crafts/distribution.jpg" },
+  { n: "24", key: "projection",     title: "Projection",        hint: "the last frame, the first look", image: "/images/crafts/projection.jpg" },
 ];
 
 export function TwentyFourCraftsSection() {
@@ -149,8 +149,23 @@ export function TwentyFourCraftsSection() {
                 </AnimatePresence>
               </div>
 
+              {/* Craft photographic backdrop */}
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={activeCraft.key}
+                  src={activeCraft.image}
+                  alt={activeCraft.title}
+                  initial={{ opacity: 0, scale: 1.05 }}
+                  animate={{ opacity: 0.55, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.98 }}
+                  transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                  className="absolute inset-0 w-full h-full object-cover grayscale contrast-125 pointer-events-none"
+                />
+              </AnimatePresence>
+              <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/35 to-ink/50 pointer-events-none" />
+
               {/* The actual 3D canvas */}
-              <div className="absolute inset-0">
+              <div className="absolute inset-0 z-10">
                 <CraftScene3D activeKey={activeCraft.key} />
               </div>
             </div>
@@ -176,10 +191,20 @@ export function TwentyFourCraftsSection() {
                     onMouseLeave={() => { auto.current = true; }}
                     onFocus={() => { auto.current = false; setActiveKey(c.key); }}
                     onBlur={() => { auto.current = true; }}
-                    className={`group text-left border-t border-white/10 pt-3 pb-2 flex items-baseline gap-4 cursor-pointer transition-all ${
-                      isActive ? "pl-3" : "pl-0"
+                    className={`group text-left border-t border-white/10 pt-2.5 pb-2 flex items-center gap-3 cursor-pointer transition-all ${
+                      isActive ? "pl-2" : "pl-0"
                     }`}
                   >
+                    <div className={`w-9 h-9 rounded-sm overflow-hidden border shrink-0 transition-all ${
+                      isActive ? "border-bone/70 scale-105 opacity-100" : "border-white/15 opacity-55 group-hover:opacity-90"
+                    }`}>
+                      <img
+                        src={c.image}
+                        alt={c.title}
+                        loading="lazy"
+                        className="w-full h-full object-cover grayscale contrast-125"
+                      />
+                    </div>
                     <span className={`font-mono text-[10px] tracking-[0.3em] w-7 shrink-0 transition-colors ${
                       isActive ? "text-bone" : "text-silver"
                     }`}>

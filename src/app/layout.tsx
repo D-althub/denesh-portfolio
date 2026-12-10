@@ -5,6 +5,7 @@ import {
   Cinzel,
   Instrument_Serif,
   JetBrains_Mono,
+  Bodoni_Moda,
 } from "next/font/google";
 import "./globals.css";
 
@@ -40,6 +41,14 @@ const instrumentSerif = Instrument_Serif({
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   subsets: ["latin"],
+  display: "swap",
+});
+
+// Logo — high-contrast cinema title serif (variable font)
+const bodoniModa = Bodoni_Moda({
+  variable: "--font-logo",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -87,7 +96,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${spaceGrotesk.variable} ${inter.variable} ${cinzel.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} h-full antialiased dark`}
+      className={`${spaceGrotesk.variable} ${inter.variable} ${cinzel.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} ${bodoniModa.variable} h-full antialiased dark`}
     >
       <body
         suppressHydrationWarning
