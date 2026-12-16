@@ -127,7 +127,7 @@ export function HorizontalGalleryFrame() {
           <div>
             <span className="section-num block mb-5">N° 06 — Archive · 3D Stage</span>
             <h2 className="font-display text-5xl sm:text-6xl lg:text-7xl text-bone tracking-[-0.025em] leading-[1]">
-              The studio <span className="italic">gallery</span>.
+              The film <span className="italic">archive</span>.
             </h2>
           </div>
 
@@ -160,7 +160,7 @@ export function HorizontalGalleryFrame() {
         {/* Overhead volumetric spotlight cone */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[520px] h-full bg-[radial-gradient(ellipse_at_top,rgba(250,250,247,0.09)_0%,transparent_70%)]"
+          className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[560px] h-full bg-[radial-gradient(ellipse_at_top,rgba(138,43,226,0.18)_0%,transparent_70%)]"
         />
 
         {/* Edge fade */}
@@ -173,7 +173,7 @@ export function HorizontalGalleryFrame() {
           onClick={goPrev}
           disabled={activeIdx === 0}
           aria-label="Previous slide"
-          className="absolute left-14 sm:left-20 z-40 h-12 w-12 rounded-full glass-pill border border-white/20 flex items-center justify-center text-bone hover:bg-bone hover:text-ink disabled:opacity-25 disabled:pointer-events-none transition-all duration-300 shadow-[0_8px_30px_rgba(0,0,0,0.6)] cursor-pointer"
+          className="absolute left-14 sm:left-20 z-40 h-12 w-12 rounded-full glass-pill border border-[#8A2BE2]/45 flex items-center justify-center text-bone hover:bg-[#8A2BE2] hover:text-bone disabled:opacity-25 disabled:pointer-events-none transition-all duration-300 shadow-[0_8px_30px_rgba(0,0,0,0.6)] cursor-pointer"
         >
           <ChevronLeft className="h-5 w-5" />
         </button>
@@ -183,7 +183,7 @@ export function HorizontalGalleryFrame() {
           onClick={goNext}
           disabled={activeIdx >= cards.length - 1}
           aria-label="Next slide"
-          className="absolute right-5 sm:right-10 z-40 h-12 w-12 rounded-full glass-pill border border-white/20 flex items-center justify-center text-bone hover:bg-bone hover:text-ink disabled:opacity-25 disabled:pointer-events-none transition-all duration-300 shadow-[0_8px_30px_rgba(0,0,0,0.6)] cursor-pointer"
+          className="absolute right-5 sm:right-10 z-40 h-12 w-12 rounded-full glass-pill border border-[#8A2BE2]/45 flex items-center justify-center text-bone hover:bg-[#8A2BE2] hover:text-bone disabled:opacity-25 disabled:pointer-events-none transition-all duration-300 shadow-[0_8px_30px_rgba(0,0,0,0.6)] cursor-pointer"
         >
           <ChevronRight className="h-5 w-5" />
         </button>
@@ -215,7 +215,7 @@ export function HorizontalGalleryFrame() {
             const CardBody = (
               <div
                 className={`group relative rounded-xl overflow-hidden border transition-colors duration-500 shadow-[0_28px_70px_rgba(0,0,0,0.85)] ${
-                  isCenter ? "border-bone/35" : "border-white/10"
+                  isCenter ? "border-[#8A2BE2]/75 shadow-[0_28px_70px_rgba(138,43,226,0.22)]" : "border-white/10"
                 }`}
                 style={{
                   width: cardWidth,
@@ -300,7 +300,7 @@ export function HorizontalGalleryFrame() {
       {/* Footer meta + dot progress */}
       <div className="max-w-[90rem] mx-auto w-full px-6 sm:px-12 lg:px-20">
         <div className="pt-5 border-t border-white/10 flex items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.3em] text-silver">
-          <span>Studio Archive · Reel N° 01</span>
+          <span>Film Archive · Reel N° 01</span>
           <div className="hidden md:flex items-center gap-1.5">
             {cards.map((c, idx) => (
               <button
@@ -309,7 +309,7 @@ export function HorizontalGalleryFrame() {
                 onClick={() => goTo(idx)}
                 aria-label={`Go to slide ${idx + 1}`}
                 className={`h-1 rounded-full transition-all duration-300 cursor-pointer ${
-                  idx === activeIdx ? "w-6 bg-bone" : "w-1.5 bg-white/20 hover:bg-white/45"
+                  idx === activeIdx ? "w-6 bg-[#8A2BE2]" : "w-1.5 bg-white/20 hover:bg-white/45"
                 }`}
               />
             ))}

@@ -68,7 +68,7 @@ function GalleryFrame({ item, position, index }: { item: GalleryItem; position: 
           color="#0d0d0f"
           metalness={0.9}
           roughness={0.2}
-          emissive={hovered ? new THREE.Color("#D4AF37") : new THREE.Color("#000000")}
+          emissive={hovered ? new THREE.Color("#8A2BE2") : new THREE.Color("#000000")}
           emissiveIntensity={hovered ? 0.3 : 0}
         />
       </mesh>
@@ -76,7 +76,7 @@ function GalleryFrame({ item, position, index }: { item: GalleryItem; position: 
       {/* Frame Gold Inner Bevel */}
       <mesh position={[0, 0, 0.041]}>
         <planeGeometry args={[2.42, 1.72]} />
-        <meshStandardMaterial color="#D4AF37" metalness={0.95} roughness={0.1} />
+        <meshStandardMaterial color="#8A2BE2" metalness={0.95} roughness={0.1} />
       </mesh>
 
       {/* Image Canvas Surface */}

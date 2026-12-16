@@ -31,7 +31,7 @@ export function ContactScene({ pointer }: ContactSceneProps) {
   return (
     <group position={[0, 0.3, 0]}>
       <spotLight position={[2, 4, 3]} intensity={14} color="#fff4d0" angle={0.6} penumbra={0.8} />
-      <pointLight position={[-2, -1, -1]} intensity={5} color="#D4AF37" />
+      <pointLight position={[-2, -1, -1]} intensity={5} color="#8A2BE2" />
 
       {/* Floating 3D Gold Envelope / Prism */}
       <group ref={envelopeGroupRef} scale={0.9}>
@@ -44,13 +44,13 @@ export function ContactScene({ pointer }: ContactSceneProps) {
         {/* Golden Front V-Flap */}
         <mesh position={[0, 0, 0.07]} rotation={[0, 0, Math.PI / 4]}>
           <planeGeometry args={[1.2, 1.2]} />
-          <meshStandardMaterial color="#D4AF37" metalness={0.9} roughness={0.1} emissive="#3d2e05" emissiveIntensity={0.25} />
+          <meshStandardMaterial color="#8A2BE2" metalness={0.9} roughness={0.1} emissive="#2B0E4A" emissiveIntensity={0.25} />
         </mesh>
 
         {/* DSS Wax Seal Emblem */}
         <mesh position={[0, 0, 0.1]} rotation={[Math.PI / 2, 0, 0]}>
           <cylinderGeometry args={[0.22, 0.22, 0.06, 32]} />
-          <meshStandardMaterial color="#D4AF37" metalness={0.95} roughness={0.1} />
+          <meshStandardMaterial color="#8A2BE2" metalness={0.95} roughness={0.1} />
         </mesh>
       </group>
     </group>

@@ -29,7 +29,7 @@ export function Footer() {
             Every story deserves to be <span className="text-gold-gradient italic">remembered</span>.
           </h2>
           <p className="font-sans text-base text-zinc-400 max-w-xl">
-            Thank you for walking the halls of this studio. The reel is still rolling.
+            Thank you for stepping into my cinema. The reel is still rolling.
           </p>
         </motion.div>
 
@@ -73,7 +73,7 @@ export function Footer() {
           <div className="flex flex-col md:items-end gap-1 font-mono text-[10px] uppercase tracking-[0.35em] text-zinc-500">
             <div>© 2026</div>
             <div>All Frames Reserved</div>
-            <div className="text-[#D4AF37]">DSS · Studio</div>
+            <div className="text-[#8A2BE2]">Denesh Satya Sai</div>
           </div>
         </div>
       </div>

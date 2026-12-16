@@ -196,7 +196,7 @@ export function TwentyFourCraftsSection() {
                     }`}
                   >
                     <div className={`w-9 h-9 rounded-sm overflow-hidden border shrink-0 transition-all ${
-                      isActive ? "border-bone/70 scale-105 opacity-100" : "border-white/15 opacity-55 group-hover:opacity-90"
+                      isActive ? "border-[#8A2BE2] scale-105 opacity-100 shadow-[0_0_14px_rgba(138,43,226,0.45)]" : "border-white/15 opacity-55 group-hover:opacity-90"
                     }`}>
                       <img
                         src={c.image}
@@ -218,7 +218,7 @@ export function TwentyFourCraftsSection() {
                     {isActive && (
                       <motion.span
                         layoutId="craft-active-dot"
-                        className="ml-auto h-1.5 w-1.5 rounded-full bg-bone animate-pulse-dot"
+                        className="ml-auto h-1.5 w-1.5 rounded-full bg-[#8A2BE2] animate-pulse-dot shadow-[0_0_10px_#8A2BE2]"
                       />
                     )}
                   </motion.button>
@@ -229,7 +229,7 @@ export function TwentyFourCraftsSection() {
             {/* Footer line */}
             <div className="mt-8 pt-5 border-t border-white/10 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.3em] text-silver">
               <span>Hover a craft — the lens follows</span>
-              <span>{CRAFTS.length} crafts · one studio</span>
+              <span>{CRAFTS.length} crafts · one voice</span>
             </div>
           </div>
         </div>

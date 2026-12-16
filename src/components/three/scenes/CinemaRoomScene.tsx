@@ -42,8 +42,8 @@ export function CinemaRoomScene({ pointer }: CinemaRoomSceneProps) {
       />
 
       {/* Side Atmosphere Accent Lights */}
-      <pointLight position={[-5, -1, 0]} intensity={4} color="#D4AF37" />
-      <pointLight position={[5, -1, 0]} intensity={4} color="#D4AF37" />
+      <pointLight position={[-5, -1, 0]} intensity={4} color="#8A2BE2" />
+      <pointLight position={[5, -1, 0]} intensity={4} color="#8A2BE2" />
 
       {/* Floating 3D Curved Cinema Screen */}
       <group ref={screenRef}>
@@ -56,7 +56,7 @@ export function CinemaRoomScene({ pointer }: CinemaRoomSceneProps) {
         {/* Golden Anamorphic Inner Rim */}
         <mesh position={[0, 0, 0.08]}>
           <planeGeometry args={[7.08, 4.08]} />
-          <meshStandardMaterial color="#D4AF37" metalness={0.95} roughness={0.1} />
+          <meshStandardMaterial color="#8A2BE2" metalness={0.95} roughness={0.1} />
         </mesh>
 
         {/* Projection Screen White Canvas */}

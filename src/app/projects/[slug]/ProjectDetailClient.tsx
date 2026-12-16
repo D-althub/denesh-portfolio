@@ -57,8 +57,8 @@ function getAtmosphere(canonicalSlug: string) {
       return {
         glowColor: "from-white/5 via-zinc-950 to-ink",
         accentTag: "INTIMATE RELATIONSHIP DRAMA",
-        moodBorder: "border-[#FAFAF7]/40",
-        highlightText: "text-[#FAFAF7]",
+        moodBorder: "border-[#F4F6FC]/40",
+        highlightText: "text-[#F4F6FC]",
       };
     case "the-love":
       return {
@@ -100,8 +100,8 @@ function getAtmosphere(canonicalSlug: string) {
       return {
         glowColor: "from-[#121212] via-zinc-950 to-ink",
         accentTag: "CINEMATIC DOSSIER",
-        moodBorder: "border-[#FAFAF7]/30",
-        highlightText: "text-[#FAFAF7]",
+        moodBorder: "border-[#F4F6FC]/30",
+        highlightText: "text-[#F4F6FC]",
       };
   }
 }
@@ -285,7 +285,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
       <div className="min-h-screen text-bone flex flex-col justify-between">
         <Navbar />
         <main className="pt-44 pb-32 max-w-3xl mx-auto px-6 text-center space-y-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/80 px-4 py-1.5 text-xs font-mono uppercase tracking-widest text-[#FAFAF7]">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#161616]/80 px-4 py-1.5 text-xs font-mono uppercase tracking-widest text-[#F4F6FC]">
             <Compass className="w-4 h-4 animate-spin" />
             <span>DOSSIER NOT FOUND</span>
           </div>
@@ -298,7 +298,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
           <div className="pt-6">
             <Link
               href="/projects"
-              className="inline-flex items-center gap-3 px-8 py-3.5 rounded-full border border-[#FAFAF7] bg-[#FAFAF7] text-black font-mono text-xs uppercase tracking-[0.25em] font-bold hover:bg-transparent hover:text-[#FAFAF7] transition shadow-[0_0_25px_rgba(250,250,247,0.3)]"
+              className="inline-flex items-center gap-3 px-8 py-3.5 rounded-full border border-[#F4F6FC] bg-[#F4F6FC] text-[#F4F6FC] font-mono text-xs uppercase tracking-[0.25em] font-bold hover:bg-transparent hover:text-[#F4F6FC] transition shadow-[0_0_25px_rgba(244, 246, 252,0.3)]"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>RETURN TO FULL PRODUCTION SLATE</span>
@@ -379,7 +379,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
         <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 mb-8 flex items-center justify-between">
           <Link
             href="/projects"
-            className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.25em] text-[#A8A8A8] hover:text-[#FAFAF7] transition-colors"
+            className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.25em] text-[#A8A8A8] hover:text-[#F4F6FC] transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1" />
             <span>RETURN TO FULL PRODUCTION SLATE</span>
@@ -389,7 +389,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
             {prevProject && (
               <Link
                 href={getProjectDossierRoute(prevProject)}
-                className="hover:text-[#FAFAF7] transition"
+                className="hover:text-[#F4F6FC] transition"
               >
                 ← Prev
               </Link>
@@ -398,7 +398,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
             {nextProject && (
               <Link
                 href={getProjectDossierRoute(nextProject)}
-                className="hover:text-[#FAFAF7] transition"
+                className="hover:text-[#F4F6FC] transition"
               >
                 Next →
               </Link>
@@ -411,7 +411,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
         <section className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 mb-12">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-8 border-b border-white/10">
             <div className="space-y-3">
-              <span className="font-mono text-xs uppercase tracking-[0.4em] text-[#FAFAF7] flex items-center gap-2 font-bold">
+              <span className="font-mono text-xs uppercase tracking-[0.4em] text-[#F4F6FC] flex items-center gap-2 font-bold">
                 <Sparkles className="w-4 h-4" />
                 <span>PROJECT DOSSIER // {typeDisplay}</span>
               </span>
@@ -422,14 +422,14 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
 
               {/* Tagline */}
               {tagline && (
-                <p className="font-display italic text-2xl sm:text-3xl text-[#FAFAF7] font-light max-w-3xl leading-relaxed mt-2">
+                <p className="font-display italic text-2xl sm:text-3xl text-[#F4F6FC] font-light max-w-3xl leading-relaxed mt-2">
                   &ldquo;{tagline}&rdquo;
                 </p>
               )}
 
               {/* Gold Metadata Line */}
               <div className="flex flex-wrap items-center gap-3 pt-2 font-mono text-xs uppercase tracking-widest text-bone/85">
-                <span className="text-[#FAFAF7] font-bold">{typeDisplay}</span>
+                <span className="text-[#F4F6FC] font-bold">{typeDisplay}</span>
                 <span className="text-zinc-600">•</span>
                 <span className="text-bone">{normStatus}</span>
                 {genre && (
@@ -459,7 +459,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
               </div>
               <div className="flex justify-between items-center text-xs font-mono">
                 <span className="text-silver/80 uppercase tracking-wider text-[10px]">Target</span>
-                <span className="text-[#FAFAF7] font-semibold">{expectedCompletion}</span>
+                <span className="text-[#F4F6FC] font-semibold">{expectedCompletion}</span>
               </div>
             </div>
           </div>
@@ -467,7 +467,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
 
         {/* 2. CINEMATIC HERO BANNER */}
         <section className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 mb-10">
-          <div className="relative rounded-2xl overflow-hidden border border-[#FAFAF7]/30 bg-ink-soft aspect-[21/9] sm:aspect-[24/9] shadow-[0_25px_80px_rgba(0,0,0,0.9)] group">
+          <div className="relative rounded-2xl overflow-hidden border border-[#F4F6FC]/30 bg-ink-soft aspect-[21/9] sm:aspect-[24/9] shadow-[0_25px_80px_rgba(0,0,0,0.9)] group">
             <img
               src={heroBannerUrl}
               alt={title}
@@ -484,10 +484,10 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
             {/* Blurred restricted notice if confidential concept */}
             {isBlurred && (
               <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center space-y-4">
-                <div className="p-3.5 rounded-full bg-black/80 border border-white/10 backdrop-blur-md">
-                  <Film className="w-8 h-8 text-[#FAFAF7]" />
+                <div className="p-3.5 rounded-full bg-[#161616]/80 border border-white/10 backdrop-blur-md">
+                  <Film className="w-8 h-8 text-[#F4F6FC]" />
                 </div>
-                <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#FAFAF7] font-bold">
+                <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#F4F6FC] font-bold">
                   PRE-PRODUCTION ARCHIVE LOCKED
                 </span>
                 <p className="font-display italic text-sm text-bone/85 max-w-sm">
@@ -499,7 +499,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
             {/* Bottom Caption Bar */}
             <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between z-10">
               <div>
-                <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#FAFAF7] font-bold">
+                <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#F4F6FC] font-bold">
                   STUDIO ARCHIVE FRAME // {typeDisplay}
                 </span>
                 <p className="font-display text-xl sm:text-2xl text-white font-medium mt-1">
@@ -507,7 +507,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
                 </p>
               </div>
               <div className="hidden sm:flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-silver">
-                <Film className="w-4 h-4 text-[#FAFAF7]" />
+                <Film className="w-4 h-4 text-[#F4F6FC]" />
                 <span>CONFIDENTIAL PRODUCTION DOSSIER</span>
               </div>
             </div>
@@ -517,14 +517,14 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
           <div className="flex items-center justify-center pt-6 text-center">
             <a
               href="#story"
-              className="inline-flex flex-col items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.3em] text-silver/80 hover:text-[#FAFAF7] transition-colors"
+              className="inline-flex flex-col items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.3em] text-silver/80 hover:text-[#F4F6FC] transition-colors"
             >
               <span>EXPLORE DOSSIER</span>
               <motion.div
                 animate={{ y: [0, 5, 0] }}
                 transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
               >
-                <ArrowDown className="w-3 h-3 text-[#FAFAF7]" />
+                <ArrowDown className="w-3 h-3 text-[#F4F6FC]" />
               </motion.div>
             </a>
           </div>
@@ -601,7 +601,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
               {hasInquiry && (
                 <a
                   href="#inquiry"
-                  className="px-4 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider text-[#FAFAF7] bg-[#FAFAF7]/10 hover:bg-[#FAFAF7] hover:text-black transition font-semibold"
+                  className="px-4 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider text-[#F4F6FC] bg-[#F4F6FC]/10 hover:bg-[#F4F6FC] hover:text-[#F4F6FC] transition font-semibold"
                 >
                   Inquire
                 </a>
@@ -616,7 +616,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
             <div className="border-t border-white/10 pt-16">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
                 <div className="lg:col-span-4">
-                  <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#FAFAF7] block font-bold mb-2">
+                  <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#F4F6FC] block font-bold mb-2">
                     01 // NARRATIVE FOUNDATION
                   </span>
                   <h2 className="font-display text-3xl sm:text-4xl text-white font-light">
@@ -627,7 +627,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
                 <div className="lg:col-span-8 space-y-8">
                   {logline && (
                     <div className="p-8 rounded-2xl border border-white/10 bg-ink-soft relative overflow-hidden">
-                      <div className="absolute top-0 left-0 bottom-0 w-1.5 bg-[#FAFAF7]" />
+                      <div className="absolute top-0 left-0 bottom-0 w-1.5 bg-[#F4F6FC]" />
                       <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-silver/80 block mb-2 font-bold">
                         LOGLINE
                       </span>
@@ -659,7 +659,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
             <div className="border-t border-white/10 pt-16">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
                 <div className="lg:col-span-4">
-                  <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#FAFAF7] block font-bold mb-2">
+                  <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#F4F6FC] block font-bold mb-2">
                     02 // CREATIVE INTENT
                   </span>
                   <h2 className="font-display text-3xl sm:text-4xl text-white font-light">
@@ -670,8 +670,8 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
                 <div className="lg:col-span-8 space-y-6">
                   <div className="p-8 sm:p-10 rounded-2xl border border-white/10 bg-ink-soft space-y-4">
                     <div className="flex items-center gap-2.5">
-                      <Feather className="w-5 h-5 text-[#FAFAF7]" />
-                      <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-[#FAFAF7] font-bold">
+                      <Feather className="w-5 h-5 text-[#F4F6FC]" />
+                      <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-[#F4F6FC] font-bold">
                         DIRECTOR&apos;S NOTE
                       </span>
                     </div>
@@ -694,7 +694,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
             <div className="border-t border-white/10 pt-16">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
                 <div>
-                  <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#FAFAF7] block font-bold mb-2">
+                  <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#F4F6FC] block font-bold mb-2">
                     03 // UNIVERSE ARCHITECTURE
                   </span>
                   <h2 className="font-display text-3xl sm:text-4xl text-white font-light">
@@ -748,9 +748,9 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
           <section id="episodes" className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 mb-24 scroll-mt-28">
             <div className="border-t border-white/10 pt-16 space-y-8">
               <div className="flex items-center gap-3">
-                <Tv className="w-5 h-5 text-[#FAFAF7]" />
+                <Tv className="w-5 h-5 text-[#F4F6FC]" />
                 <div>
-                  <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#FAFAF7] block font-bold">
+                  <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#F4F6FC] block font-bold">
                     SERIES EPISODES & STRUCTURE
                   </span>
                   <h2 className="font-display text-3xl sm:text-4xl text-white font-light">
@@ -767,7 +767,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
                   >
                     <div className="space-y-1">
                       <div className="flex items-center gap-3">
-                        <span className="font-mono text-xs text-[#FAFAF7] font-bold">
+                        <span className="font-mono text-xs text-[#F4F6FC] font-bold">
                           EPISODE {ep.episodeNumber}
                         </span>
                         {ep.duration && (
@@ -783,7 +783,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
                     {ep.videoUrl && (
                       <button
                         onClick={() => setActiveVideoUrl(ep.videoUrl)}
-                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#FAFAF7] bg-[#FAFAF7]/10 text-[#FAFAF7] font-mono text-xs uppercase tracking-wider hover:bg-[#FAFAF7] hover:text-black transition shrink-0"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#F4F6FC] bg-[#F4F6FC]/10 text-[#F4F6FC] font-mono text-xs uppercase tracking-wider hover:bg-[#F4F6FC] hover:text-[#F4F6FC] transition shrink-0"
                       >
                         <Play className="w-3.5 h-3.5 fill-current" />
                         <span>Watch Clip</span>
@@ -801,7 +801,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
           <section id="watch" className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 mb-24 scroll-mt-28">
             <div className="border-t border-white/10 pt-16">
               <div className="mb-10">
-                <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#FAFAF7] block font-bold mb-2">
+                <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#F4F6FC] block font-bold mb-2">
                   SCREENING ROOM
                 </span>
                 <h2 className="font-display text-3xl sm:text-4xl text-white font-light">
@@ -814,14 +814,14 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
                   <div
                     key={vid.id}
                     onClick={() => setActiveVideoUrl(vid.url)}
-                    className="group cursor-pointer rounded-xl overflow-hidden border border-white/10 bg-ink-soft p-4 space-y-3 hover:border-[#FAFAF7]/60 transition"
+                    className="group cursor-pointer rounded-xl overflow-hidden border border-white/10 bg-ink-soft p-4 space-y-3 hover:border-[#F4F6FC]/60 transition"
                   >
-                    <div className="aspect-video bg-black rounded-lg relative overflow-hidden flex items-center justify-center">
-                      <Play className="w-10 h-10 text-[#FAFAF7] transition-transform group-hover:scale-110" />
+                    <div className="aspect-video bg-[#161616] rounded-lg relative overflow-hidden flex items-center justify-center">
+                      <Play className="w-10 h-10 text-[#F4F6FC] transition-transform group-hover:scale-110" />
                     </div>
                     <div className="flex justify-between items-center text-xs font-mono">
                       <span className="text-white font-medium">{vid.title}</span>
-                      <span className="text-[#FAFAF7]">{vid.type}</span>
+                      <span className="text-[#F4F6FC]">{vid.type}</span>
                     </div>
                   </div>
                 ))}
@@ -836,7 +836,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
             <div className="border-t border-white/10 pt-16">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
                 <div>
-                  <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#FAFAF7] block font-bold mb-2">
+                  <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#F4F6FC] block font-bold mb-2">
                     EXHIBITION ARCHIVE
                   </span>
                   <h2 className="font-display text-3xl sm:text-4xl text-white font-light">
@@ -846,7 +846,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
 
                 <Link
                   href="/gallery"
-                  className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[#FAFAF7] hover:text-white transition border border-[#FAFAF7]/40 hover:border-white rounded-full px-5 py-2.5 bg-[#FAFAF7]/10 shrink-0"
+                  className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[#F4F6FC] hover:text-white transition border border-[#F4F6FC]/40 hover:border-white rounded-full px-5 py-2.5 bg-[#F4F6FC]/10 shrink-0"
                 >
                   <span>Explore Full Gallery</span>
                   <ExternalLink className="h-3.5 w-3.5" />
@@ -858,22 +858,22 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
                   <div
                     key={item.id || `arch-${idx}`}
                     onClick={() => setLightboxIndex(idx)}
-                    className="group relative cursor-pointer overflow-hidden rounded-2xl border border-white/10/80 bg-ink-soft shadow-xl transition hover:border-[#FAFAF7]/60"
+                    className="group relative cursor-pointer overflow-hidden rounded-2xl border border-white/10/80 bg-ink-soft shadow-xl transition hover:border-[#F4F6FC]/60"
                   >
-                    <div className="aspect-[16/10] overflow-hidden bg-black relative">
+                    <div className="aspect-[16/10] overflow-hidden bg-[#161616] relative">
                       <img
                         src={item.imageUrl}
                         alt={item.altText || item.title}
                         loading="lazy"
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 filter contrast-[1.08]"
                       />
-                      <div className="absolute top-3 left-3 rounded bg-black/80 px-2.5 py-1 font-mono text-[9px] uppercase tracking-wider text-[#FAFAF7] border border-white/10">
+                      <div className="absolute top-3 left-3 rounded bg-[#161616]/80 px-2.5 py-1 font-mono text-[9px] uppercase tracking-wider text-[#F4F6FC] border border-white/10">
                         {item.category}
                       </div>
                     </div>
 
                     <div className="p-6 space-y-2">
-                      <h4 className="font-display text-xl font-bold text-white group-hover:text-[#FAFAF7] transition">
+                      <h4 className="font-display text-xl font-bold text-white group-hover:text-[#F4F6FC] transition">
                         {item.title}
                       </h4>
                       {item.description && (
@@ -881,7 +881,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
                           {item.description}
                         </p>
                       )}
-                      <div className="pt-3 flex items-center justify-between font-mono text-[10px] text-[#FAFAF7] uppercase tracking-wider">
+                      <div className="pt-3 flex items-center justify-between font-mono text-[10px] text-[#F4F6FC] uppercase tracking-wider">
                         <span>{item.date || "Vault Record"}</span>
                         <span className="flex items-center gap-1 font-bold">
                           <Maximize2 className="h-3 w-3" />
@@ -902,7 +902,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
             <div className="border-t border-white/10 pt-16">
               <div className="p-10 rounded-2xl border border-white/10 bg-ink-soft space-y-8">
                 <div className="flex items-center gap-3">
-                  <Calendar className="w-5 h-5 text-[#FAFAF7]" />
+                  <Calendar className="w-5 h-5 text-[#F4F6FC]" />
                   <h2 className="font-display text-3xl text-white font-light">
                     Production Roadmap
                   </h2>
@@ -914,13 +914,13 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
                       key={idx}
                       className={`p-6 rounded-xl border ${
                         stage.completed
-                          ? "border-[#FAFAF7]/40 bg-[#FAFAF7]/5"
+                          ? "border-[#F4F6FC]/40 bg-[#F4F6FC]/5"
                           : "border-white/10/80 bg-ink"
                       }`}
                     >
                       <div className="flex items-center justify-between mb-3">
-                        <span className="font-mono text-xs text-[#FAFAF7]">{stage.date}</span>
-                        {stage.completed && <CheckCircle2 className="w-4 h-4 text-[#FAFAF7]" />}
+                        <span className="font-mono text-xs text-[#F4F6FC]">{stage.date}</span>
+                        {stage.completed && <CheckCircle2 className="w-4 h-4 text-[#F4F6FC]" />}
                       </div>
                       <h4 className="font-display text-lg text-white font-medium mb-2">
                         {stage.stage}
@@ -941,7 +941,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
           <section id="credits" className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 mb-24 scroll-mt-28">
             <div className="border-t border-white/10 pt-16">
               <div className="mb-10">
-                <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#FAFAF7] block font-bold mb-2">
+                <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#F4F6FC] block font-bold mb-2">
                   PRODUCTION ROSTER
                 </span>
                 <h2 className="font-display text-3xl sm:text-4xl text-white font-light">
@@ -962,7 +962,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
                     key={actor.id}
                     className="p-6 rounded-xl border border-white/10 bg-ink-soft space-y-1"
                   >
-                    <span className="font-mono text-[9px] uppercase tracking-widest text-[#FAFAF7]">
+                    <span className="font-mono text-[9px] uppercase tracking-widest text-[#F4F6FC]">
                       CAST // as {actor.roleName}
                     </span>
                     <h4 className="font-display text-lg font-bold text-white">{actor.name}</h4>
@@ -991,7 +991,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
             <div className="border-t border-white/10 pt-16">
               <div className="rounded-2xl border border-white/10 bg-ink-soft p-8 sm:p-12 space-y-6 max-w-4xl mx-auto">
                 <div className="flex items-center gap-3">
-                  <Mail className="w-5 h-5 text-[#FAFAF7]" />
+                  <Mail className="w-5 h-5 text-[#F4F6FC]" />
                   <h3 className="font-display text-3xl font-light text-white">
                     Inquire About Co-Development: {title}
                   </h3>
@@ -1010,7 +1010,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
                       required
                       value={inquiryName}
                       onChange={(e) => setInquiryName(e.target.value)}
-                      className="w-full bg-ink border border-white/10 rounded-lg px-4 py-3.5 text-sm focus:border-[#FAFAF7] focus:outline-none transition text-white placeholder-zinc-600"
+                      className="w-full bg-ink border border-white/10 rounded-lg px-4 py-3.5 text-sm focus:border-[#F4F6FC] focus:outline-none transition text-white placeholder-zinc-600"
                     />
                     <input
                       type="email"
@@ -1018,7 +1018,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
                       required
                       value={inquiryEmail}
                       onChange={(e) => setInquiryEmail(e.target.value)}
-                      className="w-full bg-ink border border-white/10 rounded-lg px-4 py-3.5 text-sm focus:border-[#FAFAF7] focus:outline-none transition text-white placeholder-zinc-600"
+                      className="w-full bg-ink border border-white/10 rounded-lg px-4 py-3.5 text-sm focus:border-[#F4F6FC] focus:outline-none transition text-white placeholder-zinc-600"
                     />
                   </div>
                   <textarea
@@ -1027,11 +1027,11 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
                     required
                     value={inquiryMsg}
                     onChange={(e) => setInquiryMsg(e.target.value)}
-                    className="w-full bg-ink border border-white/10 rounded-lg px-4 py-3.5 text-sm focus:border-[#FAFAF7] focus:outline-none transition text-white placeholder-zinc-600 resize-none"
+                    className="w-full bg-ink border border-white/10 rounded-lg px-4 py-3.5 text-sm focus:border-[#F4F6FC] focus:outline-none transition text-white placeholder-zinc-600 resize-none"
                   />
                   <button
                     type="submit"
-                    className="w-full py-4 rounded-xl border border-[#FAFAF7] bg-[#FAFAF7] text-black hover:bg-transparent hover:text-[#FAFAF7] font-mono text-xs uppercase tracking-widest font-bold transition flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(250,250,247,0.3)]"
+                    className="w-full py-4 rounded-xl border border-[#F4F6FC] bg-[#F4F6FC] text-[#F4F6FC] hover:bg-transparent hover:text-[#F4F6FC] font-mono text-xs uppercase tracking-widest font-bold transition flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(244, 246, 252,0.3)]"
                   >
                     <Send className="w-3.5 h-3.5" />
                     <span>Transmit Co-Development Inquiry</span>
@@ -1039,7 +1039,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
                 </form>
 
                 {isSent && (
-                  <div className="flex items-center gap-2 text-xs font-mono text-[#FAFAF7] justify-center py-3 animate-fade-in bg-zinc-900/80 rounded-lg border border-white/10">
+                  <div className="flex items-center gap-2 text-xs font-mono text-[#F4F6FC] justify-center py-3 animate-fade-in bg-zinc-900/80 rounded-lg border border-white/10">
                     <CheckCircle2 className="w-4 h-4" />
                     <span>Inquiry transmitted successfully to Studio Archives.</span>
                   </div>
@@ -1054,7 +1054,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
           <section className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 mb-20">
             <div className="border-t border-white/10 pt-16">
               <div className="mb-10">
-                <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#FAFAF7] block font-bold mb-2">
+                <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#F4F6FC] block font-bold mb-2">
                   EXPLORE THE CANON
                 </span>
                 <h2 className="font-display text-3xl sm:text-4xl text-white font-light">
@@ -1066,23 +1066,23 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
                 {relatedStories.map((relItem: any, idx: number) => (
                   <div
                     key={relItem.id || `rel-${idx}`}
-                    className="group flex flex-col rounded-2xl overflow-hidden border border-white/10/80 bg-ink-soft transition-all hover:border-[#FAFAF7]/50 justify-between"
+                    className="group flex flex-col rounded-2xl overflow-hidden border border-white/10/80 bg-ink-soft transition-all hover:border-[#F4F6FC]/50 justify-between"
                   >
                     <div>
-                      <div className="aspect-[16/10] overflow-hidden bg-black relative">
+                      <div className="aspect-[16/10] overflow-hidden bg-[#161616] relative">
                         <img
                           src={relItem.posterUrl || "/images/project-placeholder.svg"}
                           alt={relItem.title}
                           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 filter contrast-[1.1]"
                         />
 
-                        <div className="absolute top-3 right-3 rounded-full bg-black/80 px-3 py-1 font-mono text-[9px] uppercase tracking-wider text-bone/85 border border-white/10">
+                        <div className="absolute top-3 right-3 rounded-full bg-[#161616]/80 px-3 py-1 font-mono text-[9px] uppercase tracking-wider text-bone/85 border border-white/10">
                           {relItem.status}
                         </div>
                       </div>
 
                       <div className="p-6 space-y-2">
-                        <h4 className="font-display text-2xl font-bold text-white group-hover:text-[#FAFAF7] transition">
+                        <h4 className="font-display text-2xl font-bold text-white group-hover:text-[#F4F6FC] transition">
                           {relItem.title}
                         </h4>
                         <p className="text-xs text-silver font-light line-clamp-2 leading-relaxed">
@@ -1094,7 +1094,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
                     <div className="p-6 pt-0">
                       <Link
                         href={getProjectDossierRoute(relItem)}
-                        className="w-full flex items-center justify-center space-x-2 rounded-xl border border-white/10 bg-zinc-900/80 py-3 text-xs font-mono uppercase tracking-[0.2em] text-bone transition group-hover:border-[#FAFAF7] group-hover:bg-[#FAFAF7]/10 group-hover:text-[#FAFAF7]"
+                        className="w-full flex items-center justify-center space-x-2 rounded-xl border border-white/10 bg-zinc-900/80 py-3 text-xs font-mono uppercase tracking-[0.2em] text-bone transition group-hover:border-[#F4F6FC] group-hover:bg-[#F4F6FC]/10 group-hover:text-[#F4F6FC]"
                       >
                         <span>Open Cinematic Dossier</span>
                         <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
@@ -1113,12 +1113,12 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
             {prevProject ? (
               <Link
                 href={getProjectDossierRoute(prevProject)}
-                className="group inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-silver hover:text-[#FAFAF7] transition"
+                className="group inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-silver hover:text-[#F4F6FC] transition"
               >
-                <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1 text-[#FAFAF7]" />
+                <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1 text-[#F4F6FC]" />
                 <div className="text-left">
                   <span className="block text-[9px] text-silver/80">← PREVIOUS PROJECT</span>
-                  <span className="font-display text-sm text-white group-hover:text-[#FAFAF7] font-medium">
+                  <span className="font-display text-sm text-white group-hover:text-[#F4F6FC] font-medium">
                     {prevProject.title}
                   </span>
                 </div>
@@ -1129,7 +1129,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
 
             <Link
               href="/projects"
-              className="inline-flex items-center gap-3 px-8 py-4 rounded-full border border-white/10 bg-ink-soft text-bone/85 font-mono text-xs uppercase tracking-[0.25em] hover:border-[#FAFAF7] hover:text-[#FAFAF7] transition shadow-xl shrink-0"
+              className="inline-flex items-center gap-3 px-8 py-4 rounded-full border border-white/10 bg-ink-soft text-bone/85 font-mono text-xs uppercase tracking-[0.25em] hover:border-[#F4F6FC] hover:text-[#F4F6FC] transition shadow-xl shrink-0"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>RETURN TO FULL PRODUCTION SLATE</span>
@@ -1138,15 +1138,15 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
             {nextProject ? (
               <Link
                 href={getProjectDossierRoute(nextProject)}
-                className="group inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-silver hover:text-[#FAFAF7] transition text-right"
+                className="group inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-silver hover:text-[#F4F6FC] transition text-right"
               >
                 <div className="text-right">
                   <span className="block text-[9px] text-silver/80">NEXT PROJECT →</span>
-                  <span className="font-display text-sm text-white group-hover:text-[#FAFAF7] font-medium">
+                  <span className="font-display text-sm text-white group-hover:text-[#F4F6FC] font-medium">
                     {nextProject.title}
                   </span>
                 </div>
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1 text-[#FAFAF7]" />
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1 text-[#F4F6FC]" />
               </Link>
             ) : (
               <div className="hidden sm:block" />
@@ -1164,17 +1164,17 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setLightboxIndex(null)}
-              className="absolute inset-0 bg-black/95 backdrop-blur-2xl"
+              className="absolute inset-0 bg-[#161616]/95 backdrop-blur-2xl"
             />
 
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="relative z-10 max-w-5xl w-full overflow-hidden rounded-2xl border border-[#FAFAF7]/40 bg-ink-soft shadow-2xl flex flex-col max-h-[90vh]"
+              className="relative z-10 max-w-5xl w-full overflow-hidden rounded-2xl border border-[#F4F6FC]/40 bg-ink-soft shadow-2xl flex flex-col max-h-[90vh]"
             >
               <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-[#0b0b0b]">
-                <span className="font-mono text-xs uppercase tracking-widest text-[#FAFAF7] font-bold">
+                <span className="font-mono text-xs uppercase tracking-widest text-[#F4F6FC] font-bold">
                   {title} // EXHIBITION FRAME {lightboxIndex + 1} OF {projectGallery.length}
                 </span>
                 <button
@@ -1182,11 +1182,11 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
                   className="flex items-center gap-2 text-xs font-mono text-silver hover:text-white"
                 >
                   <span>CLOSE [ESC]</span>
-                  <X className="h-4 w-4 text-[#FAFAF7]" />
+                  <X className="h-4 w-4 text-[#F4F6FC]" />
                 </button>
               </div>
 
-              <div className="relative flex-1 bg-black flex items-center justify-center overflow-hidden min-h-[45vh] max-h-[65vh]">
+              <div className="relative flex-1 bg-[#161616] flex items-center justify-center overflow-hidden min-h-[45vh] max-h-[65vh]">
                 <img
                   src={projectGallery[lightboxIndex].imageUrl}
                   alt={projectGallery[lightboxIndex].title}
@@ -1201,7 +1201,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
                           (lightboxIndex - 1 + projectGallery.length) % projectGallery.length
                         )
                       }
-                      className="absolute left-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/80 border border-white/10 text-white hover:text-[#FAFAF7]"
+                      className="absolute left-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-[#161616]/80 border border-white/10 text-white hover:text-[#F4F6FC]"
                     >
                       <ChevronLeft className="h-6 w-6" />
                     </button>
@@ -1209,7 +1209,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
                       onClick={() =>
                         setLightboxIndex((lightboxIndex + 1) % projectGallery.length)
                       }
-                      className="absolute right-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/80 border border-white/10 text-white hover:text-[#FAFAF7]"
+                      className="absolute right-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-[#161616]/80 border border-white/10 text-white hover:text-[#F4F6FC]"
                     >
                       <ChevronRight className="h-6 w-6" />
                     </button>
@@ -1228,7 +1228,7 @@ export function ProjectDetailClient({ slug }: ProjectDetailClientProps) {
                     </p>
                   )}
                 </div>
-                <span className="font-mono text-xs text-[#FAFAF7]">
+                <span className="font-mono text-xs text-[#F4F6FC]">
                   {projectGallery[lightboxIndex].category}
                 </span>
               </div>

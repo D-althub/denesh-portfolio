@@ -123,7 +123,7 @@ function Single3DPoster({ project, index, total, pointer, onSelect }: SinglePost
             map={texture}
             metalness={0.1}
             roughness={0.3}
-            emissive={hovered ? new THREE.Color("#D4AF37") : new THREE.Color("#000000")}
+            emissive={hovered ? new THREE.Color("#8A2BE2") : new THREE.Color("#000000")}
             emissiveIntensity={hovered ? 0.35 : 0}
           />
         </mesh>
@@ -133,7 +133,7 @@ function Single3DPoster({ project, index, total, pointer, onSelect }: SinglePost
       {hovered && (
         <mesh position={[0, 0, 0.01]}>
           <boxGeometry args={[2.28, 3.38, 0.06]} />
-          <meshBasicMaterial color="#D4AF37" wireframe />
+          <meshBasicMaterial color="#8A2BE2" wireframe />
         </mesh>
       )}
     </group>
@@ -155,7 +155,7 @@ export function ProjectsScene({ projects, pointer, onSelectProject }: ProjectsSc
     <group position={[0, 0, 0]}>
       <ambientLight intensity={0.5} />
       <directionalLight position={[5, 8, 5]} intensity={2.5} color="#fff8e7" castShadow />
-      <pointLight position={[-4, 2, -2]} intensity={5} color="#D4AF37" />
+      <pointLight position={[-4, 2, -2]} intensity={5} color="#8A2BE2" />
 
       {projects.map((proj, idx) => (
         <Single3DPoster

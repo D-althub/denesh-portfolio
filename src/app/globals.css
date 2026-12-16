@@ -11,24 +11,24 @@
    ============================================================ */
 
 :root {
-  /* INK & PAPER — the whole palette */
-  --ink:        #0A0A0A;  /* near-black, the primary surface */
-  --ink-soft:   #121212;  /* film-strip black */
-  --ink-mid:    #1C1C1C;
-  --paper:      #F2EDE2;  /* cream paper, alt surface */
-  --paper-warm: #E8E2D4;  /* darker cream */
-  --bone:       #FAFAF7;  /* bright paper for highlights */
-  --silver:     #9A9A98;  /* mid grey */
-  --graphite:   #4A4A48;  /* dark grey */
-  --accent:     #ffffff;  /* no color accent — white or black only */
+  /* ALL BLACK · NEON PURPLE · ICE WHITE */
+  --ink:        #0A0A0A;  /* deep cinema black — universal surface */
+  --ink-soft:   #121215;  /* elevated black */
+  --ink-mid:    #1A1A1F;
+  --paper:      #0A0A0A;  /* unified black surface */
+  --paper-warm: #121215;
+  --bone:       #F4F6FC;  /* Ice White for primary light text & highlights */
+  --silver:     #A6A8B6;  /* cool mid grey */
+  --graphite:   #4E505C;  /* dark grey */
+  --accent:     #8A2BE2;  /* Neon Purple */
 
-  /* Glass surfaces — tinted ink */
-  --glass-bg:          rgba(10, 10, 10, 0.55);
-  --glass-bg-paper:    rgba(242, 237, 226, 0.65);
-  --glass-border:      rgba(255, 255, 255, 0.10);
-  --glass-border-dark: rgba(10, 10, 10, 0.12);
-  --glass-shadow:      0 10px 40px -10px rgba(0, 0, 0, 0.6),
-                        0 1px 0 0 rgba(255, 255, 255, 0.04) inset;
+  /* Glass surfaces — tinted black */
+  --glass-bg:          rgba(10, 10, 10, 0.72);
+  --glass-bg-paper:    rgba(10, 10, 10, 0.72);
+  --glass-border:      rgba(138, 43, 226, 0.24);
+  --glass-border-dark: rgba(255, 255, 255, 0.12);
+  --glass-shadow:      0 10px 40px -10px rgba(0, 0, 0, 0.75),
+                        0 1px 0 0 rgba(244, 246, 252, 0.05) inset;
 
   /* Type metrics */
   --tracking-wider:  0.24em;
@@ -47,6 +47,7 @@
   --color-silver: var(--silver);
   --color-graphite: var(--graphite);
 
+  --color-accent: var(--accent);
   --font-sans: var(--font-space-grotesk), var(--font-inter), sans-serif;
   --font-display: var(--font-instrument-serif), var(--font-cinzel), serif;
   --font-serif: var(--font-instrument-serif), var(--font-cinzel), serif;
@@ -75,7 +76,7 @@ body {
 
 *, ::before, ::after { border-color: rgba(255, 255, 255, 0.08); }
 
-::selection { background: var(--bone); color: var(--ink); }
+::selection { background: #8A2BE2; color: #F4F6FC; }
 
 ::-webkit-scrollbar      { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: var(--ink); }
@@ -112,9 +113,9 @@ body {
   position: relative;
 }
 
-/* Alternating page surfaces — ink vs paper like a film strip */
-.frame-ink   { background: var(--ink);   color: var(--bone); }
-.frame-paper { background: var(--paper); color: var(--ink); }
+/* Unified black surface across all frames */
+.frame-ink   { background: var(--ink); color: var(--bone); }
+.frame-paper { background: var(--ink); color: var(--bone); }
 
 /* Cut line — the perforated seam between pages */
 .cut-line {
@@ -209,30 +210,30 @@ body {
 }
 
 .glass-paper {
-  background: var(--glass-bg-paper);
+  background: var(--glass-bg);
   backdrop-filter: blur(16px) saturate(130%);
   -webkit-backdrop-filter: blur(16px) saturate(130%);
-  border: 1px solid var(--glass-border-dark);
-  color: var(--ink);
+  border: 1px solid var(--glass-border);
+  color: var(--bone);
 }
 
 .glass-pill {
-  background: rgba(10, 10, 10, 0.55);
+  background: rgba(10, 10, 10, 0.68);
   backdrop-filter: blur(24px) saturate(160%);
   -webkit-backdrop-filter: blur(24px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(138, 43, 226, 0.28);
   border-radius: 999px;
-  box-shadow: 0 8px 32px -8px rgba(0, 0, 0, 0.5),
-              0 1px 0 0 rgba(255, 255, 255, 0.06) inset;
+  box-shadow: 0 8px 32px -8px rgba(0, 0, 0, 0.65),
+              0 1px 0 0 rgba(244, 246, 252, 0.06) inset;
 }
 
 .glass-pill-paper {
-  background: rgba(242, 237, 226, 0.7);
+  background: rgba(10, 10, 10, 0.68);
   backdrop-filter: blur(20px) saturate(140%);
   -webkit-backdrop-filter: blur(20px) saturate(140%);
-  border: 1px solid rgba(10, 10, 10, 0.12);
+  border: 1px solid rgba(138, 43, 226, 0.28);
   border-radius: 999px;
-  color: var(--ink);
+  color: var(--bone);
 }
 
 /* Legacy aliases — keep older components functional */
@@ -305,23 +306,23 @@ body {
 
 /* Hollow outlined headline */
 .text-outline {
-  -webkit-text-stroke: 1px rgba(250, 250, 247, 0.65);
+  -webkit-text-stroke: 1px rgba(138, 43, 226, 0.85);
   color: transparent;
   transition: color 0.5s ease, -webkit-text-stroke-color 0.5s ease;
 }
-.text-outline:hover { color: var(--bone); }
+.text-outline:hover { color: #8A2BE2; }
 
 /* For light (paper) sections */
 .text-outline-ink {
-  -webkit-text-stroke: 1px rgba(10, 10, 10, 0.75);
+  -webkit-text-stroke: 1px rgba(22, 22, 22, 0.75);
   color: transparent;
   transition: color 0.5s ease;
 }
-.text-outline-ink:hover { color: var(--ink); }
+.text-outline-ink:hover { color: #8A2BE2; }
 
 /* Compatibility — the old gold-gradient now reads as bone-white sheen */
 .text-gold-gradient {
-  background: linear-gradient(135deg, var(--bone) 0%, var(--silver) 100%);
+  background: linear-gradient(135deg, #F4F6FC 0%, #8A2BE2 100%);
   -webkit-background-clip: text;
           background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -362,7 +363,7 @@ body {
   background-size: 28px 28px;
 }
 .grid-dots-ink {
-  background-image: radial-gradient(rgba(10, 10, 10, 0.12) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 
@@ -386,9 +387,9 @@ body {
   align-items: center;
   gap: 0.75rem;
   padding: 0.95rem 1.75rem;
-  border: 1px solid var(--bone);
-  background: var(--bone);
-  color: var(--ink);
+  border: 1px solid #8A2BE2;
+  background: #8A2BE2;
+  color: #F4F6FC;
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: var(--tracking-wider);
@@ -397,10 +398,12 @@ body {
   overflow: hidden;
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   border-radius: 999px;
+  box-shadow: 0 0 28px -6px rgba(138, 43, 226, 0.55);
 }
 .btn-ink:hover {
   background: transparent;
-  color: var(--bone);
+  color: #F4F6FC;
+  box-shadow: 0 0 36px -4px rgba(138, 43, 226, 0.75);
 }
 
 .btn-outline {
@@ -408,8 +411,8 @@ body {
   align-items: center;
   gap: 0.75rem;
   padding: 0.95rem 1.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  color: var(--bone);
+  border: 1px solid rgba(138, 43, 226, 0.55);
+  color: #F4F6FC;
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: var(--tracking-wider);
@@ -418,35 +421,36 @@ body {
   border-radius: 999px;
 }
 .btn-outline:hover {
-  border-color: var(--bone);
-  background: rgba(255,255,255,0.06);
+  border-color: #8A2BE2;
+  background: rgba(138, 43, 226, 0.16);
 }
 
-/* Legacy — remap old gold button to monochrome */
+/* Legacy — remap old gold button to Neon Purple */
 .btn-gold {
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
   padding: 0.95rem 1.75rem;
-  border: 1px solid var(--bone);
-  background: var(--bone);
-  color: var(--ink);
+  border: 1px solid #8A2BE2;
+  background: #8A2BE2;
+  color: #F4F6FC;
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: var(--tracking-wider);
   text-transform: uppercase;
   border-radius: 999px;
+  box-shadow: 0 0 28px -6px rgba(138, 43, 226, 0.55);
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.btn-gold:hover { background: transparent; color: var(--bone); }
+.btn-gold:hover { background: transparent; color: #F4F6FC; }
 
 .btn-ghost {
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
   padding: 0.95rem 1.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  color: rgba(250, 250, 247, 0.85);
+  border: 1px solid rgba(138, 43, 226, 0.38);
+  color: rgba(244, 246, 252, 0.9);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: var(--tracking-wider);
@@ -454,7 +458,7 @@ body {
   border-radius: 999px;
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.btn-ghost:hover { border-color: var(--bone); color: var(--bone); }
+.btn-ghost:hover { border-color: #8A2BE2; color: #F4F6FC; background: rgba(138, 43, 226, 0.14); }
 
 .link-underline {
   position: relative;

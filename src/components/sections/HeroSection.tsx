@@ -54,7 +54,7 @@ export function HeroSection() {
               transition={{ duration: 0.8, delay: 0.3 }}
               className="section-num flex items-center gap-3"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-bone animate-pulse-dot" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#8A2BE2] animate-pulse-dot shadow-[0_0_10px_#8A2BE2]" />
               <span>A film by Denesh Satya Sai</span>
             </motion.div>
 
@@ -108,7 +108,7 @@ export function HeroSection() {
           <motion.div
             animate={{ y: [0, 8, 0] }}
             transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
-            className="h-10 w-[1px] bg-gradient-to-b from-bone to-transparent"
+            className="h-10 w-[1px] bg-gradient-to-b from-[#8A2BE2] via-bone/60 to-transparent"
           />
         </motion.div>
       </section>
@@ -127,10 +127,10 @@ export function HeroSection() {
 
         {/* Viewfinder corner reticles */}
         <div className="pointer-events-none absolute inset-8 sm:inset-14 z-[1]">
-          <div className="absolute top-0 left-0 w-6 h-6 border-t border-l border-bone/35" />
-          <div className="absolute top-0 right-0 w-6 h-6 border-t border-r border-bone/35" />
-          <div className="absolute bottom-0 left-0 w-6 h-6 border-b border-l border-bone/35" />
-          <div className="absolute bottom-0 right-0 w-6 h-6 border-b border-r border-bone/35" />
+          <div className="absolute top-0 left-0 w-6 h-6 border-t border-l border-[#8A2BE2]/70" />
+          <div className="absolute top-0 right-0 w-6 h-6 border-t border-r border-[#8A2BE2]/70" />
+          <div className="absolute bottom-0 left-0 w-6 h-6 border-b border-l border-[#8A2BE2]/70" />
+          <div className="absolute bottom-0 right-0 w-6 h-6 border-b border-r border-[#8A2BE2]/70" />
         </div>
 
         <div
@@ -177,7 +177,7 @@ export function HeroSection() {
           <motion.div
             animate={{ y: [0, 8, 0] }}
             transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
-            className="h-10 w-[1px] bg-gradient-to-b from-bone to-transparent"
+            className="h-10 w-[1px] bg-gradient-to-b from-[#8A2BE2] via-bone/60 to-transparent"
           />
         </div>
       </section>
@@ -207,7 +207,7 @@ export function HeroSection() {
           >
             <span>Reel 01 · Rack Focus</span>
             <span className="text-silver/40">|</span>
-            <span>85mm · T1.2 · DSS Studio</span>
+            <span>85mm · T1.2 · Cinema Within</span>
           </motion.div>
 
           <motion.h2
@@ -232,9 +232,9 @@ export function HeroSection() {
               Enter the Reel
               <span aria-hidden>→</span>
             </a>
-            <a href="#featured" className="btn-outline backdrop-blur-sm bg-ink/40">
+            <a href="#gallery" className="btn-outline backdrop-blur-sm bg-ink/40">
               <span aria-hidden>▶</span>
-              Featured Work
+              Film Archive
             </a>
           </motion.div>
         </div>
@@ -246,7 +246,7 @@ export function HeroSection() {
           <motion.div
             animate={{ y: [0, 8, 0] }}
             transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
-            className="h-10 w-[1px] bg-gradient-to-b from-bone to-transparent"
+            className="h-10 w-[1px] bg-gradient-to-b from-[#8A2BE2] via-bone/60 to-transparent"
           />
         </div>
       </section>

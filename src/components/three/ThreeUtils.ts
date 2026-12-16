@@ -75,16 +75,16 @@ export function createPosterTexture(
 
     const drawPosterText = () => {
       // Golden Accent Frame Border
-      ctx.strokeStyle = "#D4AF37";
+      ctx.strokeStyle = "#8A2BE2";
       ctx.lineWidth = 12;
       ctx.strokeRect(30, 30, canvas.width - 60, canvas.height - 60);
 
-      ctx.strokeStyle = "rgba(212, 175, 55, 0.3)";
+      ctx.strokeStyle = "rgba(138, 43, 226, 0.3)";
       ctx.lineWidth = 2;
       ctx.strokeRect(45, 45, canvas.width - 90, canvas.height - 90);
 
       // Studio Header
-      ctx.fillStyle = "#D4AF37";
+      ctx.fillStyle = "#8A2BE2";
       ctx.font = "bold 24px monospace";
       ctx.textAlign = "center";
       ctx.letterSpacing = "6px";

@@ -51,15 +51,31 @@ export function FeaturedFrame() {
             transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-5"
           >
-            <div className="relative group overflow-hidden aspect-[2/3] bg-ink/5 rounded-lg border border-ink/10">
+            <div className="relative group overflow-hidden aspect-[2/3] bg-ink rounded-lg border border-ink/20 shadow-[0_24px_60px_rgba(22,22,22,0.22)]">
               <img
                 src={project.posterUrl}
                 alt={project.title}
                 onError={(e) => { e.currentTarget.src = "/images/project-placeholder.svg"; }}
                 className="w-full h-full object-cover filter grayscale contrast-110 transition-all duration-[1200ms] group-hover:grayscale-0 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent" />
-              <div className="absolute bottom-5 left-5 right-5">
+              <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-transparent to-ink/30" />
+
+              {/* Director's Field Monitor Viewfinder HUD */}
+              <div className="pointer-events-none absolute inset-3 z-10">
+                <div className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-[#8A2BE2]" />
+                <div className="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-[#8A2BE2]" />
+                <div className="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-[#8A2BE2]" />
+                <div className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-[#8A2BE2]" />
+                <div className="flex items-center justify-between px-2 pt-1 font-mono text-[8px] uppercase tracking-[0.3em] text-bone/85">
+                  <span className="flex items-center gap-1.5">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#8A2BE2] animate-pulse-dot" />
+                    REC · 2.39:1
+                  </span>
+                  <span>50MM · T1.4</span>
+                </div>
+              </div>
+
+              <div className="absolute bottom-6 left-6 right-6 z-10">
                 <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-bone block">
                   A film by Denesh Satya Sai
                 </span>

@@ -38,7 +38,7 @@ export function WorkspaceScene({ pointer }: WorkspaceSceneProps) {
     <group ref={groupRef} position={[0, -0.6, -1]}>
       {/* Studio Key Spotlight */}
       <spotLight position={[3, 5, 4]} intensity={16} color="#fff4d0" angle={0.7} penumbra={0.8} castShadow />
-      <pointLight position={[-3, 2, -1]} intensity={6} color="#D4AF37" />
+      <pointLight position={[-3, 2, -1]} intensity={6} color="#8A2BE2" />
 
       {/* 1. Director's Desk */}
       <mesh position={[0, -0.8, 0]} receiveShadow castShadow>
@@ -79,7 +79,7 @@ export function WorkspaceScene({ pointer }: WorkspaceSceneProps) {
         {/* Screen Display Glow */}
         <mesh ref={laptopScreenRef} position={[0, 0.24, -0.24]} rotation={[0.2, 0, 0]}>
           <planeGeometry args={[0.74, 0.44]} />
-          <meshBasicMaterial color="#D4AF37" />
+          <meshBasicMaterial color="#8A2BE2" />
         </mesh>
       </group>
 
@@ -88,7 +88,7 @@ export function WorkspaceScene({ pointer }: WorkspaceSceneProps) {
         {[0, 0.08, 0.16].map((offsetY, i) => (
           <mesh key={i} position={[0, offsetY, 0]} rotation={[Math.PI / 2, 0, i * 0.5]} castShadow>
             <cylinderGeometry args={[0.35, 0.35, 0.06, 32]} />
-            <meshStandardMaterial color={i === 2 ? "#D4AF37" : "#27272a"} metalness={0.85} roughness={0.2} />
+            <meshStandardMaterial color={i === 2 ? "#8A2BE2" : "#27272a"} metalness={0.85} roughness={0.2} />
           </mesh>
         ))}
       </group>
@@ -102,7 +102,7 @@ export function WorkspaceScene({ pointer }: WorkspaceSceneProps) {
         {/* Gold Script Binder Strap */}
         <mesh position={[0, 0.042, 0]}>
           <boxGeometry args={[0.62, 0.01, 0.15]} />
-          <meshStandardMaterial color="#D4AF37" metalness={0.9} />
+          <meshStandardMaterial color="#8A2BE2" metalness={0.9} />
         </mesh>
       </group>
 
@@ -116,7 +116,7 @@ export function WorkspaceScene({ pointer }: WorkspaceSceneProps) {
         {/* Anamorphic Lens */}
         <mesh position={[0, 0, 0.6]} rotation={[Math.PI / 2, 0, 0]} castShadow>
           <cylinderGeometry args={[0.2, 0.2, 0.4, 24]} />
-          <meshStandardMaterial color="#D4AF37" metalness={0.95} roughness={0.1} />
+          <meshStandardMaterial color="#8A2BE2" metalness={0.95} roughness={0.1} />
         </mesh>
         {/* Top Magazine Reels */}
         <mesh position={[-0.15, 0.35, -0.1]} rotation={[Math.PI / 2, 0, 0]} castShadow>
@@ -169,7 +169,7 @@ export function WorkspaceScene({ pointer }: WorkspaceSceneProps) {
         {/* Shelf Plank */}
         <mesh castShadow receiveShadow>
           <boxGeometry args={[3.8, 0.08, 0.4]} />
-          <meshStandardMaterial color="#D4AF37" metalness={0.9} roughness={0.2} />
+          <meshStandardMaterial color="#8A2BE2" metalness={0.9} roughness={0.2} />
         </mesh>
         {/* 3 Gold Film Trophies */}
         {[-1.2, 0, 1.2].map((x, i) => (
@@ -180,7 +180,7 @@ export function WorkspaceScene({ pointer }: WorkspaceSceneProps) {
             </mesh>
             <mesh position={[0, 0.25, 0]} castShadow>
               <sphereGeometry args={[0.14, 16, 16]} />
-              <meshStandardMaterial color="#D4AF37" metalness={0.95} roughness={0.1} emissive="#4d3b07" emissiveIntensity={0.3} />
+              <meshStandardMaterial color="#8A2BE2" metalness={0.95} roughness={0.1} emissive="#2B0E4A" emissiveIntensity={0.3} />
             </mesh>
           </group>
         ))}

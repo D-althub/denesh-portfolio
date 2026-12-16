@@ -91,7 +91,7 @@ export function AboutFrame() {
               {[
                 { v: "03", k: "Active Features" },
                 { v: "100%", k: "Independent" },
-                { v: "MMXVII", k: "Studio Est." },
+                { v: "MMXVII", k: "Writing Since" },
               ].map((s, i) => (
                 <div key={i}>
                   <div className="font-display text-4xl sm:text-5xl text-bone leading-none italic">

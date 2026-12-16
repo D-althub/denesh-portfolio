@@ -4,7 +4,6 @@ import { AudioToggle } from "@/components/effects/AudioToggle";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { StatementFrame } from "@/components/sections/reel/StatementFrame";
 import { TwentyFourCraftsSection } from "@/components/sections/TwentyFourCraftsSection";
-import { FeaturedFrame } from "@/components/sections/reel/FeaturedFrame";
 import { HorizontalGalleryFrame } from "@/components/sections/reel/HorizontalGalleryFrame";
 import { PhilosophyFrame } from "@/components/sections/reel/PhilosophyFrame";
 import { AboutFrame } from "@/components/sections/reel/AboutFrame";
@@ -23,7 +22,6 @@ export default function Home() {
         <HeroSection />
         <StatementFrame />
         <TwentyFourCraftsSection />
-        <FeaturedFrame />
         <HorizontalGalleryFrame />
         <PhilosophyFrame />
         <AboutFrame />

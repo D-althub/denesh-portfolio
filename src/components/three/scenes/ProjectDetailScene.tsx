@@ -30,7 +30,7 @@ export function ProjectDetailScene({ pointer }: ProjectDetailSceneProps) {
   return (
     <group position={[2.2, 0, -1]}>
       <spotLight position={[3, 5, 4]} intensity={12} color="#fff4d0" angle={0.6} penumbra={0.8} />
-      <pointLight position={[-3, -1, -2]} intensity={4} color="#D4AF37" />
+      <pointLight position={[-3, -1, -2]} intensity={4} color="#8A2BE2" />
 
       {/* Hero 3D Poster Display */}
       <group ref={posterMeshRef}>
@@ -41,14 +41,14 @@ export function ProjectDetailScene({ pointer }: ProjectDetailSceneProps) {
 
         <mesh position={[0, 0, 0.055]}>
           <planeGeometry args={[2.3, 3.5]} />
-          <meshStandardMaterial color="#D4AF37" metalness={0.9} roughness={0.1} emissive="#3d2e05" emissiveIntensity={0.2} />
+          <meshStandardMaterial color="#8A2BE2" metalness={0.9} roughness={0.1} emissive="#2B0E4A" emissiveIntensity={0.2} />
         </mesh>
       </group>
 
       {/* Background Exhibition Ring */}
       <mesh ref={ringRef} position={[0, 0, -0.6]}>
         <torusGeometry args={[3.2, 0.02, 16, 100]} />
-        <meshStandardMaterial color="#D4AF37" metalness={0.9} roughness={0.1} />
+        <meshStandardMaterial color="#8A2BE2" metalness={0.9} roughness={0.1} />
       </mesh>
     </group>
   );

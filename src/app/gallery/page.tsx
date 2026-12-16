@@ -155,7 +155,7 @@ export default function GalleryPage() {
   };
 
   return (
-    <div className="min-h-screen text-white selection:bg-[#D4AF37]/40 selection:text-white relative">
+    <div className="min-h-screen text-white selection:bg-[#8A2BE2]/40 selection:text-white relative">
       <Navbar />
 
       <main className="pt-28 pb-28 relative z-10">
@@ -163,7 +163,7 @@ export default function GalleryPage() {
         <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 mb-16">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-8 border-b border-zinc-800">
             <div>
-              <span className="font-mono text-xs uppercase tracking-[0.4em] text-[#D4AF37] mb-3 flex items-center gap-2 font-bold">
+              <span className="font-mono text-xs uppercase tracking-[0.4em] text-[#8A2BE2] mb-3 flex items-center gap-2 font-bold">
                 <Film className="w-4 h-4" />
                 <span>03 // VISUAL EXHIBITION ARCHIVE</span>
               </span>
@@ -195,8 +195,8 @@ export default function GalleryPage() {
                     onClick={() => setActiveCategory(cat)}
                     className={`rounded-full px-5 py-2.5 text-xs font-mono uppercase tracking-wider transition ${
                       activeCategory === cat
-                        ? "bg-[#D4AF37] text-black font-bold shadow-[0_0_20px_rgba(212,175,55,0.4)] scale-105"
-                        : "glass-pill text-zinc-400 hover:border-[#D4AF37] hover:text-white"
+                        ? "bg-[#8A2BE2] text-black font-bold shadow-[0_0_20px_rgba(138, 43, 226,0.4)] scale-105"
+                        : "glass-pill text-zinc-400 hover:border-[#8A2BE2] hover:text-white"
                     }`}
                   >
                     {cat} {count > 0 ? `(${count})` : ""}
@@ -208,13 +208,13 @@ export default function GalleryPage() {
             {/* Sort Controls */}
             <div className="flex items-center gap-2 self-start lg:self-center shrink-0">
               <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500 flex items-center gap-1.5">
-                <ArrowUpDown className="h-3.5 w-3.5 text-[#D4AF37]" />
+                <ArrowUpDown className="h-3.5 w-3.5 text-[#8A2BE2]" />
                 <span>Sort:</span>
               </span>
               <select
                 value={sortOrder}
                 onChange={(e) => setSortOrder(e.target.value as any)}
-                className="rounded-full glass-pill px-4 py-2 font-mono text-xs uppercase tracking-wider text-zinc-300 focus:border-[#D4AF37] focus:outline-none cursor-pointer"
+                className="rounded-full glass-pill px-4 py-2 font-mono text-xs uppercase tracking-wider text-zinc-300 focus:border-[#8A2BE2] focus:outline-none cursor-pointer"
               >
                 <option value="default">Default Canon Order</option>
                 <option value="newest">Newest First</option>
@@ -229,7 +229,7 @@ export default function GalleryPage() {
           {filteredGallery.length === 0 ? (
             <div className="rounded-2xl glass-pill p-16 text-center font-mono text-zinc-400 space-y-4 max-w-xl mx-auto">
               <div className="flex justify-center">
-                <div className="h-14 w-14 rounded-full border border-zinc-800 bg-black/60 flex items-center justify-center text-[#D4AF37]">
+                <div className="h-14 w-14 rounded-full border border-zinc-800 bg-[#161616]/60 flex items-center justify-center text-[#8A2BE2]">
                   <Film className="h-6 w-6" />
                 </div>
               </div>
@@ -240,7 +240,7 @@ export default function GalleryPage() {
               <div className="pt-2">
                 <button
                   onClick={() => setActiveCategory("ALL")}
-                  className="rounded border border-[#D4AF37] bg-[#D4AF37]/10 px-6 py-2.5 text-xs font-mono uppercase tracking-widest text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black transition"
+                  className="rounded border border-[#8A2BE2] bg-[#8A2BE2]/10 px-6 py-2.5 text-xs font-mono uppercase tracking-widest text-[#8A2BE2] hover:bg-[#8A2BE2] hover:text-black transition"
                 >
                   View All Archives
                 </button>
@@ -260,7 +260,7 @@ export default function GalleryPage() {
                     onClick={() => setLightboxIndex(idx)}
                     className="group relative cursor-pointer overflow-hidden rounded-xl glass-gold shadow-xl flex flex-col justify-between"
                   >
-                    <div className="relative aspect-[16/11] sm:aspect-[4/3] w-full overflow-hidden bg-black">
+                    <div className="relative aspect-[16/11] sm:aspect-[4/3] w-full overflow-hidden bg-[#161616]">
                       <img
                         src={item.imageUrl}
                         alt={item.altText || item.title}
@@ -273,16 +273,16 @@ export default function GalleryPage() {
                       />
 
                       {/* Dark Vignette Overlay on Hover */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#161616] via-black/50 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
                       {/* Top Category Badge */}
-                      <div className="absolute top-3 left-3 rounded bg-black/80 backdrop-blur-md px-2.5 py-1 font-mono text-[9px] uppercase tracking-wider text-[#D4AF37] border border-zinc-800/80 opacity-90 group-hover:opacity-100 transition">
+                      <div className="absolute top-3 left-3 rounded bg-[#161616]/80 backdrop-blur-md px-2.5 py-1 font-mono text-[9px] uppercase tracking-wider text-[#8A2BE2] border border-zinc-800/80 opacity-90 group-hover:opacity-100 transition">
                         {item.category}
                       </div>
 
                       {/* Hover Reveal Details */}
                       <div className="absolute inset-0 flex flex-col justify-end p-6 opacity-0 translate-y-3 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
-                        <div className="inline-flex items-center space-x-1.5 rounded bg-[#D4AF37] text-black font-mono text-[9px] uppercase font-bold tracking-widest px-2.5 py-1 w-fit mb-2 shadow-[0_0_15px_rgba(212,175,55,0.5)]">
+                        <div className="inline-flex items-center space-x-1.5 rounded bg-[#8A2BE2] text-black font-mono text-[9px] uppercase font-bold tracking-widest px-2.5 py-1 w-fit mb-2 shadow-[0_0_15px_rgba(138, 43, 226,0.5)]">
                           <Sparkles className="w-3 h-3 fill-current" />
                           <span>Project: {item.projectName}</span>
                         </div>
@@ -299,10 +299,10 @@ export default function GalleryPage() {
 
                         <div className="mt-3 pt-2.5 border-t border-zinc-800/80 flex items-center justify-between font-mono text-[10px] text-zinc-400">
                           <span className="flex items-center gap-1">
-                            <Calendar className="h-3 w-3 text-[#D4AF37]" />
+                            <Calendar className="h-3 w-3 text-[#8A2BE2]" />
                             <span>{item.date || "MMXXVI Canon"}</span>
                           </span>
-                          <span className="flex items-center gap-1 text-[#D4AF37] font-bold uppercase tracking-wider">
+                          <span className="flex items-center gap-1 text-[#8A2BE2] font-bold uppercase tracking-wider">
                             <Maximize2 className="h-3 w-3" />
                             <span>Inspect</span>
                           </span>
@@ -313,7 +313,7 @@ export default function GalleryPage() {
                     {/* Visible Card Footer */}
                     <div className="p-4 bg-[#101010] border-t border-zinc-800/60 flex items-center justify-between text-xs font-mono">
                       <span className="text-zinc-300 truncate max-w-[200px] font-medium">{item.title}</span>
-                      <span className="text-[#D4AF37] text-[10px] uppercase tracking-wider shrink-0">{item.projectName}</span>
+                      <span className="text-[#8A2BE2] text-[10px] uppercase tracking-wider shrink-0">{item.projectName}</span>
                     </div>
                   </motion.div>
                 ))}
@@ -337,19 +337,19 @@ export default function GalleryPage() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setLightboxIndex(null)}
-              className="absolute inset-0 bg-black/95 backdrop-blur-2xl"
+              className="absolute inset-0 bg-[#161616]/95 backdrop-blur-2xl"
             />
 
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 15 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 15 }}
-              className="relative z-10 max-w-6xl w-full overflow-hidden rounded-2xl border border-[#D4AF37]/40 bg-[#121212] shadow-2xl flex flex-col max-h-[92vh]"
+              className="relative z-10 max-w-6xl w-full overflow-hidden rounded-2xl border border-[#8A2BE2]/40 bg-[#121212] shadow-2xl flex flex-col max-h-[92vh]"
             >
               {/* Top Bar */}
               <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-800 bg-[#0b0b0b]">
                 <div className="flex items-center space-x-3 font-mono text-xs uppercase tracking-widest text-zinc-400">
-                  <span className="text-[#D4AF37] font-bold">CINEMATIC ARCHIVE</span>
+                  <span className="text-[#8A2BE2] font-bold">CINEMATIC ARCHIVE</span>
                   <span>//</span>
                   <span className="text-white font-bold">
                     {lightboxIndex !== null ? lightboxIndex + 1 : 1} OF {filteredGallery.length}
@@ -362,16 +362,16 @@ export default function GalleryPage() {
                   </span>
                   <button
                     onClick={() => setLightboxIndex(null)}
-                    className="flex items-center gap-2 rounded-full border border-zinc-700 bg-black/80 px-4 py-1.5 font-mono text-xs text-zinc-300 hover:text-white hover:border-[#D4AF37] transition"
+                    className="flex items-center gap-2 rounded-full border border-zinc-700 bg-[#161616]/80 px-4 py-1.5 font-mono text-xs text-zinc-300 hover:text-white hover:border-[#8A2BE2] transition"
                   >
                     <span>CLOSE [ESC]</span>
-                    <X className="h-4 w-4 text-[#D4AF37]" />
+                    <X className="h-4 w-4 text-[#8A2BE2]" />
                   </button>
                 </div>
               </div>
 
               {/* Image Viewport */}
-              <div className="relative flex-1 bg-black flex items-center justify-center overflow-hidden min-h-[48vh] max-h-[66vh] select-none">
+              <div className="relative flex-1 bg-[#161616] flex items-center justify-center overflow-hidden min-h-[48vh] max-h-[66vh] select-none">
                 <img
                   src={activeItem.imageUrl}
                   alt={activeItem.altText || activeItem.title}
@@ -390,7 +390,7 @@ export default function GalleryPage() {
                       handlePrev();
                     }}
                     aria-label="Previous image"
-                    className="absolute left-4 top-1/2 -translate-y-1/2 rounded-full border border-zinc-800/80 bg-black/80 p-3.5 text-white hover:border-[#D4AF37] hover:text-[#D4AF37] transition shadow-xl"
+                    className="absolute left-4 top-1/2 -translate-y-1/2 rounded-full border border-zinc-800/80 bg-[#161616]/80 p-3.5 text-white hover:border-[#8A2BE2] hover:text-[#8A2BE2] transition shadow-xl"
                   >
                     <ChevronLeft className="h-6 w-6" />
                   </button>
@@ -404,7 +404,7 @@ export default function GalleryPage() {
                       handleNext();
                     }}
                     aria-label="Next image"
-                    className="absolute right-4 top-1/2 -translate-y-1/2 rounded-full border border-zinc-800/80 bg-black/80 p-3.5 text-white hover:border-[#D4AF37] hover:text-[#D4AF37] transition shadow-xl"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 rounded-full border border-zinc-800/80 bg-[#161616]/80 p-3.5 text-white hover:border-[#8A2BE2] hover:text-[#8A2BE2] transition shadow-xl"
                   >
                     <ChevronRight className="h-6 w-6" />
                   </button>
@@ -415,10 +415,10 @@ export default function GalleryPage() {
               <div className="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6 border-t border-zinc-800 bg-[#0c0c0c] overflow-y-auto">
                 <div className="space-y-2">
                   <div className="flex flex-wrap items-center gap-3">
-                    <span className="rounded bg-[#D4AF37] text-black font-mono text-[10px] uppercase font-bold tracking-widest px-2.5 py-0.5">
+                    <span className="rounded bg-[#8A2BE2] text-black font-mono text-[10px] uppercase font-bold tracking-widest px-2.5 py-0.5">
                       Project: {activeItem.projectName}
                     </span>
-                    <span className="font-mono text-xs uppercase tracking-widest text-[#D4AF37]">
+                    <span className="font-mono text-xs uppercase tracking-widest text-[#8A2BE2]">
                       {activeItem.category}
                     </span>
                     {activeItem.date && (
@@ -449,7 +449,7 @@ export default function GalleryPage() {
                 <div className="flex items-center gap-4 shrink-0 self-start sm:self-center">
                   <button
                     onClick={() => setLightboxIndex(null)}
-                    className="rounded border border-zinc-700 bg-zinc-900 px-6 py-3 font-mono text-xs uppercase tracking-widest text-zinc-300 hover:border-[#D4AF37] hover:text-[#D4AF37] transition"
+                    className="rounded border border-zinc-700 bg-zinc-900 px-6 py-3 font-mono text-xs uppercase tracking-widest text-zinc-300 hover:border-[#8A2BE2] hover:text-[#8A2BE2] transition"
                   >
                     Return to Archive
                   </button>

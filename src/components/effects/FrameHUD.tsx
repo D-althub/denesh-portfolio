@@ -8,8 +8,7 @@ const SECTIONS = [
   { id: "hero-enter", title: "Rack Focus · 85mm" },
   { id: "statement",  title: "Statement" },
   { id: "crafts",     title: "The Index · 24 Crafts" },
-  { id: "featured",   title: "Featured" },
-  { id: "gallery",    title: "Studio Gallery · Drag" },
+  { id: "gallery",    title: "Film Archive · 3D" },
   { id: "philosophy", title: "Philosophy" },
   { id: "about",      title: "About the Filmmaker" },
   { id: "contact",    title: "Elsewhere" },
@@ -110,7 +109,7 @@ export function FrameHUD() {
 
       {/* Bottom-left — rolling REEL label */}
       <div className="hud hud-bl hidden sm:flex items-center gap-3">
-        <span className="h-1.5 w-1.5 rounded-full bg-bone animate-pulse-dot" />
+        <span className="h-1.5 w-1.5 rounded-full bg-[#8A2BE2] animate-pulse-dot shadow-[0_0_8px_#8A2BE2]" />
         <span>Reel N° 01 · MMXXV</span>
       </div>
 
@@ -119,7 +118,7 @@ export function FrameHUD() {
         <span>{Math.round(scrollPct * 100).toString().padStart(3, "0")}%</span>
         <div className="h-[2px] w-32 bg-white/10 overflow-hidden">
           <div
-            className="h-full bg-bone transition-[width] duration-150 ease-out"
+            className="h-full bg-[#8A2BE2] shadow-[0_0_10px_#8A2BE2] transition-[width] duration-150 ease-out"
             style={{ width: `${scrollPct * 100}%` }}
           />
         </div>

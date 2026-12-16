@@ -424,6 +424,118 @@
       "replied": true
     }
   ],
+  "investments": [
+    {
+      "id": "inv-screenwriting",
+      "pillar": "Screenwriting & Story Architecture",
+      "title": "Feature Narrative Structure, Subtext & Dialogue Craft",
+      "period": "2019 — Present",
+      "learned": "Three-act & non-linear tension, scene economy, character desire vs. moral need, and visual-first scene writing.",
+      "practised": "Daily page-writing sprints, beat-sheet breakdowns of 40+ feature films, and rewriting multi-draft feature scripts.",
+      "created": "Full feature treatments and pitch bibles for Untold Stories, 3 Days Journey, and Cursed Wings.",
+      "evidence": "Multiple completed concept dossiers and structured episodic series bibles ready for producer review.",
+      "timeInvested": "1,400+ hours of writing, rewriting, and structural study"
+    },
+    {
+      "id": "inv-cinema-studies",
+      "pillar": "Cinema Studies & Film Analysis",
+      "title": "Frame-by-Frame Directing Analysis & Masterclasses",
+      "period": "2020 — Present",
+      "learned": "Blocking actors for single-take tension, lens focal-length psychology, and tonal shifts across world cinema.",
+      "practised": "Shot-by-shot deconstruction of scenes from psychological thrillers, chamber dramas, and neo-noir cinema.",
+      "created": "Scene-blocking notebooks, visual grammar references, and director's lookbooks per project.",
+      "evidence": "24-craft production index and structured visual treatments attached to every slate dossier.",
+      "timeInvested": "650+ hours of formal study, books, and frame analysis"
+    },
+    {
+      "id": "inv-3d-blender",
+      "pillar": "3D Pre-Visualization & Blender",
+      "title": "Blender 3D Staging, Virtual Camera & Lighting Pre-Vis",
+      "period": "2023 — Present",
+      "learned": "3D set blocking, virtual anamorphic camera rigs, volumetric fog lighting, and pre-visualizing complex sequences before set.",
+      "practised": "Building moody interior sets, testing chiaroscuro key/rim ratios, and animating camera dollies in Blender.",
+      "created": "Interactive WebGL/Three.js camera-lens staging and 3D pre-vis mood sequences for dark fantasy & thriller scenes.",
+      "evidence": "Live 3D pre-vis experiments showcased in the Creative Lab and project moodboards.",
+      "timeInvested": "420+ hours of 3D modeling, lighting, and virtual cinematography"
+    },
+    {
+      "id": "inv-camera-lighting",
+      "pillar": "Cinematography, Editing & Sound",
+      "title": "Practical Camera Movement, Color Grading & Sonic Tension",
+      "period": "2021 — Present",
+      "learned": "Practical motivated lighting, handheld vs. dolly emotional grammar, rhythmic montage, and sub-bass sound design.",
+      "practised": "Shooting low-light atmospheric tests, cutting silent sequences to test visual clarity, and layering foley.",
+      "created": "Horror atmosphere reels, pacing studies, and sound-driven visual sequences.",
+      "evidence": "Documented experiments in the Creative Lab with technical breakdowns.",
+      "timeInvested": "500+ hours in hands-on shooting, grading, and sound design"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "exp-blender-corridor",
+      "title": "Volumetric Corridor & Anamorphic Pre-Vis",
+      "category": "Blender & 3D",
+      "objective": "Pre-visualize a single-take psychological thriller corridor reveal before stepping onto a physical set.",
+      "toolsUsed": [
+        "Blender 4.x",
+        "Cycles Volumetric Lighting",
+        "Virtual 50mm Anamorphic Rig"
+      ],
+      "creativeApproach": "Used a single motivated tungsten overhead source cutting through dense volumetric haze while dollying slowly toward a silhouette.",
+      "finalOutput": "45-second pre-vis camera blocking study establishing exact lens height, shadow falloff, and pacing.",
+      "whatILearned": "How subtle 15-degree camera height shifts alter perceived power dynamics without changing a single line of dialogue.",
+      "imageUrl": "/images/crafts/cinematography.jpg",
+      "durationOrFormat": "00:45 · 3D Pre-Vis"
+    },
+    {
+      "id": "exp-horror-silence",
+      "title": "Negative Space & Acoustic Dread Study",
+      "category": "Horror Atmosphere",
+      "objective": "Build sustained dread using stillness, off-screen sound cues, and minimal practical light instead of jump scares.",
+      "toolsUsed": [
+        "Practical Tungsten Key",
+        "Binaural Room Tone",
+        "2.39:1 Framing"
+      ],
+      "creativeApproach": "Held static wide frames for 12+ seconds while shifting subtle room-tone frequencies and doorway shadows.",
+      "finalOutput": "A 90-second atmospheric sequence demonstrating tension through restraint and spatial framing.",
+      "whatILearned": "Silence and delayed camera movement force the audience's imagination to populate the dark corners of the frame.",
+      "imageUrl": "/images/crafts/lighting.jpg",
+      "durationOrFormat": "01:30 · Atmosphere Study"
+    },
+    {
+      "id": "exp-kinetic-edit",
+      "title": "Rhythmic Match-Cut & Temporal Compression",
+      "category": "Editing & Sound",
+      "objective": "Compress a 3-day emotional breakdown into a 40-second montage driven purely by foley transitions.",
+      "toolsUsed": [
+        "Non-Linear Editing",
+        "Layered Foley",
+        "Motivated Match Cuts"
+      ],
+      "creativeApproach": "Replaced musical score with rhythmic mechanical sounds—engine hums, rain on glass, footsteps—to bridge spatial cuts.",
+      "finalOutput": "Tightly paced sequence prototype informing the editorial grammar of 3 Days Journey.",
+      "whatILearned": "Sound bridges can carry emotional continuity across jarring visual jumps when score is stripped away.",
+      "imageUrl": "/images/crafts/editing.jpg",
+      "durationOrFormat": "00:40 · Editorial Lab"
+    },
+    {
+      "id": "exp-ai-concept",
+      "title": "AI-Assisted Lookbook & Mythic World Exploration",
+      "category": "AI-Assisted Filmmaking",
+      "objective": "Rapidly prototype lighting palettes and creature-scale silhouettes for early-stage pitch decks.",
+      "toolsUsed": [
+        "Generative Concept Studies",
+        "Custom Color LUTs",
+        "Composite Paintover"
+      ],
+      "creativeApproach": "Combined hand-sketched compositions with controlled lighting prompts to test dark-fantasy atmosphere for Cursed Wings.",
+      "finalOutput": "Cohesive visual pitch plates communicating tone to cinematographers and VFX supervisors early in development.",
+      "whatILearned": "AI tools are strongest as rapid visual-sketching partners when anchored by strict directorial framing and color discipline.",
+      "imageUrl": "/images/crafts/vfx.jpg",
+      "durationOrFormat": "Visual Pitch Plates"
+    }
+  ],
   "storyLab": [
     {
       "id": "char-1",

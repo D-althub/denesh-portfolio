@@ -152,7 +152,7 @@ export default function ProjectsPage() {
     allCards.find((c) => c.slug === "untold-stories") || allCards[0];
 
   return (
-    <div className="min-h-screen text-white selection:bg-[#D4AF37]/40 selection:text-white">
+    <div className="min-h-screen text-white selection:bg-[#8A2BE2]/40 selection:text-white">
       <Navbar />
 
       <main className="relative z-20 pt-36 pb-32 aurora-bg">
@@ -169,11 +169,11 @@ export default function ProjectsPage() {
                 className="w-full h-full object-cover filter brightness-[0.4] contrast-[1.15] transition-transform duration-1000 group-hover:scale-105"
               />
 
-              <div className="absolute inset-0 bg-gradient-to-t from-[#090909] via-[#090909]/40 to-transparent" />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#090909] via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#161616] via-[#161616]/40 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#161616] via-transparent to-transparent" />
 
               <div className="absolute bottom-8 left-8 sm:bottom-12 sm:left-12 right-8 sm:right-auto max-w-2xl z-10 space-y-5">
-                <div className="inline-flex items-center gap-2 glass-pill px-4 py-1.5 text-[10px] font-mono uppercase tracking-[0.3em] text-[#D4AF37]">
+                <div className="inline-flex items-center gap-2 glass-pill px-4 py-1.5 text-[10px] font-mono uppercase tracking-[0.3em] text-[#8A2BE2]">
                   <Sparkles className="w-3.5 h-3.5 animate-pulse-gold" />
                   <span>Featured Production</span>
                 </div>
@@ -200,7 +200,7 @@ export default function ProjectsPage() {
 
               {/* Top Right Tag */}
               <div className="absolute top-6 right-6 hidden sm:flex items-center gap-2 glass-pill px-3 py-1 font-mono text-[10px] uppercase tracking-[0.3em] text-zinc-300">
-                <Film className="w-3.5 h-3.5 text-[#D4AF37]" />
+                <Film className="w-3.5 h-3.5 text-[#8A2BE2]" />
                 <span>Theatrical Slate · MMXXVI</span>
               </div>
             </div>
@@ -235,7 +235,7 @@ export default function ProjectsPage() {
                     onClick={() => setActiveFilter(tab.id)}
                     className={`px-4 py-2 rounded-full font-mono text-[10px] uppercase tracking-[0.3em] transition-all duration-300 ${
                       activeFilter === tab.id
-                        ? "bg-[#D4AF37] text-black font-semibold shadow-[0_0_20px_rgba(212,175,55,0.35)]"
+                        ? "bg-[#8A2BE2] text-[#F4F6FC] font-semibold shadow-[0_0_20px_rgba(138, 43, 226,0.35)]"
                         : "text-zinc-400 hover:text-white"
                     }`}
                   >
@@ -252,7 +252,7 @@ export default function ProjectsPage() {
           {filteredCards.length === 0 ? (
             <div className="glass-gold rounded-3xl p-16 text-center font-mono text-zinc-400 space-y-6 max-w-xl mx-auto">
               <div className="flex justify-center">
-                <div className="h-14 w-14 rounded-full glass-pill flex items-center justify-center text-[#D4AF37]">
+                <div className="h-14 w-14 rounded-full glass-pill flex items-center justify-center text-[#8A2BE2]">
                   <Compass className="h-6 w-6 animate-spin" />
                 </div>
               </div>
@@ -274,7 +274,7 @@ export default function ProjectsPage() {
                 {/* Story Group Header */}
                 <div className="flex items-end justify-between pb-4">
                   <div className="flex items-baseline gap-4">
-                    <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#D4AF37]">
+                    <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#8A2BE2]">
                       {group.number} /
                     </span>
                     <h3 className="font-display text-3xl sm:text-4xl text-white tracking-[-0.01em]">
@@ -307,7 +307,7 @@ export default function ProjectsPage() {
                         >
                           {/* Top Poster Frame */}
                           <div>
-                            <div className="relative aspect-[16/10] w-full overflow-hidden bg-black">
+                            <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#161616]">
                               <img
                                 src={card.posterUrl}
                                 alt={card.title}
@@ -326,7 +326,7 @@ export default function ProjectsPage() {
                                 <span
                                   className={`h-1.5 w-1.5 rounded-full ${
                                     card.status === "IN PRODUCTION" || card.status === "RELEASED"
-                                      ? "bg-[#D4AF37] animate-pulse-gold"
+                                      ? "bg-[#8A2BE2] animate-pulse-gold"
                                       : card.status === "PRE-PRODUCTION"
                                       ? "bg-amber-400"
                                       : "bg-zinc-400"
@@ -339,7 +339,7 @@ export default function ProjectsPage() {
 
                               {/* Genre */}
                               <div className="absolute bottom-4 left-4 z-10 pointer-events-none">
-                                <span className="glass-pill px-3 py-1 text-[10px] font-mono uppercase tracking-[0.3em] text-[#D4AF37]">
+                                <span className="glass-pill px-3 py-1 text-[10px] font-mono uppercase tracking-[0.3em] text-[#8A2BE2]">
                                   {card.genre}
                                 </span>
                               </div>
@@ -347,7 +347,7 @@ export default function ProjectsPage() {
 
                             {/* Title & Description */}
                             <div className="p-7 space-y-3">
-                              <h4 className="font-display text-3xl text-white group-hover:text-[#D4AF37] transition leading-tight">
+                              <h4 className="font-display text-3xl text-white group-hover:text-[#8A2BE2] transition leading-tight">
                                 {card.title}
                               </h4>
                               <p className="font-sans text-sm text-zinc-400 leading-relaxed line-clamp-3">
@@ -372,12 +372,12 @@ export default function ProjectsPage() {
                                 <span className="text-zinc-500 uppercase tracking-[0.25em] text-[10px]">
                                   Premiere
                                 </span>
-                                <span className="text-[#D4AF37] font-medium">
+                                <span className="text-[#8A2BE2] font-medium">
                                   {card.expectedCompletion}
                                 </span>
                               </div>
 
-                              <div className="w-full flex items-center justify-center gap-2 rounded-full glass-pill py-3 text-[10px] font-mono uppercase tracking-[0.3em] text-zinc-200 transition-all duration-300 group-hover:text-[#D4AF37]">
+                              <div className="w-full flex items-center justify-center gap-2 rounded-full glass-pill py-3 text-[10px] font-mono uppercase tracking-[0.3em] text-zinc-200 transition-all duration-300 group-hover:text-[#8A2BE2]">
                                 <span>Open Dossier</span>
                                 <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                               </div>

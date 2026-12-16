@@ -21,7 +21,7 @@ export default function AboutPage() {
   };
 
   return (
-    <div className="min-h-screen text-white selection:bg-[#D4AF37]/40 selection:text-white">
+    <div className="min-h-screen text-white selection:bg-[#8A2BE2]/40 selection:text-white">
       <Navbar />
 
       <main className="relative z-20 pt-36 pb-28 aurora-bg">
@@ -59,7 +59,7 @@ export default function AboutPage() {
                   alt={about.name}
                   className="h-full w-full object-cover object-top filter grayscale contrast-125 transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#090909] via-transparent to-transparent opacity-65" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#161616] via-transparent to-transparent opacity-65" />
 
                 {/* Auteur Seal Overlay */}
                 <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between border-t border-white/10 pt-4">
@@ -67,18 +67,18 @@ export default function AboutPage() {
                     <h3 className="font-display text-2xl tracking-[0.05em] text-white">
                       {about.name}
                     </h3>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#D4AF37] mt-1">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#8A2BE2] mt-1">
                       Writer · Director · Creator
                     </p>
                   </div>
-                  <div className="flex h-11 w-11 items-center justify-center rounded-full glass-pill text-[#D4AF37]">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-full glass-pill text-[#8A2BE2]">
                     <Award className="h-5 w-5" />
                   </div>
                 </div>
               </div>
 
               {/* Subtle gold glow background */}
-              <div className="absolute -inset-2 -z-10 rounded-3xl bg-gradient-to-b from-[#D4AF37]/15 to-transparent blur-3xl opacity-70" />
+              <div className="absolute -inset-2 -z-10 rounded-3xl bg-gradient-to-b from-[#8A2BE2]/15 to-transparent blur-3xl opacity-70" />
             </motion.div>
 
             {/* Bio & Storytelling Philosophy Column */}
@@ -101,14 +101,14 @@ export default function AboutPage() {
               </div>
 
               <div className="border-t border-zinc-800/80 pt-6">
-                <h4 className="font-mono text-xs uppercase tracking-[0.3em] text-[#D4AF37] mb-4">
+                <h4 className="font-mono text-xs uppercase tracking-[0.3em] text-[#8A2BE2] mb-4">
                   Core Narrative Explorations
                 </h4>
                 <div className="flex flex-wrap gap-2.5">
                   {about.interests.map((genre) => (
                     <span
                       key={genre}
-                      className="glass-pill px-4 py-2 text-xs font-mono uppercase tracking-[0.25em] text-zinc-300 transition-all hover:border-[#D4AF37]/50 hover:text-[#D4AF37]"
+                      className="glass-pill px-4 py-2 text-xs font-mono uppercase tracking-[0.25em] text-zinc-300 transition-all hover:border-[#8A2BE2]/50 hover:text-[#8A2BE2]"
                     >
                       · {genre}
                     </span>
@@ -153,7 +153,7 @@ export default function AboutPage() {
             {/* Why Stories Matter */}
             <div className="glass-gold rounded-3xl p-8 sm:p-10 space-y-6 flex flex-col justify-between">
               <div>
-                <div className="flex items-center space-x-3 text-[#D4AF37] mb-4">
+                <div className="flex items-center space-x-3 text-[#8A2BE2] mb-4">
                   <Heart className="h-6 w-6" />
                   <h3 className="font-display text-3xl text-white">
                     Why Stories Matter
@@ -175,7 +175,7 @@ export default function AboutPage() {
             {/* Why Films Are Made */}
             <div className="glass-gold rounded-3xl p-8 sm:p-10 space-y-6 flex flex-col justify-between">
               <div>
-                <div className="flex items-center space-x-3 text-[#D4AF37] mb-4">
+                <div className="flex items-center space-x-3 text-[#8A2BE2] mb-4">
                   <Compass className="h-6 w-6" />
                   <h3 className="font-display text-3xl text-white">
                     Why Films Are Made
@@ -203,7 +203,7 @@ export default function AboutPage() {
             {[...Array(6)].map((_, i) => (
               <motion.div
                 key={`particle-${i}`}
-                className="absolute w-1 h-1 rounded-full bg-[#D4AF37]/20"
+                className="absolute w-1 h-1 rounded-full bg-[#8A2BE2]/20"
                 style={{
                   left: `${15 + i * 14}%`,
                   top: `${10 + (i % 3) * 30}%`,
@@ -304,7 +304,7 @@ export default function AboutPage() {
                   whileInView={{ scaleY: 1 }}
                   viewport={{ once: true }}
                   transition={{ duration: 1.2, ease: "easeOut" }}
-                  className="absolute left-1/2 top-6 bottom-6 -translate-x-1/2 w-[1.5px] bg-gradient-to-b from-[#D4AF37]/80 via-zinc-800 to-[#D4AF37]/80 hidden md:block origin-top"
+                  className="absolute left-1/2 top-6 bottom-6 -translate-x-1/2 w-[1.5px] bg-gradient-to-b from-[#8A2BE2]/80 via-zinc-800 to-[#8A2BE2]/80 hidden md:block origin-top"
                 />
 
                 <div className="space-y-14">
@@ -326,7 +326,7 @@ export default function AboutPage() {
                           }`}
                         >
                           <div className="glass-gold rounded-2xl p-7 transition-all duration-500 group">
-                            <span className="font-mono text-xs text-[#D4AF37] uppercase tracking-[0.3em]">
+                            <span className="font-mono text-xs text-[#8A2BE2] uppercase tracking-[0.3em]">
                               {entry.number}
                             </span>
                             <h4 className="font-display text-2xl text-white mt-2">
@@ -362,7 +362,7 @@ export default function AboutPage() {
                                 {entry.connection.split(" · ").map((proj) => (
                                   <span
                                     key={proj}
-                                    className="glass-pill px-3 py-1 text-[10px] font-mono uppercase tracking-[0.25em] text-zinc-400 group-hover:text-[#D4AF37] transition-colors duration-500"
+                                    className="glass-pill px-3 py-1 text-[10px] font-mono uppercase tracking-[0.25em] text-zinc-400 group-hover:text-[#8A2BE2] transition-colors duration-500"
                                   >
                                     {proj}
                                   </span>
@@ -380,7 +380,7 @@ export default function AboutPage() {
                           transition={{ duration: 0.4, delay: idx * 0.1 + 0.2 }}
                           className="z-10 my-4 md:my-0 md:absolute md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 flex h-12 w-12 shrink-0 items-center justify-center rounded-full glass-pill ring-gold-conic"
                         >
-                          <Sparkles className="h-4 w-4 text-[#D4AF37]" />
+                          <Sparkles className="h-4 w-4 text-[#8A2BE2]" />
                         </motion.div>
 
                         {/* Spacer Column */}
@@ -403,11 +403,11 @@ export default function AboutPage() {
                   className="text-center mt-24"
                 >
                   <div className="inline-block">
-                    <div className="w-16 h-[1px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent mx-auto mb-10" />
+                    <div className="w-16 h-[1px] bg-gradient-to-r from-transparent via-[#8A2BE2] to-transparent mx-auto mb-10" />
                     <h3 className="font-display text-4xl sm:text-5xl lg:text-6xl text-shimmer tracking-[-0.02em] leading-[1.1]">
                       Stories that stay with you.
                     </h3>
-                    <div className="w-16 h-[1px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent mx-auto mt-10" />
+                    <div className="w-16 h-[1px] bg-gradient-to-r from-transparent via-[#8A2BE2] to-transparent mx-auto mt-10" />
                   </div>
                 </motion.div>
               </div>
@@ -424,7 +424,7 @@ export default function AboutPage() {
             </div>
 
             <div className="relative z-10 max-w-4xl space-y-6">
-              <div className="inline-flex items-center gap-2 glass-pill px-4 py-1.5 text-xs font-mono uppercase tracking-[0.3em] text-[#D4AF37]">
+              <div className="inline-flex items-center gap-2 glass-pill px-4 py-1.5 text-xs font-mono uppercase tracking-[0.3em] text-[#8A2BE2]">
                 <Shield className="w-3.5 h-3.5" />
                 <span>Independent Auteur Sanctuary</span>
               </div>
@@ -450,7 +450,7 @@ export default function AboutPage() {
                     "Stories That Stay With You",
                   ].map((pillar) => (
                     <div key={pillar} className="flex items-center gap-3">
-                      <CheckCircle2 className="h-4 w-4 text-[#D4AF37] shrink-0" />
+                      <CheckCircle2 className="h-4 w-4 text-[#8A2BE2] shrink-0" />
                       <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-300">
                         {pillar}
                       </span>

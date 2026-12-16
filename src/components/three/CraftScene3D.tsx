@@ -27,7 +27,7 @@ function CraftProp({ activeKey }: { activeKey: string }) {
   );
   const ink = useMemo(
     () => new THREE.MeshStandardMaterial({
-      color: new THREE.Color("#0A0A0A"),
+      color: new THREE.Color("#161616"),
       metalness: 0.9,
       roughness: 0.25,
     }),
@@ -35,7 +35,7 @@ function CraftProp({ activeKey }: { activeKey: string }) {
   );
   const wire = useMemo(
     () => new THREE.MeshBasicMaterial({
-      color: new THREE.Color("#FAFAF7"),
+      color: new THREE.Color("#F4F6FC"),
       wireframe: true,
       transparent: true,
       opacity: 0.6,

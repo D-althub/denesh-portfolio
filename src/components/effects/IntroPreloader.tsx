@@ -68,7 +68,7 @@ export function IntroPreloader() {
 
           {/* HUD corners — same language as the reel */}
           <div className="absolute top-5 left-5 font-mono text-[10px] uppercase tracking-[0.4em] text-silver">
-            DSS · Studio · Preroll
+            Denesh Satya Sai · Preroll
           </div>
           <div className="absolute top-5 right-5 font-mono text-[10px] uppercase tracking-[0.4em] text-silver">
             24 FPS · N° 01 / MMXXV

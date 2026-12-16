@@ -42,7 +42,7 @@ export function ProjectDynamicGallery({ projectTitle }: ProjectDynamicGalleryPro
     <div className="mt-16 pt-16 border-t border-zinc-800/80">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
         <div>
-          <span className="font-mono text-xs uppercase tracking-[0.28em] text-[#D4AF37] flex items-center gap-2 mb-2 font-bold">
+          <span className="font-mono text-xs uppercase tracking-[0.28em] text-[#8A2BE2] flex items-center gap-2 mb-2 font-bold">
             <Sparkles className="w-4 h-4" />
             <span>STUDIO VAULT ARCHIVE LINK</span>
           </span>
@@ -53,7 +53,7 @@ export function ProjectDynamicGallery({ projectTitle }: ProjectDynamicGalleryPro
 
         <Link
           href="/gallery"
-          className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[#D4AF37] hover:text-white transition border border-[#D4AF37]/40 hover:border-white rounded-full px-5 py-2.5 bg-[#D4AF37]/10 shrink-0"
+          className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[#8A2BE2] hover:text-white transition border border-[#8A2BE2]/40 hover:border-white rounded-full px-5 py-2.5 bg-[#8A2BE2]/10 shrink-0"
         >
           <span>Explore Full Gallery Archive</span>
           <ExternalLink className="h-3.5 w-3.5" />
@@ -65,21 +65,21 @@ export function ProjectDynamicGallery({ projectTitle }: ProjectDynamicGalleryPro
           <Link
             key={item.id}
             href="/gallery"
-            className="group relative rounded-xl overflow-hidden border border-zinc-800 bg-[#121212] block shadow-xl transition hover:border-[#D4AF37]/60"
+            className="group relative rounded-xl overflow-hidden border border-zinc-800 bg-[#121212] block shadow-xl transition hover:border-[#8A2BE2]/60"
           >
-            <div className="aspect-[16/10] overflow-hidden bg-black relative">
+            <div className="aspect-[16/10] overflow-hidden bg-[#161616] relative">
               <img
                 src={item.imageUrl}
                 alt={item.altText || item.title}
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 filter contrast-[1.08]"
               />
-              <div className="absolute top-3 left-3 rounded bg-black/80 px-2.5 py-1 font-mono text-[9px] uppercase tracking-wider text-[#D4AF37] border border-zinc-800">
+              <div className="absolute top-3 left-3 rounded bg-[#161616]/80 px-2.5 py-1 font-mono text-[9px] uppercase tracking-wider text-[#8A2BE2] border border-zinc-800">
                 {item.category} // {item.aspect}
               </div>
             </div>
 
             <div className="p-6 space-y-2">
-              <h4 className="font-serif text-xl font-bold text-white group-hover:text-[#D4AF37] transition">
+              <h4 className="font-serif text-xl font-bold text-white group-hover:text-[#8A2BE2] transition">
                 {item.title}
               </h4>
               {item.description && (
@@ -87,7 +87,7 @@ export function ProjectDynamicGallery({ projectTitle }: ProjectDynamicGalleryPro
                   {item.description}
                 </p>
               )}
-              <div className="pt-3 flex items-center justify-between font-mono text-[10px] text-[#D4AF37] uppercase tracking-wider">
+              <div className="pt-3 flex items-center justify-between font-mono text-[10px] text-[#8A2BE2] uppercase tracking-wider">
                 <span>{item.date || "Vault Record"}</span>
                 <span className="flex items-center gap-1 font-bold">
                   <Maximize2 className="h-3 w-3" />
